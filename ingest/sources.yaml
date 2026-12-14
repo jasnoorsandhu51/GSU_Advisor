@@ -1,0 +1,191 @@
+# Corpus for the GSU Advisor index. Edit freely: add/remove URLs, rename categories.
+# Every URL here came from the site's own sitemap. Verify with:  python ingest/check_sources.py
+#
+# Not included because they refuse automated clients (403 / bot challenge):
+#   registrar.gsu.edu (academic calendar, registration guide, graduation)
+#   catalogs.gsu.edu content/program pages, codeofconduct.gsu.edu
+
+user_agent: "gsu-advisor/0.1 (unofficial student project; +https://github.com/jasnoorsandhu51/GSU_Advisor)"
+
+sources:
+  cs_program:
+    - https://csds.gsu.edu/undergraduate/
+    - https://csds.gsu.edu/b-s-in-computer-science-four-year-plan-of-study/
+    - https://csds.gsu.edu/bachelors-in-information-technology-bit-four-year-plan-of-study/
+    - https://csds.gsu.edu/bs-in-data-science-four-year-plan-of-study/
+    - https://csds.gsu.edu/undergraduate/advisement/
+    - https://csds.gsu.edu/undergraduate/two-year-course-schedule/
+    - https://csds.gsu.edu/undergraduate-faqs/
+    - https://csds.gsu.edu/course-descriptions-schedule/
+    - https://csds.gsu.edu/tutoring-center/
+    - https://csds.gsu.edu/undergraduate-research/
+    - https://csds.gsu.edu/transfer-waiver/
+    - https://csds.gsu.edu/scholarship-programs/
+    - https://csds.gsu.edu/campus-organizations/
+    - https://csds.gsu.edu/graduate/
+    - https://csds.gsu.edu/graduate-faqs/
+    - https://mathstat.gsu.edu/undergraduate-advising-information/
+    - https://mathstat.gsu.edu/undergraduate-registration-support/
+
+  admissions:
+    - https://admissions.gsu.edu/bachelors-degree/apply/
+    - https://admissions.gsu.edu/bachelors-degree/apply/high-school/
+    - https://admissions.gsu.edu/bachelors-degree/apply/int-first-years/
+    - https://admissions.gsu.edu/bachelors-degree/testing/
+    - https://admissions.gsu.edu/bachelors-degree/knowledgebase/applying-to-georgia-state/
+    - https://admissions.gsu.edu/bachelors-degree/knowledgebase/residency/
+    - https://admissions.gsu.edu/bachelors-degree/knowledgebase/dual-enrollment/
+    - https://admissions.gsu.edu/steps-for-accepted-students/
+    - https://admissions.gsu.edu/timeline/
+    - https://admissions.gsu.edu/associate-degree/
+    - https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/
+    - https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/
+    - https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/equivalency-charts/
+    - https://admissions.gsu.edu/transfer-and-transition-resource-center/faqs/
+    - https://admissions.gsu.edu/glossary-of-college-terms/
+    - https://graduate.gsu.edu/future/admissions/
+    - https://graduate.gsu.edu/future/admissions/application-types/
+
+  tuition_financial_aid:
+    - https://admissions.gsu.edu/tuition/
+    - https://sfs.gsu.edu/getting-started/
+    - https://sfs.gsu.edu/fafsa-tips/
+    - https://sfs.gsu.edu/financial-aid-verification-process/
+    - https://sfs.gsu.edu/important-dates/
+    - https://sfs.gsu.edu/hope-scholarship/
+    - https://sfs.gsu.edu/zell-miller-scholarship/
+    - https://sfs.gsu.edu/grants/
+    - https://sfs.gsu.edu/resources/accepting-financial-aid/types-of-aid-on-your-award-letter/
+    - https://sfs.gsu.edu/resources/accepting-financial-aid/loans/federal-loans/
+    - https://sfs.gsu.edu/resources/accepting-financial-aid/student-employment/
+    - https://sfs.gsu.edu/resources/coa/2026-2027-cost-of-attendance/
+    - https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/
+    - https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/
+    - https://sfs.gsu.edu/resources/policies/repeated-courses/
+    - https://sfs.gsu.edu/resources/policies/r2t4/
+    - https://sfs.gsu.edu/resources/refunds/
+    - https://sfs.gsu.edu/resources/student-acct/how-to-pay/
+    - https://sfs.gsu.edu/resources/student-acct/how-to-pay/georgia-state-payment-plan/
+    - https://sfs.gsu.edu/resources/student-acct/how-to-pay/tuition-fee-waivers/
+    - https://sfs.gsu.edu/resources/student-acct/payment-due-date/
+    - https://sfs.gsu.edu/resources/student-acct/tuition-breakdown/
+    - https://sfs.gsu.edu/resources/student-acct/tuition-classification/
+    - https://sfs.gsu.edu/resources/student-acct/withdrawal-refund-schedule/
+    - https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/
+    - https://sfs.gsu.edu/resources/panther-book-access-program/
+    - https://engagement.gsu.edu/student-fees/
+
+  advising_policies:
+    - https://advisement.gsu.edu/
+    - https://advisement.gsu.edu/atlanta/
+    - https://advisement.gsu.edu/self-service/
+    - https://advisement.gsu.edu/self-service/holds/
+    - https://advisement.gsu.edu/self-service/making-your-schedule/
+    - https://advisement.gsu.edu/self-service/navigate360/
+    - https://advisement.gsu.edu/self-service/academic-policies/
+    - https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/
+    - https://advisement.gsu.edu/atlanta/credits/college-level-examination-program-clep/
+    - https://cas.gsu.edu/senior-advisement-90-credit-hours/graduation/
+    - https://cas.gsu.edu/senior-advisement-90-credit-hours/registration-issues/
+    - https://cas.gsu.edu/undergraduate-course-petition/
+    - https://cas.gsu.edu/academics-admissions/undergraduate-learning/dual-degree-programs-overview/
+    - https://provost.gsu.edu/academic-integrity/
+    - https://provost.gsu.edu/resources/policies/academic-appeals/
+
+  academic_support:
+    - https://success.students.gsu.edu/learning-tutoring-center/
+    - https://success.students.gsu.edu/si/
+    - https://success.students.gsu.edu/student-success-coaching/
+    - https://success.students.gsu.edu/pounce-back/
+    - https://success.students.gsu.edu/keep-hope-alive/
+    - https://success.students.gsu.edu/panther-retention-grants/
+    - https://success.students.gsu.edu/scholarship-resource-center/
+    - https://success.students.gsu.edu/first-year-programs/
+    - https://writingstudio.gsu.edu/appointment-info/
+    - https://writingstudio.gsu.edu/faqs/
+    - https://library.gsu.edu/visit-the-library/library-hours/
+    - https://library.gsu.edu/borrowing-services/borrowing-policies/
+    - https://library.gsu.edu/borrowing-services/interlibrary-loan/
+    - https://library.gsu.edu/spaces-and-technology/reserve-a-space/
+    - https://library.gsu.edu/spaces-and-technology/print-copy-and-scan/
+
+  technology:
+    - https://technology.gsu.edu/guides/it-resources-for-students/
+    - https://technology.gsu.edu/guides/it-resources-for-students/icollege-support-for-students/
+    - https://technology.gsu.edu/technology-services/accounts-passwords-campusid/
+    - https://technology.gsu.edu/technology-services/cybersecurity/duo-multifactor-authentication/
+    - https://technology.gsu.edu/technology-services/gsu-wireless-network/
+    - https://technology.gsu.edu/technology-services/software-equipment/university-licensed-software/
+    - https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/
+    - https://technology.gsu.edu/technology-services/technology-labs-printing/pantherprint/
+    - https://technology.gsu.edu/adobe-creative-cloud-for-students/
+    - https://technology.gsu.edu/ai/policy-and-guidance/
+
+  international:
+    - https://isss.gsu.edu/current-students/f-1-students/maintenance-of-status/
+    - https://isss.gsu.edu/current-students/f-1-students/f-1-employment/
+    - https://isss.gsu.edu/current-students/f-1-students/f-1-employment/optional-practical-training-opt-faq/
+    - https://isss.gsu.edu/current-students/f-1-students/transfer-travel/
+    - https://isss.gsu.edu/current-students/istart-for-students/
+    - https://isss.gsu.edu/incoming-students/step-1-admissions/f1-students-request-form-i20/
+    - https://isss.gsu.edu/international-check-in-and-orientation/
+    - https://isss.gsu.edu/social-security-number/
+
+  health_wellness:
+    - https://counseling.gsu.edu/services/
+    - https://counseling.gsu.edu/same-day-consultations/
+    - https://counseling.gsu.edu/crisis-consultation/
+    - https://counseling.gsu.edu/frequently-asked-questions/
+    - https://counseling.gsu.edu/uwill/
+    - https://health.gsu.edu/services/
+    - https://health.gsu.edu/immunizations/
+    - https://health.gsu.edu/faqs/
+    - https://access.gsu.edu/how-to-register/
+    - https://access.gsu.edu/accommodation-process/
+    - https://access.gsu.edu/testing-services/
+    - https://access.gsu.edu/faqs/
+
+  campus_life:
+    - https://myhousing.gsu.edu/how-to-apply/
+    - https://myhousing.gsu.edu/check-the-rates/
+    - https://myhousing.gsu.edu/explore-residences/
+    - https://myhousing.gsu.edu/frequently-asked-questions/
+    - https://myhousing.gsu.edu/move-in/
+    - https://dining.gsu.edu/meal-plans/
+    - https://dining.gsu.edu/locations-and-hours/dining-halls/
+    - https://recreation.gsu.edu/membership/
+    - https://recreation.gsu.edu/facilities/atlanta/
+    - https://recreation.gsu.edu/programs/intramurals/
+    - https://engagement.gsu.edu/student-organizations/
+    - https://engagement.gsu.edu/student-center/
+    - https://orientation.gsu.edu/new-student-orientation/atlanta-nso/
+    - https://deanofstudents.gsu.edu/student-assistance/
+    - https://deanofstudents.gsu.edu/student-conduct/
+
+  campus_services:
+    - https://parking.gsu.edu/parking/student-parking/
+    - https://parking.gsu.edu/parking/citations/
+    - https://parking.gsu.edu/transportation/panther-express/
+    - https://parking.gsu.edu/frequently-asked-questions/
+    - https://services.gsu.edu/panthercard-mobile/
+    - https://services.gsu.edu/university-bookstore/
+    - https://safety.gsu.edu/police/
+    - https://safety.gsu.edu/police/our-services/
+    - https://safety.gsu.edu/livesafe/
+    - https://safety.gsu.edu/emergency-directory/
+    - https://military.gsu.edu/veteran/
+    - https://military.gsu.edu/family-member/
+
+  careers:
+    - https://career.gsu.edu/students/
+    - https://career.gsu.edu/four-step-path/
+    - https://career.gsu.edu/students/gaining-experience/
+    - https://career.gsu.edu/students/student-job-search-tools/
+    - https://career.gsu.edu/vmock/
+
+  general:
+    - https://www.gsu.edu/about/
+    - https://www.gsu.edu/university-policies/
+    - https://www.gsu.edu/weather/
+    - https://perimeter.gsu.edu/student-experience/campuses/
+    - https://honors.gsu.edu/
