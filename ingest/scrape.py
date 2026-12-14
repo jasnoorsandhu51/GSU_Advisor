@@ -1,8 +1,9 @@
 """Fetch every source and save clean markdown to ingest/data/pages/<id>.json.
 
-Usage (from repo root):  python ingest/scrape.py
+Usage (from repo root):  python ingest/scrape.py            # web pages + manual PDFs
+                         python ingest/scrape.py --manual   # only re-read the manual PDFs
 Web pages: robots.txt respected, honest user agent, one request at a time per host.
-Manual PDFs (sources.yaml `manual:`) are read from ingest/data/manual/.
+Manual PDFs (sources.yaml `manual:`) are read from ingest/data/manual/ (see manual.py).
 Prints counts only.
 """
 
@@ -16,9 +17,9 @@ from urllib.parse import urlparse
 
 import requests
 import trafilatura
-from pypdf import PdfReader
 
-from common import CONFIG, DELAY, MANUAL, PAGES, UA, page_id, robots_for, session, sources
+from common import DELAY, PAGES, UA, page_id, robots_for, session, sources
+from manual import read_manual
 
 MIN_WORDS = 80  # below this the page is probably a nav shell; flagged, still saved
 
@@ -51,40 +52,30 @@ def scrape_host(urls):
     return out
 
 
-def read_manual():
-    out = []
-    for name, info in (CONFIG.get("manual") or {}).items():
-        path = MANUAL / name
-        if not path.exists():
-            print(f"SKIP  {name}: not saved in {MANUAL.name}/ yet")
-            continue
-        pages = [p.extract_text() or "" for p in PdfReader(path).pages]
-        out.append((info["url"], info.get("category", "manual"), (info["title"], "\n\n".join(pages)), None))
-    return out
-
-
 def main():
     PAGES.mkdir(parents=True, exist_ok=True)
-    by_host = defaultdict(list)
-    for url, cat in sources():
-        by_host[urlparse(url).netloc].append((url, cat))
-
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        results = [r for batch in ex.map(scrape_host, by_host.values()) for r in batch]
-    results += read_manual()
+    results = []
+    if "--manual" not in sys.argv:
+        by_host = defaultdict(list)
+        for url, cat in sources():
+            by_host[urlparse(url).netloc].append((url, cat))
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            results = [r for batch in ex.map(scrape_host, by_host.values()) for r in batch]
+    results += [(p["url"], p["category"], (p["title"], p["text"]), None, True) for p in read_manual()]
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     saved, failed, thin, words = 0, [], [], 0
-    for url, cat, got, err in results:
+    for url, cat, got, err, *manual in results:
         if err:
             failed.append((url, err))
             continue
         title, text = got
         n = len(text.split())
-        if n < MIN_WORDS:
+        if n < MIN_WORDS and not manual:
             thin.append((url, n))
         words += n
-        rec = {"id": page_id(url), "url": url, "category": cat, "title": title, "text": text, "fetched_at": now}
+        rec = {"id": page_id(url), "url": url, "category": cat, "title": title, "text": text,
+               "manual": bool(manual), "fetched_at": now}
         (PAGES / f"{rec['id']}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1))
         saved += 1
 

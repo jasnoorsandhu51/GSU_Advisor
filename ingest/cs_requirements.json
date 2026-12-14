@@ -1,0 +1,116 @@
+{
+  "program": "Computer Science, B.S.",
+  "catalog": "2026-2027 Undergraduate Catalog",
+  "source": "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5769#computer-science-bs",
+  "schema": {
+    "course": "\"SUBJ 1234\" string",
+    "one_of": "any one alternative satisfies the item",
+    "all_of": "every listed course is needed",
+    "pattern": "{subject?, level_min, level_max}: matches courses by subject and number",
+    "electives": "courses not already used by a requirement, counted until hours (and min_courses) are met"
+  },
+  "rules": {
+    "total_hours_min": 120,
+    "institutional_gpa_min": 2.0,
+    "major_gpa_min": 2.0,
+    "major_gpa_areas": ["major_area", "additional_courses"],
+    "lowest_grade_that_counts": "C-",
+    "minor_required": false,
+    "max_attempts": {
+      "limit": 2,
+      "courses": ["CSC 1301", "CSC 1301L", "CSC 1302", "CSC 1302L", "CSC 2510", "MATH 2420", "MATH 1113", "MATH 2211"]
+    },
+    "notes": [
+      "Grades of C- satisfy graduation requirements, but some prerequisites require a C or higher (catalog section 1460).",
+      "Only 3 of the 4 hours of MATH 2211 and MATH 2212 count in the core areas; the 4th 'rollover' hour counts in the Field of Study."
+    ]
+  },
+  "equivalents": {
+    "CSC 1301K": ["CSC 1301", "CSC 1301L"],
+    "CSC 1302K": ["CSC 1302", "CSC 1302L"],
+    "_note": "Combined K courses equal the lecture + lab (L) pair. Applies to every K course in the Field Electives list (e.g. PHYS 2211K)."
+  },
+  "areas": [
+    {
+      "id": "core",
+      "name": "Core IMPACTS",
+      "hours": 42,
+      "required": ["MATH 2211"],
+      "notes": [
+        "Hours = 120 total minus Field of Study (18), Major Area (48) and Additional Courses (12).",
+        "Mathematics & Quantitative Skills must be MATH 1113 or a higher-level MATH course.",
+        "MATH 2211 (or higher) is recommended in Technology, Mathematics & Sciences; any lab-science sequence open to science majors is allowed.",
+        "Other core areas are audited by hours only."
+      ]
+    },
+    {
+      "id": "field_of_study",
+      "name": "Field of Study Area",
+      "hours": 18,
+      "required": [
+        "MATH 2212",
+        {"all_of": ["CSC 1301", "CSC 1301L"]},
+        {"all_of": ["CSC 1302", "CSC 1302L"]},
+        {"one_of": ["CSC 2510", "MATH 2420"]}
+      ],
+      "electives": {
+        "courses": [
+          "ACCT 2101", "ACCT 2102", "ASTR 1010K", "ASTR 1020K",
+          "BIOL 1103", "BIOL 1103L", "BIOL 1104", "BIOL 1104L",
+          "BIOL 2107", "BIOL 2107L", "BIOL 2108", "BIOL 2108L",
+          "CHEM 1211", "CHEM 1211L", "CHEM 1212", "CHEM 1212L", "CHEM 2400",
+          {"one_of": ["CSC 2920", "PHIL 2920"]},
+          "ECON 2105", "ECON 2106",
+          "GEOL 1121", "GEOL 1121L", "GEOL 1122", "GEOL 1122L",
+          "MATH 2215", "PHIL 1010", "PHYS 2211K", "PHYS 2212K", "SCOM 1500", "SCOM 2300"
+        ],
+        "patterns": [{"label": "World language at the 2001 or 2002 level", "number_in": [2001, 2002]}]
+      },
+      "notes": [
+        "MATH 2212 counts here unless it was taken in a core area.",
+        "Each 4-hour math course counted in a core area carries 1 hour over to this area (1-2 hours).",
+        "Hours above 18 count as electives."
+      ]
+    },
+    {
+      "id": "major_area",
+      "name": "Major Area",
+      "hours": 48,
+      "required": [
+        "MATH 2641",
+        "MATH 3020",
+        "CSC 3350",
+        "CSC 2720",
+        {"all_of": ["CSC 3210", "CSC 3210L"]},
+        "CSC 3320",
+        {"one_of": ["CSC 4320", "CSC 4330"]},
+        {"one_of": [{"all_of": ["CSC 4351", "CSC 4352"]}, "CSC 4350"]},
+        "CSC 4520"
+      ],
+      "electives": {
+        "hours": 16,
+        "min_courses": 4,
+        "patterns": [{"subject": "CSC", "level_min": 3000, "level_max": 4999}],
+        "courses": ["CSC 2920"],
+        "exclude": ["CSC 3900", "CSC 4940", "CSC 4990", "CSC 4995", "CSC 4998"]
+      },
+      "notes": [
+        "CSC 3350 is the CTW requirement (4 hours); the required CSC courses after it total 22 hours.",
+        "Up to two 3000/4000-level Major Area courses from the B.S. in Data Science or the Bachelor of Information Technology may count as CSC electives if not used elsewhere (e.g. a minor). Needs a manual check."
+      ]
+    },
+    {
+      "id": "additional_courses",
+      "name": "Additional Courses Area",
+      "hours": 12,
+      "electives": {
+        "patterns": [{"level_min": 2000, "level_max": 4999}]
+      },
+      "notes": [
+        "CSC 3900 counts only here, never in the Major Area.",
+        "Internship / co-op elective credit can count here with department approval.",
+        "Further electives are taken as needed to reach 120 total hours."
+      ]
+    }
+  ]
+}

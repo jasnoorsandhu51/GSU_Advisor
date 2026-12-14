@@ -226,4 +226,54 @@ sources:
     - https://honors.gsu.edu/
 
 # Hand-saved PDFs in ingest/data/manual/  (file name -> where it came from)
-manual: {}
+# format: catalog (default) | courses (one page per course) | calendar. See manual.py.
+# Section URLs come from the PDFs' own links where known, else the parent page + an anchor.
+manual:
+  cs-bs-program.pdf:
+    title: "Computer Science, B.S. (2026-2027 Undergraduate Catalog)"
+    url: https://catalogs.gsu.edu/content.php?catoid=46&navoid=5769#computer-science-bs
+    category: cs_program
+    headings: [Program Academic Regulations, University Grade-Point Average and Grade Requirements,
+               Degree Requirements, Field Electives, CSC Elective Courses, Additional Opportunities,
+               Cooperative Education and Internship Programs, Graduation with Distinction in the Major]
+  csc-courses.pdf:
+    url: https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1
+    category: cs_program
+    format: courses
+  reg-1302-general-information.pdf:
+    title: "1302 General Information (Academic Regulations)"
+    url: https://catalogs.gsu.edu/content.php?catoid=46&navoid=5943#1302
+    category: advising_policies
+  reg-1310-advisement.pdf:
+    title: "1310 Academic Advisement and Development"
+    url: https://catalogs.gsu.edu/content.php?catoid=46&navoid=5884
+    category: advising_policies
+  reg-1320-course-credit.pdf:
+    title: "1320 Course Credit (transfer, exam, and other credit)"
+    url: https://catalogs.gsu.edu/content.php?catoid=46&navoid=5888
+    category: advising_policies
+  reg-1330-registering.pdf:
+    title: "1330 Registering for Classes"
+    url: https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893
+    category: advising_policies
+  reg-1340-classification.pdf:
+    title: "1340 Classification of Students and Courses"
+    url: https://catalogs.gsu.edu/content.php?catoid=46&navoid=5943#1340
+    category: advising_policies
+  deg-1400-overview.pdf:
+    title: "1400 University Degree Requirements and Graduation"
+    url: https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948
+    category: advising_policies
+  deg-1410-core-curriculum.pdf:
+    title: "1410 Core IMPACTS Curriculum Requirements"
+    url: https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1410
+    category: courses_core
+  deg-1490-graduation.pdf:
+    title: "1490 Graduation Information (Bachelor's)"
+    url: https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1490
+    category: advising_policies
+  academic-calendar.pdf:
+    title: "Academic calendar and exam schedule (Office of the Registrar)"
+    url: https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/
+    category: advising_policies
+    format: calendar

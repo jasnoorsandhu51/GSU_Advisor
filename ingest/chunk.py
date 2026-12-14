@@ -1,6 +1,7 @@
 """Turn scraped pages into retrieval chunks that carry title / url / section.
 
 - Boilerplate (contact footers etc. repeated across a site) is kept once per site, stripped elsewhere.
+  Manual PDFs are already clean (manual.py).
 - Markdown is split into blocks (paragraphs, lists, tables); blocks are packed up to `words`,
   with trailing blocks (up to `overlap` words) repeated at the start of the next chunk.
 - Big tables are split by rows with the header row repeated, so every piece stays readable.
@@ -23,9 +24,12 @@ def load_pages():
 
 
 def strip_boilerplate(pages):
-    """Drop lines repeated on >=3 pages and >=40% of a host's pages, except on the host's first page."""
+    """Drop lines repeated on >=3 pages and >=40% of a host's pages, except on the host's first page.
+    Manual PDFs are cleaned in manual.py and skipped here (course pages share lines like "3 Credit Hours")."""
     by_host = defaultdict(list)
     for p in pages:
+        if p.get("manual"):
+            continue
         by_host[urlparse(p["url"]).netloc].append(p)
     for host_pages in by_host.values():
         counts = Counter(l for p in host_pages for l in {x.strip() for x in p["text"].splitlines() if x.strip()})
