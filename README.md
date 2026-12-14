@@ -5,7 +5,7 @@ A retrieval-augmented assistant that answers Georgia State University questions 
 > Work in progress. Unofficial student project, not affiliated with Georgia State University.
 
 ## Stack
-React (Vite) · Express · Pinecone · Supabase (Auth + Postgres + Storage) · Llama 3.3 via Groq · Gemini (eval judge) · Python (ingestion + evals) · Vercel
+React (Vite) · Express · Pinecone · Supabase (Auth + Postgres + Storage) · gpt-oss-120b via Groq · Gemini (eval judge) · Python (ingestion + evals) · Vercel
 
 ## Local setup
 ```bash
@@ -15,7 +15,7 @@ pip install -r ingest/requirements.txt
 python ingest/check_env.py    # verifies every key
 python ingest/create_index.py # creates the Pinecone index
 ```
-Then run `supabase/migrations/0001_chat_history.sql` in the Supabase SQL editor.
+Then run `supabase/migrations/0001_chat_history.sql` and `0002_grants.sql` in the Supabase SQL editor.
 
 ## Origin
 Started as a team project for a GSU Software Engineering course; rebuilt and extended solo.

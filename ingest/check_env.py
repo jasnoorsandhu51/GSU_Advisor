@@ -68,20 +68,38 @@ def pinecone_check():
     return f"key ok, index '{index}' exists"
 
 
+def sb_headers(key):
+    # New-style keys (sb_publishable_/sb_secret_) go in `apikey` only; legacy JWT keys also as Bearer.
+    return {"apikey": key} if key.startswith("sb_") else {"apikey": key, "Authorization": f"Bearer {key}"}
+
+
 def supabase():
-    url, key = need("SUPABASE_URL").rstrip("/"), need("SUPABASE_ANON_KEY")
-    need("SUPABASE_SERVICE_ROLE_KEY")
-    r = requests.get(
-        f"{url}/rest/v1/chat_sessions",
-        params={"select": "id", "limit": 1},
-        headers={"apikey": key, "Authorization": f"Bearer {key}"},
-        timeout=15,
-    )
-    if r.status_code == 200:
-        return "keys ok, chat_sessions table exists"
-    if r.status_code == 404 or "PGRST205" in r.text:
-        return "key ok, but tables missing (run supabase/migrations/0001_chat_history.sql)"
-    raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+    url = need("SUPABASE_URL").rstrip("/")
+    anon, secret = need("SUPABASE_ANON_KEY"), need("SUPABASE_SERVICE_ROLE_KEY")
+
+    s = requests.get(f"{url}/auth/v1/settings", headers=sb_headers(anon), timeout=15)
+    if s.status_code != 200:
+        raise RuntimeError(f"anon key rejected: HTTP {s.status_code}")
+    if not s.json().get("external", {}).get("anonymous_users"):
+        raise RuntimeError("anonymous sign-ins disabled (Authentication -> Sign In / Providers)")
+
+    for table in ("chat_sessions", "chat_messages"):
+        r = requests.get(
+            f"{url}/rest/v1/{table}", params={"select": "id", "limit": 1},
+            headers=sb_headers(secret), timeout=15,
+        )
+        if r.status_code == 404 or "PGRST205" in r.text:
+            raise RuntimeError(f"{table} missing (run supabase/migrations/0001_chat_history.sql)")
+        if "42501" in r.text:
+            raise RuntimeError(f"no grants on {table} (run supabase/migrations/0002_grants.sql)")
+        if r.status_code != 200:
+            raise RuntimeError(f"{table}: HTTP {r.status_code}: {r.text[:200]}")
+
+    # With no user session the anon role must see nothing.
+    r = requests.get(f"{url}/rest/v1/chat_sessions", params={"select": "id"}, headers=sb_headers(anon), timeout=15)
+    if r.status_code == 200 and r.json():
+        raise RuntimeError("anon key can read chat_sessions rows: check RLS")
+    return "keys ok, tables + grants ok, anonymous sign-ins on"
 
 
 def frontend_vars():
