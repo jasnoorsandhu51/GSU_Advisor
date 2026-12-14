@@ -1,0 +1,73 @@
+// Retrieval + prompt assembly. Pinecone embeds the query itself (integrated llama-text-embed-v2).
+import { readFileSync } from 'node:fs';
+import { Pinecone } from '@pinecone-database/pinecone';
+
+const env = process.env;
+export const TOP_K = Number(env.TOP_K || 5);
+// Top-hit score below this = nothing relevant in the corpus: answer "don't know" without calling the LLM.
+// Calibrated on vector scores (off-topic <= ~0.19, real GSU questions >= ~0.26). Recalibrate if RERANK is on.
+export const MIN_SCORE = Number(env.MIN_SCORE || 0.22);
+const RERANK = env.RERANK === '1';
+const RERANK_MODEL = 'bge-reranker-v2-m3';
+
+const SYSTEM = readFileSync(new URL('../prompts/system.md', import.meta.url), 'utf8');
+const MAX_HISTORY = 6; // messages sent to the LLM besides the system prompt (Groq free tier: 8K tokens/min)
+const MAX_CHARS = 1500; // per history message
+
+let index;
+function pinecone() {
+  index ??= new Pinecone({ apiKey: env.PINECONE_API_KEY }).index({ name: env.PINECONE_INDEX, namespace: env.PINECONE_NAMESPACE });
+  return index;
+}
+
+// Short follow-ups ("what about summer?") retrieve poorly alone, so they carry the previous question along.
+export function retrievalQuery(messages) {
+  const users = messages.filter((m) => m.role === 'user').map((m) => m.content.trim());
+  const last = users.at(-1);
+  return users.length > 1 && last.split(/\s+/).length < 8 ? `${users.at(-2)}\n${last}` : last;
+}
+
+export async function retrieve(query) {
+  const res = await pinecone().searchRecords({
+    query: { topK: RERANK ? TOP_K * 3 : TOP_K, inputs: { text: query } },
+    fields: ['chunk_text', 'title', 'url', 'section'],
+    ...(RERANK && { rerank: { model: RERANK_MODEL, rankFields: ['chunk_text'], topN: TOP_K } }),
+  });
+  return res.result.hits.map((h, i) => ({
+    n: i + 1,
+    id: h._id,
+    score: Number(h._score.toFixed(4)),
+    title: h.fields.title,
+    url: h.fields.url,
+    section: h.fields.section || '',
+    text: h.fields.chunk_text,
+  }));
+}
+
+export function buildMessages(messages, sources, today = new Date()) {
+  const block = sources.map((s) => `[${s.n}] ${s.url}\n${s.text}`).join('\n\n---\n\n');
+  // Function replacements: source text contains "$" (fees), which string replacements would interpret.
+  const system = SYSTEM.replace('{{today}}', () => today.toISOString().slice(0, 10)).replace('{{sources}}', () => block);
+  const history = messages.slice(-MAX_HISTORY).map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
+  return [{ role: 'system', content: system }, ...history];
+}
+
+// gpt-oss sometimes cites in its native browsing format (【1†L15-L18】). Rewrite to [1] while streaming:
+// text from an unclosed 【 is held back until its 】 arrives.
+export function citationFixer() {
+  let held = '';
+  const fix = (t) => t.replace(/【(\d+)[^】]*】/g, '[$1]');
+  return {
+    push(text) {
+      const t = held + text;
+      const open = t.lastIndexOf('【');
+      const cut = open > t.lastIndexOf('】') && t.length - open < 40 ? open : t.length;
+      held = t.slice(cut);
+      return fix(t.slice(0, cut));
+    },
+    flush: () => fix(held),
+  };
+}
+
+// What the client gets: enough to render source chips, not the chunk text.
+export const publicSource = ({ n, title, url, section, score }) => ({ n, title, url, section, score });

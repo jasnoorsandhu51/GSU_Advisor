@@ -20,5 +20,13 @@ python ingest/build_index.py    # chunk + load Pinecone namespace w300-o50
 ```
 Then run `supabase/migrations/0001_chat_history.sql` and `0002_grants.sql` in the Supabase SQL editor.
 
+API (Node 24, see `.nvmrc`):
+```bash
+nvm use && npm install
+npm run api                   # http://localhost:3001
+npm test -w api
+```
+`POST /api/chat` takes `{messages: [{role, content}]}` with a Supabase access token (`Authorization: Bearer ...`, guests included) and streams server-sent events: `sources`, `delta` (answer text, citations as `[n]`), then `done` or `error`.
+
 ## Origin
 Started as a team project for a GSU Software Engineering course; rebuilt and extended solo.

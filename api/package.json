@@ -1,0 +1,16 @@
+{
+  "name": "gsu-advisor-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=../.env --watch _dev.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@pinecone-database/pinecone": "^10.0.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "openai": "^7.74.0"
+  }
+}

@@ -1,0 +1,7 @@
+# Only the API (and, from phase 5, the web app) deploy. Python ingest/evals stay local.
+ingest/
+evals/
+supabase/
+.venv/
+*.py
+*.pdf
