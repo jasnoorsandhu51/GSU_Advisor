@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# node
+node_modules/
+dist/
+.vercel/
+
+# python
+__pycache__/
+.venv/
+*.pyc
+
+# scraped raw data (regenerable)
+ingest/data/
+
+# os / editor
+.DS_Store
+.vscode/
+*.log

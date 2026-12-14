@@ -1,0 +1,21 @@
+# GSU Advisor
+
+A retrieval-augmented assistant that answers Georgia State University questions with cited sources from official GSU pages.
+
+> Work in progress. Unofficial student project, not affiliated with Georgia State University.
+
+## Stack
+React (Vite) · Express · Pinecone · Supabase (Auth + Postgres + Storage) · Llama 3.3 via Groq · Gemini (eval judge) · Python (ingestion + evals) · Vercel
+
+## Local setup
+```bash
+cp .env.example .env          # fill in keys
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r ingest/requirements.txt
+python ingest/check_env.py    # verifies every key
+python ingest/create_index.py # creates the Pinecone index
+```
+Then run `supabase/migrations/0001_chat_history.sql` in the Supabase SQL editor.
+
+## Origin
+Started as a team project for a GSU Software Engineering course; rebuilt and extended solo.
