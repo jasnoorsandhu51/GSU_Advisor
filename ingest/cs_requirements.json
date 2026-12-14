@@ -14,14 +14,31 @@
     "institutional_gpa_min": 2.0,
     "major_gpa_min": 2.0,
     "major_gpa_areas": ["major_area", "additional_courses"],
-    "lowest_grade_that_counts": "C-",
+    "grades_that_earn_hours": ["A", "B", "C", "D", "S", "P"],
+    "d_grade_hours_max": 12,
+    "final_attempt_only": true,
+    "no_incompletes": true,
+    "residence": {
+      "gsu_hours_min_fraction": 0.25,
+      "gsu_hours_gpa_min": 2.0,
+      "major_upper_level_gsu_fraction": 0.5,
+      "not_residence_credit": ["transfer", "credit by examination", "credit by validation", "CLEP", "AP", "IB"]
+    },
+    "hours_excluded": {
+      "course_number_below": 1000,
+      "courses": ["GSU 1010", "GSU 1050", "GSU 1060", "KH 1020", "KH 1030"]
+    },
     "minor_required": false,
     "max_attempts": {
       "limit": 2,
       "courses": ["CSC 1301", "CSC 1301L", "CSC 1302", "CSC 1302L", "CSC 2510", "MATH 2420", "MATH 1113", "MATH 2211"]
     },
     "notes": [
-      "Grades of C- satisfy graduation requirements, but some prerequisites require a C or higher (catalog section 1460).",
+      "Grades of C- satisfy graduation requirements, but some prerequisites require a C or higher (catalog 1460).",
+      "At most 12 hours of D grades (GSU and transfer combined) apply toward the degree (catalog 1450).",
+      "Residence (catalog 1440): 25% of the degree's hours at GSU with at least a 2.00 average, and at least half of the major's 3000-4000 level hours at GSU.",
+      "Repeated courses: only the final attempt counts, for both hours and applicability (catalog 1460, 1480).",
+      "No grade of I (Incomplete) may remain on the record at graduation (catalog 1470).",
       "Only 3 of the 4 hours of MATH 2211 and MATH 2212 count in the core areas; the 4th 'rollover' hour counts in the Field of Study."
     ]
   },
