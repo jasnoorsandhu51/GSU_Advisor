@@ -8,36 +8,13 @@ import sys
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 from urllib.parse import urlparse
-from urllib.robotparser import RobotFileParser
 
 import requests
-import yaml
 
-CONFIG = yaml.safe_load((Path(__file__).parent / "sources.yaml").read_text())
-UA = CONFIG["user_agent"]
-DELAY = 0.5  # seconds between requests to the same host
+from common import CONFIG, DELAY, robots_for, session, UA
+
 MIN_BYTES = 2000  # smaller than this is a stub, error shell, or bot challenge
-
-session = requests.Session()
-session.headers["User-Agent"] = UA
-
-
-def robots_for(host):
-    rp = RobotFileParser()
-    try:
-        r = session.get(f"https://{host}/robots.txt", timeout=15)
-    except requests.RequestException:
-        rp.allow_all = True  # unreachable robots.txt: the page fetch will report the real problem
-        return rp
-    if r.status_code in (401, 403):
-        rp.disallow_all = True
-    elif r.status_code >= 400:
-        rp.allow_all = True
-    else:
-        rp.parse(r.text.splitlines())
-    return rp
 
 
 def check(url, rp):

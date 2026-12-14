@@ -20,3 +20,6 @@ ingest/data/
 .DS_Store
 .vscode/
 *.log
+
+# personal documents (transcripts etc.)
+*.pdf

@@ -1,9 +1,10 @@
 # Corpus for the GSU Advisor index. Edit freely: add/remove URLs, rename categories.
 # Every URL here came from the site's own sitemap. Verify with:  python ingest/check_sources.py
 #
-# Not included because they refuse automated clients (403 / bot challenge):
-#   registrar.gsu.edu (academic calendar, registration guide, graduation)
-#   catalogs.gsu.edu content/program pages, codeofconduct.gsu.edu
+# Not scraped because they refuse automated clients (403 / bot challenge):
+#   registrar.gsu.edu, catalogs.gsu.edu content/program pages, codeofconduct.gsu.edu
+# Pages from those sites go under `manual:` instead: save the page from your browser
+# as a PDF into ingest/data/manual/ and list it below with the URL it came from.
 
 user_agent: "gsu-advisor/0.1 (unofficial student project; +https://github.com/jasnoorsandhu51/GSU_Advisor)"
 
@@ -26,6 +27,40 @@ sources:
     - https://csds.gsu.edu/graduate-faqs/
     - https://mathstat.gsu.edu/undergraduate-advising-information/
     - https://mathstat.gsu.edu/undergraduate-registration-support/
+
+  courses_core:
+    # Core IMPACTS (GSU's core curriculum) area definitions + approved courses
+    - https://cetloe.gsu.edu/instructor-resources/constructing-a-syllabus/core-impacts-faqs/
+    - https://cetloe.gsu.edu/instructor-resources/constructing-a-syllabus/institution/
+    - https://cetloe.gsu.edu/instructor-resources/constructing-a-syllabus/mathematics/
+    - https://cetloe.gsu.edu/instructor-resources/constructing-a-syllabus/citizenship/
+    - https://cetloe.gsu.edu/instructor-resources/constructing-a-syllabus/communicating-in-writing/
+    - https://cetloe.gsu.edu/instructor-resources/constructing-a-syllabus/humanities/
+    - https://cetloe.gsu.edu/instructor-resources/constructing-a-syllabus/social-sciences/
+    - https://cetloe.gsu.edu/instructor-resources/constructing-a-syllabus/technology-math-sciences-stem/
+    - https://cas.gsu.edu/catalog-description-and-approved-courses/
+    # registration, petitions, substitutions
+    - https://cas.gsu.edu/registration-tips/
+    - https://cas.gsu.edu/cas-oaa-course-and-registration-assistance/
+    - https://cas.gsu.edu/request-to-substitute-courses/
+    - https://cas.gsu.edu/request-to-transfer-credit/
+    - https://cas.gsu.edu/senior-advisement-90-credit-hours/
+    - https://cas.gsu.edu/senior-advisement-90-credit-hours/course-petitions/
+    - https://honors.gsu.edu/academics/registration/
+    - https://isss.gsu.edu/placement-tests/
+    # department course pages CS majors touch (math, science, writing, comm)
+    - https://mathstat.gsu.edu/undergraduate/
+    - https://mathstat.gsu.edu/undergraduate-courses/
+    - https://mathstat.gsu.edu/undergraduate-forms-and-policies/
+    - https://english.gsu.edu/first-year-writing-program/for-students/
+    - https://chemistry.gsu.edu/build-your-schedule/
+    - https://chemistry.gsu.edu/undergraduate-registration-faqs/
+    - https://biology.gsu.edu/academics/biology-registration-guide/
+    - https://communication.gsu.edu/projected-course-schedule/
+    - https://aysps.gsu.edu/undergraduate-students/undergraduate-courses/
+    - https://csds.gsu.edu/gsu-resources/
+    - https://library.gsu.edu/find-materials/course-reserves-for-students/
+    - https://success.students.gsu.edu/online-academic-support/
 
   admissions:
     - https://admissions.gsu.edu/bachelors-degree/apply/
@@ -189,3 +224,6 @@ sources:
     - https://www.gsu.edu/weather/
     - https://perimeter.gsu.edu/student-experience/campuses/
     - https://honors.gsu.edu/
+
+# Hand-saved PDFs in ingest/data/manual/  (file name -> where it came from)
+manual: {}

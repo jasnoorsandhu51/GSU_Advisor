@@ -14,6 +14,9 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r ingest/requirements.txt
 python ingest/check_env.py    # verifies every key
 python ingest/create_index.py # creates the Pinecone index
+python ingest/check_sources.py  # every source reachable + allowed by robots.txt
+python ingest/scrape.py         # pages -> ingest/data/pages/ (local only)
+python ingest/build_index.py    # chunk + load Pinecone namespace w300-o50
 ```
 Then run `supabase/migrations/0001_chat_history.sql` and `0002_grants.sql` in the Supabase SQL editor.
 
