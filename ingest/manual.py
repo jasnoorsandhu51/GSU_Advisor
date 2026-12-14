@@ -1,15 +1,14 @@
-"""Turn hand-saved browser PDFs (sources.yaml `manual:`) into clean markdown pages.
+"""Turn hand-saved files (sources.yaml `manual:`) into clean markdown pages.
 
-Formats (`format:` per entry):
+.md files are used as written (hand-transcribed sources whose PDF was discarded).
+PDF formats (`format:` per entry):
   catalog   a catalog page: print-view chrome removed, numbered sections (1330.10 ...) and
             area lines ("Major Area (48 Hours)") become headings; extra `headings:` optional.
   courses   catalog course listing: one page per course, so each course is its own chunk.
-  calendar  registrar calendar widget dump: events parsed, deduped, grouped by session.
 """
 
 import re
 import unicodedata
-from datetime import datetime
 
 from pypdf import PdfReader
 
@@ -24,8 +23,6 @@ FOOTER = "About (https://www.gsu.edu/about/)"
 SECTION = re.compile(r"^(1\d{3}(?:\.\d{2})?) \S")
 AREA = re.compile(r"^[A-Z][^.()]{2,70} \((?:\d+(?:-\d+)? )?(?:Credit )?Hours\)$")
 COURSE = re.compile(r"^([A-Z]{2,4} \d{4}[A-Z]?) - (.+)$")
-EVENT = re.compile(r"^([A-Z]{3} \d{2})(?: - ([A-Z]{3} \d{2}))?(.+?) \(https?://calendar\.gsu\.edu")
-TERM = re.compile(r"^(Fall|Spring|Summer) (\d{4})$")
 
 
 def pdf_lines(path):
@@ -85,45 +82,6 @@ def courses(lines):
     return [(code, title, "\n".join(body)) for code, title, body in found if body]
 
 
-def calendar(lines):
-    term, events, notes = None, {}, []
-    for l in lines:
-        s = l.strip()
-        if m := TERM.match(s):
-            term = (m.group(1), int(m.group(2)))
-            continue
-        if term and (m := EVENT.match(s)):
-            start, end, name = m.group(1), m.group(2), m.group(3).strip()
-            events.setdefault(term, set()).add((start, end, name))
-        elif s.startswith("*") or s.startswith("Exam periods") or s.startswith("If exams") or s.startswith("appropriate contact"):
-            notes.append(s)
-
-    def date(term, md):
-        season, year = term
-        d = datetime.strptime(f"{md} {year}", "%b %d %Y")
-        return d.replace(year=year - 1) if season == "Spring" and d.month >= 8 else d
-
-    def fmt(term, start, end):
-        a = date(term, start)
-        return a.strftime("%b %-d, %Y") + (f" to {date(term, end).strftime('%b %-d, %Y')}" if end else "")
-
-    sessions = [("Full Semester", "Full Semester"), ("Mini-Mester I (MMI)", "MMI"), ("Mini-Mester II (MMII)", "MMII")]
-    out = []
-    for term, evs in events.items():
-        ordered = sorted(evs, key=lambda e: date(term, e[0]))
-        name = f"{term[0]} {term[1]}"
-        groups = [(f"{name} registration and payment dates (all sessions)",
-                   [e for e in ordered if not any(re.search(rf"\b{tag}\b", e[2]) for _, tag in sessions)])]
-        groups += [(f"{name} {label} calendar", [e for e in ordered if re.search(rf"\b{tag}\b", e[2])])
-                   for label, tag in sessions]
-        for heading, evs in groups:
-            if evs:
-                out += ["", f"## {heading}", ""] + [f"- {fmt(term, s, e)}: {n}" for s, e, n in evs]
-    if notes:
-        out += ["", "## Notes and final exam expectations", ""] + list(dict.fromkeys(notes))
-    return "\n".join(out).strip()
-
-
 def read_manual():
     """Yield page dicts {url, category, title, text} for every manual PDF that is on disk."""
     for name, info in (CONFIG.get("manual") or {}).items():
@@ -131,13 +89,14 @@ def read_manual():
         if not path.exists():
             print(f"SKIP  {name}: not saved in {MANUAL.name}/ yet")
             continue
-        lines, kind = pdf_lines(path), info.get("format", "catalog")
         base = {"category": info.get("category", "manual")}
+        if path.suffix == ".md":
+            yield {**base, "url": info["url"], "title": info["title"], "text": path.read_text().strip()}
+            continue
+        lines, kind = pdf_lines(path), info.get("format", "catalog")
         if kind == "courses":
             for code, title, text in courses(lines):
                 anchor = code.replace(" ", "") if code else "definitions"
                 yield {**base, "url": f"{info['url']}#{anchor}", "title": title, "text": text}
-        elif kind == "calendar":
-            yield {**base, "url": info["url"], "title": info["title"], "text": calendar(lines)}
         else:
             yield {**base, "url": info["url"], "title": info["title"], "text": catalog(lines, info.get("headings", ()))}

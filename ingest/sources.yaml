@@ -226,7 +226,7 @@ sources:
     - https://honors.gsu.edu/
 
 # Hand-saved PDFs in ingest/data/manual/  (file name -> where it came from)
-# format: catalog (default) | courses (one page per course) | calendar. See manual.py.
+# PDFs: format catalog (default) | courses (one page per course). .md files are read as is. See manual.py.
 # Section URLs come from the PDFs' own links where known, else the parent page + an anchor.
 manual:
   cs-bs-program.pdf:
@@ -272,8 +272,7 @@ manual:
     title: "1490 Graduation Information (Bachelor's)"
     url: https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1490
     category: advising_policies
-  academic-calendar.pdf:
-    title: "Academic calendar and exam schedule (Office of the Registrar)"
+  academic-calendar-2026-27.md:  # transcribed from the registrar's 2026-27 calendar PDFs (Fall, Spring, Summer)
+    title: "2026-2027 academic calendar (Office of the Registrar)"
     url: https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/
     category: advising_policies
-    format: calendar
