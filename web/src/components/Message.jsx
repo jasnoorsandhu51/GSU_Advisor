@@ -2,8 +2,10 @@ import { useState } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
+import { canSpeak, speak, stopSpeaking, useSpeaking } from '../lib/speech.js';
 import { Panther } from './art.jsx';
-import { IconCheck, IconCopy, IconRetry, IconThumbDown, IconThumbUp } from './icons.jsx';
+import Audit from './Audit.jsx';
+import { IconCheck, IconCopy, IconRetry, IconSpeaker, IconStop, IconThumbDown, IconThumbUp } from './icons.jsx';
 
 const host = (url) => {
   try {
@@ -108,6 +110,22 @@ function CopyButton({ text }) {
   );
 }
 
+function SpeakButton({ id, text }) {
+  const speaking = useSpeaking() === id;
+  if (!canSpeak) return null;
+  return (
+    <button
+      onClick={() => (speaking ? stopSpeaking() : speak(id, text))}
+      aria-label={speaking ? 'Stop reading' : 'Read aloud'}
+      aria-pressed={speaking}
+      title={speaking ? 'Stop reading' : 'Read aloud'}
+      className={`grid size-7 place-items-center rounded-md transition hover:bg-fill ${speaking ? 'text-accent' : 'text-ink-3 hover:text-ink'}`}
+    >
+      {speaking ? <IconStop className="size-[15px]" /> : <IconSpeaker className="size-[15px]" />}
+    </button>
+  );
+}
+
 function Feedback({ rating, onRate }) {
   const thumb = (value, label, Icon) => (
     <button
@@ -130,6 +148,12 @@ function Feedback({ rating, onRate }) {
   );
 }
 
+const WAITING = {
+  searching: () => 'Searching GSU pages',
+  reading: () => 'Reading your transcript',
+  writing: (m) => (m.audit ? 'Writing a summary' : `Reading ${m.sources.length} source${m.sources.length === 1 ? '' : 's'}`),
+};
+
 export default function Message({ message: m, onRetry, onRate }) {
   if (m.role === 'user') {
     return (
@@ -142,7 +166,7 @@ export default function Message({ message: m, onRetry, onRate }) {
   }
 
   const sources = m.sources ?? [];
-  const waiting = !m.content && (m.status === 'searching' || m.status === 'writing');
+  const waiting = !m.content && m.status in WAITING;
   return (
     <div className="rise leading-7">
       <div className="mb-2 flex items-center gap-2">
@@ -151,11 +175,9 @@ export default function Message({ message: m, onRetry, onRate }) {
         </span>
         <span className="text-[13px] font-semibold">Martin</span>
       </div>
-      {waiting && (
-        <p className="shimmer text-[14px] font-medium">
-          {m.status === 'searching' ? 'Searching GSU pages' : `Reading ${sources.length} source${sources.length === 1 ? '' : 's'}`}
-        </p>
-      )}
+      {m.audit && <Audit audit={m.audit} />}
+
+      {waiting && <p className="shimmer text-[14px] font-medium">{WAITING[m.status]({ ...m, sources })}</p>}
 
       {m.content && (
         <div className="break-words">
@@ -186,6 +208,7 @@ export default function Message({ message: m, onRetry, onRate }) {
           <Sources sources={sources} content={m.content} />
           <div className="-ml-1.5 mt-2 flex items-center gap-0.5">
             <CopyButton text={m.content} />
+            <SpeakButton id={m.key ?? m.id} text={m.content} />
             {onRate && sources.length > 0 && <Feedback rating={m.rating} onRate={onRate} />}
           </div>
         </>

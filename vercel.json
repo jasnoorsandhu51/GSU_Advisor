@@ -6,6 +6,6 @@
   "outputDirectory": "web/dist",
   "rewrites": [{ "source": "/api/(.*)", "destination": "/api" }],
   "functions": {
-    "api/index.js": { "includeFiles": "api/prompts/**", "maxDuration": 60 }
+    "api/index.js": { "includeFiles": "api/{prompts,data}/**", "maxDuration": 60 }
   }
 }

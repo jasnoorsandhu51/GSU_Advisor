@@ -18,6 +18,7 @@
     "d_grade_hours_max": 12,
     "final_attempt_only": true,
     "no_incompletes": true,
+    "combined_lab_min_hours": 4,
     "residence": {
       "gsu_hours_min_fraction": 0.25,
       "gsu_hours_gpa_min": 2.0,
@@ -39,6 +40,7 @@
       "Residence (catalog 1440): 25% of the degree's hours at GSU with at least a 2.00 average, and at least half of the major's 3000-4000 level hours at GSU.",
       "Repeated courses: only the final attempt counts, for both hours and applicability (catalog 1460, 1480).",
       "No grade of I (Incomplete) may remain on the record at graduation (catalog 1470).",
+      "Before the lecture/lab split, CSC 1301, 1302 and 3210 were single 4-hour courses: one taken for 4+ hours also covers its L lab (the catalog lists them today as a 3-hour lecture plus a 1-hour lab).",
       "Only 3 of the 4 hours of MATH 2211 and MATH 2212 count in the core areas; the 4th 'rollover' hour counts in the Field of Study."
     ]
   },

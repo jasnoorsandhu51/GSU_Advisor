@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { streamChat } from '../lib/api.js';
+import { streamChat, streamTranscript } from '../lib/api.js';
 import { createSession, loadMessages, rateMessage, saveTurn, titleFrom } from '../lib/history.js';
 import { dialogOpen } from '../lib/keys.js';
+import { plain, speak, stopSpeaking } from '../lib/speech.js';
 import { Panther } from './art.jsx';
 import Composer from './Composer.jsx';
 import { IconAid, IconBook, IconCalendar, IconCap } from './icons.jsx';
@@ -17,9 +18,7 @@ const SUGGESTIONS = [
 ];
 
 const HISTORY_SENT = 10; // earlier messages sent with a question (the API takes up to 20)
-
-// Plain text for screen readers: no citation markers or markdown symbols.
-const spoken = (text) => text.replace(/\[\d+\]/g, '').replace(/[*_#`>|]+/g, '').replace(/\s+/g, ' ').trim();
+const TRANSCRIPT_QUESTION = 'Check my transcript against the Computer Science B.S. requirements.';
 
 // Completed turns only: a question whose answer failed or was stopped empty is left out.
 function conversation(messages) {
@@ -91,6 +90,7 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
     run.current?.abort.abort();
     run.current = null;
     ownSession.current = null;
+    stopSpeaking();
     setBusy(false);
     stick.current = true;
     if (!sessionId) {
@@ -114,10 +114,31 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
     if (el && stick.current) el.scrollTop = el.scrollHeight;
   }, [messages]);
 
-  async function send(raw) {
+  function send(raw, { voice = false } = {}) {
     const text = raw.trim();
     if (!text || busy) return;
     const history = [...conversation(messages), { role: 'user', content: text }].slice(-HISTORY_SENT - 1);
+    const audit = messages.findLast((m) => m.audit)?.audit;
+    turn({ text, voice, status: 'searching', announce: 'Searching GSU pages', request: (h) => streamChat(history, { ...h, audit }) });
+  }
+
+  // The PDF goes to the API and is dropped there; only the audit and the summary are kept in history.
+  function checkTranscript(file) {
+    if (busy) return;
+    if (file.type !== 'application/pdf') return toast('Upload your transcript as a PDF.');
+    if (file.size > 2 * 1024 * 1024) return toast('That file is too large for a transcript (max 2 MB).');
+    turn({
+      text: TRANSCRIPT_QUESTION,
+      status: 'reading',
+      announce: 'Checking your transcript',
+      retryable: false, // the file isn't kept, so there's nothing to resend
+      request: (h) => streamTranscript(file, h),
+    });
+  }
+
+  // One question and its streamed answer: shows both, saves both to history once the answer is complete.
+  async function turn({ text, voice = false, status, announce, retryable = true, request }) {
+    stopSpeaking();
     const me = { abort: new AbortController() };
     run.current = me;
     const patch = (fn) =>
@@ -126,15 +147,16 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
     const question = { content: text, at: new Date().toISOString() };
     let answer = '';
     let sources = [];
+    let audit = null;
     let sid = sessionId;
     const keys = { question: crypto.randomUUID(), answer: crypto.randomUUID() };
     stick.current = true;
     setBusy(true);
-    setAnnouncement('Searching GSU pages');
+    setAnnouncement(announce);
     setMessages((ms) => [
       ...ms,
       { key: keys.question, role: 'user', content: text, status: 'done' },
-      { key: keys.answer, role: 'assistant', content: '', sources: [], status: 'searching' },
+      { key: keys.answer, role: 'assistant', content: '', sources: [], status, retryable },
     ]);
 
     try {
@@ -144,8 +166,12 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
         ownSession.current = sid;
         onSessionCreated(s);
       }
-      await streamChat(history, {
+      await request({
         signal: me.abort.signal,
+        onAudit: (a) => {
+          audit = a;
+          patch(() => ({ audit: a, status: 'writing' }));
+        },
         onSources: (s) => {
           sources = s;
           patch(() => ({ sources: s, status: 'writing' }));
@@ -156,7 +182,10 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
         },
         onDone: (d) => {
           patch(() => ({ status: 'done' }));
-          if (run.current === me) setAnnouncement(`Martin: ${spoken(answer)}`);
+          if (run.current === me) {
+            setAnnouncement(`Martin: ${plain(answer)}`);
+            if (voice) speak(keys.answer, answer);
+          }
           if (d.remaining != null) onUsage(d.remaining);
         },
       });
@@ -175,7 +204,7 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
     }
 
     if (sid && answer) {
-      saveTurn(sid, question, { content: answer, sources, at: new Date().toISOString() })
+      saveTurn(sid, question, { content: answer, sources, audit, at: new Date().toISOString() })
         .then(({ updatedAt, questionId, answerId }) => {
           onTurnSaved(sid, updatedAt);
           const ids = { [keys.question]: questionId, [keys.answer]: answerId };
@@ -204,7 +233,9 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
   }
 
   const lastIndex = messages.length - 1;
-  const composer = <Composer busy={busy} onSend={send} onStop={() => run.current?.abort.abort()} usage={usage} />;
+  const composer = (
+    <Composer busy={busy} onSend={send} onUpload={checkTranscript} onStop={() => run.current?.abort.abort()} usage={usage} />
+  );
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {!messages.length && !loading ? (
@@ -225,7 +256,7 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
                   key={m.key ?? m.id ?? i}
                   message={m}
                   onRate={m.id ? (value) => rate(m, value) : undefined}
-                  onRetry={i === lastIndex && m.status === 'error' && i > 0 && !busy ? retry : undefined}
+                  onRetry={i === lastIndex && m.status === 'error' && m.retryable !== false && i > 0 && !busy ? retry : undefined}
                 />
               ))}
             </div>

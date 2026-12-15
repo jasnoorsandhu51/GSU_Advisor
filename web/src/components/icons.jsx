@@ -156,3 +156,30 @@ export const IconGoogle = ({ className = 'size-[18px]' }) => (
     <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5Z" />
   </svg>
 );
+
+export const IconPaperclip = (p) => (
+  <Icon {...p}>
+    <path d="M15.5 9.5l-5.6 5.6a3.5 3.5 0 0 1-5-5l6-6a2.3 2.3 0 0 1 3.3 3.3l-6 6a1.1 1.1 0 0 1-1.6-1.6l5.5-5.5" />
+  </Icon>
+);
+
+export const IconMic = (p) => (
+  <Icon {...p}>
+    <rect x="7.5" y="2.75" width="5" height="9" rx="2.5" />
+    <path d="M4.75 9.5a5.25 5.25 0 0 0 10.5 0M10 14.75v2.5" />
+  </Icon>
+);
+
+export const IconSpeaker = (p) => (
+  <Icon {...p}>
+    <path d="M3.5 8v4h2.75L10 15.25V4.75L6.25 8H3.5Z" />
+    <path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.25 5.25a6.75 6.75 0 0 1 0 9.5" />
+  </Icon>
+);
+
+export const IconDoc = (p) => (
+  <Icon {...p}>
+    <path d="M11.5 2.75H6a2 2 0 0 0-2 2v10.5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7.25l-4.5-4.5Z" />
+    <path d="M11.5 2.75v4.5H16M7.5 11h5M7.5 14h3.5" />
+  </Icon>
+);

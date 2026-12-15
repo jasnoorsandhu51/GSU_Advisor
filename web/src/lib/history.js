@@ -19,20 +19,20 @@ export const loadMessages = (sessionId) =>
   must(
     supabase
       .from('chat_messages')
-      .select('id, role, content, sources, rating')
+      .select('id, role, content, sources, rating, audit')
       .eq('session_id', sessionId)
       .order('created_at'),
   );
 
 // One question and its answer, timestamped by when each happened (keeps their order).
 // Both rows list the same columns: in a bulk insert supabase-js sends null for a missing key,
-// which the NOT NULL `sources` column rejects.
+// which the NOT NULL `sources` column rejects. `audit` (transcript checks) is null on ordinary answers.
 // Returns the new row ids (the answer's id is what a rating updates) and the session's new updated_at.
 export async function saveTurn(sessionId, question, answer) {
   const rows = await must(
     supabase.from('chat_messages').insert([
-      { session_id: sessionId, role: 'user', content: question.content, sources: [], created_at: question.at },
-      { session_id: sessionId, role: 'assistant', content: answer.content, sources: answer.sources, created_at: answer.at },
+      { session_id: sessionId, role: 'user', content: question.content, sources: [], audit: null, created_at: question.at },
+      { session_id: sessionId, role: 'assistant', content: answer.content, sources: answer.sources, audit: answer.audit ?? null, created_at: answer.at },
     ]).select('id, role'),
   );
   const updated_at = new Date().toISOString();

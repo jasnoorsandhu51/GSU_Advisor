@@ -25,16 +25,9 @@ export async function getUsage() {
   }
 }
 
-// POST /api/chat and read its server-sent events (see api/index.js for the contract).
-export async function streamChat(messages, { signal, onSources, onDelta, onDone }) {
-  const res = await fetch(`${API}/api/chat`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
-    body: JSON.stringify({ messages }),
-    signal,
-  });
+// Reads the server-sent events of /api/chat or /api/transcript (see api/index.js for the contract).
+async function readEvents(res, { onAudit, onSources, onDelta, onDone }) {
   if (!res.ok) throw await fail(res);
-
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = '';
   let finished = false;
@@ -48,7 +41,8 @@ export async function streamChat(messages, { signal, onSources, onDelta, onDone 
       buffer = buffer.slice(end + 2);
       const event = block.match(/^event: (.*)$/m)?.[1];
       const data = JSON.parse(block.match(/^data: (.*)$/m)?.[1] ?? 'null');
-      if (event === 'sources') onSources(data);
+      if (event === 'audit') onAudit?.(data);
+      else if (event === 'sources') onSources?.(data);
       else if (event === 'delta') onDelta(data.text);
       else if (event === 'error') throw new Error(data.message);
       else if (event === 'done') {
@@ -58,4 +52,32 @@ export async function streamChat(messages, { signal, onSources, onDelta, onDone 
     }
   }
   if (!finished) throw new Error('The connection dropped. Please try again.');
+}
+
+// `audit`: the chat's latest transcript check, so follow-ups ("what should I take?") use the student's record.
+export async function streamChat(messages, { signal, audit, ...handlers }) {
+  const res = await fetch(`${API}/api/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
+    body: JSON.stringify({ messages, ...(audit && { audit }) }),
+    signal,
+  });
+  return readEvents(res, handlers);
+}
+
+// Transcript PDF -> audit event, then a streamed summary. The file is parsed in memory and not stored.
+export async function streamTranscript(file, { signal, ...handlers }) {
+  const body = new FormData();
+  body.append('file', file);
+  const res = await fetch(`${API}/api/transcript`, { method: 'POST', headers: await authHeader(), body, signal });
+  return readEvents(res, handlers);
+}
+
+// Recorded speech -> text (Whisper on Groq).
+export async function transcribe(blob) {
+  const body = new FormData();
+  body.append('file', blob, 'speech');
+  const res = await fetch(`${API}/api/transcribe`, { method: 'POST', headers: await authHeader(), body });
+  if (!res.ok) throw await fail(res);
+  return (await res.json()).text;
 }
