@@ -26,3 +26,6 @@ ingest/data/
 
 # eval search cache (re-runs free; rerank requests are capped per month)
 evals/.cache/
+
+# partial class-search runs (fetch_classes.py --subjects)
+api/data/sections-*-partial.json
