@@ -1,0 +1,146 @@
+import { useState } from 'react';
+
+import { continueWithGoogle, supabase } from '../lib/supabase.js';
+import { getTheme, setTheme } from '../lib/theme.js';
+import { Panther } from './art.jsx';
+import { IconAuto, IconCompose, IconMoon, IconSignOut, IconSun, IconTrash } from './icons.jsx';
+
+export function IconButton({ label, onClick, children, className = '' }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={label}
+      aria-label={label}
+      className={`grid size-8 shrink-0 place-items-center rounded-lg text-ink-2 transition hover:bg-fill-hover hover:text-ink ${className}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function groupByDay(sessions) {
+  const today = new Date().setHours(0, 0, 0, 0);
+  const day = 864e5;
+  const groups = [['Today'], ['Yesterday'], ['Previous 7 days'], ['Older']].map(([label]) => [label, []]);
+  for (const s of sessions) {
+    const t = new Date(s.updated_at).getTime();
+    const i = t >= today ? 0 : t >= today - day ? 1 : t >= today - 7 * day ? 2 : 3;
+    groups[i][1].push(s);
+  }
+  return groups.filter(([, items]) => items.length);
+}
+
+const THEMES = {
+  system: { next: 'light', label: 'Appearance: system', Icon: IconAuto },
+  light: { next: 'dark', label: 'Appearance: light', Icon: IconSun },
+  dark: { next: 'system', label: 'Appearance: dark', Icon: IconMoon },
+};
+
+function Account({ user }) {
+  const [theme, setThemeState] = useState(getTheme);
+  const [linkError, setLinkError] = useState(null);
+  const guest = user.is_anonymous;
+  const meta = user.user_metadata ?? {};
+  const name = guest ? 'Guest' : meta.full_name || meta.name || user.email;
+  const { Icon, label, next } = THEMES[theme];
+
+  const signOut = () => {
+    if (guest && !window.confirm("Signing out of a guest session can't be undone: its chats won't be reachable again.")) return;
+    supabase.auth.signOut();
+  };
+
+  return (
+    <div className="space-y-2 border-t border-line p-3">
+      {guest && (
+        <button
+          onClick={() => continueWithGoogle().catch((e) => setLinkError(e.message))}
+          className="w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-left transition hover:bg-fill"
+        >
+          <span className="block text-[13px] font-medium">Keep your chats</span>
+          <span className="block text-[12px] text-ink-3">Continue with Google to save them and get more questions a day.</span>
+          {linkError && <span className="mt-1 block text-[12px] text-danger">{linkError}</span>}
+        </button>
+      )}
+      <div className="flex items-center gap-2.5 pl-1">
+        {meta.avatar_url ? (
+          <img src={meta.avatar_url} alt="" referrerPolicy="no-referrer" className="size-7 rounded-full" />
+        ) : (
+          <span className="grid size-7 place-items-center rounded-full bg-fill-hover text-[12px] font-medium text-ink-2">
+            {name[0]?.toUpperCase()}
+          </span>
+        )}
+        <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{name}</span>
+        <IconButton
+          label={label}
+          onClick={() => {
+            setTheme(next);
+            setThemeState(next);
+          }}
+        >
+          <Icon />
+        </IconButton>
+        <IconButton label="Sign out" onClick={signOut}>
+          <IconSignOut />
+        </IconButton>
+      </div>
+    </div>
+  );
+}
+
+export default function Sidebar({ sessions, activeId, onSelect, onNew, onDelete, user, open, onClose }) {
+  return (
+    <>
+      {open && <div className="fixed inset-0 z-30 bg-black/25 md:hidden" onClick={onClose} aria-hidden="true" />}
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 flex w-[272px] flex-col border-r border-line bg-elev/90 backdrop-blur-xl transition-transform duration-300 ease-out md:static md:translate-x-0 md:bg-elev ${
+          open ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <header className="flex h-14 shrink-0 items-center justify-between pl-4 pr-3">
+          <div className="flex items-center gap-2">
+            <Panther className="size-[22px] text-accent" strokeWidth={1.8} />
+            <span className="text-[15px] font-semibold tracking-[-0.01em]">GSU Advisor</span>
+          </div>
+          <IconButton label="New chat" onClick={onNew}>
+            <IconCompose />
+          </IconButton>
+        </header>
+
+        <nav className="flex-1 overflow-y-auto px-2 pb-4" aria-label="Chats">
+          {groupByDay(sessions).map(([label, items]) => (
+            <section key={label} className="mt-4 first:mt-1">
+              <h2 className="px-2.5 pb-1 text-[11px] font-medium text-ink-3">{label}</h2>
+              <ul>
+                {items.map((s) => (
+                  <li key={s.id} className="group relative">
+                    <button
+                      onClick={() => onSelect(s.id)}
+                      aria-current={s.id === activeId ? 'page' : undefined}
+                      className={`block w-full truncate rounded-lg py-1.5 pl-2.5 pr-8 text-left text-[13.5px] transition ${
+                        s.id === activeId ? 'bg-fill-hover text-ink' : 'text-ink-2 hover:bg-fill hover:text-ink'
+                      }`}
+                    >
+                      {s.title}
+                    </button>
+                    <button
+                      onClick={() => window.confirm('Delete this chat?') && onDelete(s.id)}
+                      aria-label={`Delete "${s.title}"`}
+                      title="Delete"
+                      className="absolute right-1 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-md text-ink-3 opacity-0 transition hover:text-danger focus:opacity-100 group-hover:opacity-100"
+                    >
+                      <IconTrash className="size-[15px]" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          {!sessions.length && <p className="px-2.5 pt-2 text-[13px] text-ink-3">Your chats will show up here.</p>}
+        </nav>
+
+        <Account user={user} />
+      </aside>
+    </>
+  );
+}
