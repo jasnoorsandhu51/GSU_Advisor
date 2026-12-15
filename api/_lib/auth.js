@@ -13,5 +13,6 @@ export async function requireUser(req, res, next) {
   const { data, error } = await supabase.auth.getClaims(token);
   if (error || !data?.claims?.sub) return res.status(401).json({ error: 'Session expired. Please sign in again.' });
   req.user = { id: data.claims.sub, anonymous: Boolean(data.claims.is_anonymous) };
+  req.token = token;
   next();
 }

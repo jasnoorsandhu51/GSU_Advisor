@@ -5,6 +5,8 @@ import OpenAI from 'openai';
 
 import { requireUser } from './_lib/auth.js';
 import { buildMessages, citationFixer, publicSource, retrievalQuery, retrieve } from './_lib/rag.js';
+import { smallTalk } from './_lib/smalltalk.js';
+import { bumpUsage, dailyLimit, usedToday } from './_lib/usage.js';
 
 const app = express();
 app.use(cors({ origin: (process.env.CORS_ORIGINS || 'http://localhost:5173').split(',') }));
@@ -12,12 +14,18 @@ app.use(express.json({ limit: '64kb' }));
 
 const llm = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: process.env.LLM_BASE_URL });
 
-// Also the reply to greetings and "who are you": they match nothing in the corpus.
 const NO_ANSWER =
-  "I'm Martin, an unofficial assistant for Georgia State students. I couldn't find anything about that in the GSU pages I search. " +
+  "I couldn't find anything about that in the GSU pages I search. " +
   'I can help with degree requirements, courses, registration, deadlines, financial aid, and campus services.';
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
+// GET /api/usage -> {used, limit, remaining} for today (Atlanta time).
+app.get('/api/usage', requireUser, async (req, res) => {
+  const limit = dailyLimit(req.user);
+  const used = await usedToday(req.token);
+  res.json({ used, limit, remaining: Math.max(0, limit - used) });
+});
 
 function validMessages(body) {
   const m = body?.messages;
@@ -30,15 +38,35 @@ function validMessages(body) {
 // POST /api/chat {messages: [{role, content}]} -> text/event-stream:
 //   event: sources  data: [{n, title, url, section, score}]
 //   event: delta    data: {"text": "..."}             (repeated)
-//   event: done     data: {"answered": bool, "usage": {...}}
+//   event: done     data: {"answered": bool, "remaining": n, "usage": {...}}
+// 429 JSON {error, remaining: 0} once the user's daily limit is used up.
+// Small talk ("hi", "thanks") gets a canned reply: no retrieval, no LLM, not counted.
 //   event: error    data: {"message": "..."}
 app.post('/api/chat', requireUser, async (req, res) => {
   if (!validMessages(req.body)) {
     return res.status(400).json({ error: 'Expected {messages: [{role, content}]}, ending with a user message (max 20 messages, 4000 chars each).' });
   }
   const { messages } = req.body;
-  res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive' });
   const send = (event, data) => res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+  const sse = () => res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive' });
+
+  const quick = smallTalk(messages.at(-1).content);
+  if (quick) {
+    sse();
+    send('sources', []);
+    send('delta', { text: quick });
+    send('done', { answered: false });
+    return res.end();
+  }
+
+  const limit = dailyLimit(req.user);
+  const used = await bumpUsage(req.token);
+  if (used > limit) {
+    const more = req.user.anonymous ? ' Sign in with Google for more.' : '';
+    return res.status(429).json({ error: `That's all ${limit} questions for today. The limit resets at midnight.${more}`, remaining: 0 });
+  }
+  const remaining = limit - used;
+  sse();
   const abort = new AbortController();
   res.on('close', () => abort.abort()); // client went away: stop paying for tokens
 
@@ -47,7 +75,7 @@ app.post('/api/chat', requireUser, async (req, res) => {
     if (!sources.length || sources[0].score < minScore) {
       send('sources', []);
       send('delta', { text: NO_ANSWER });
-      send('done', { answered: false });
+      send('done', { answered: false, remaining });
       return res.end();
     }
     send('sources', sources.map(publicSource));
@@ -73,7 +101,7 @@ app.post('/api/chat', requireUser, async (req, res) => {
     }
     const rest = cite.flush();
     if (rest) send('delta', { text: rest });
-    send('done', { answered: true, usage: usage && { prompt: usage.prompt_tokens, completion: usage.completion_tokens } });
+    send('done', { answered: true, remaining, usage: usage && { prompt: usage.prompt_tokens, completion: usage.completion_tokens } });
   } catch (err) {
     if (abort.signal.aborted) return;
     const busy = err?.status === 429;
