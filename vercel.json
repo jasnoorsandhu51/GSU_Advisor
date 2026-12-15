@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm ci",
-  "buildCommand": "mkdir -p web/dist",
+  "buildCommand": "mkdir -p web/dist && printf '<!doctype html><title>GSU Advisor</title><p>API only for now: POST /api/chat</p>\\n' > web/dist/index.html",
   "outputDirectory": "web/dist",
   "rewrites": [{ "source": "/api/(.*)", "destination": "/api" }],
   "functions": {
