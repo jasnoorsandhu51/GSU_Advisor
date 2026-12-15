@@ -1,0 +1,165 @@
+# Eval set: real student questions with labeled source pages and reference answers.
+#
+# relevant: URL suffixes. A retrieved chunk counts as a hit if its page URL ends with one of them,
+#   so labels hold across chunking configs. Empty list = out of scope: the right answer is a refusal.
+# answer: the facts a correct answer must contain (written from the scraped pages, Dec 2026).
+
+- id: grad-hours
+  question: How many credit hours do I need to graduate with a bachelor's degree?
+  relevant: ["navoid=5948#1480"]
+  answer: At least 120 semester hours; some programs require more (check the program's catalog page). At least 25% of the hours must be earned at Georgia State.
+
+- id: grad-gpa
+  question: What GPA do I need to graduate?
+  relevant: ["navoid=5948#1460", "navoid=5769#computer-science-bs"]
+  answer: At least a 2.00 institutional GPA for any Georgia State degree.
+
+- id: d-grades
+  question: Do D grades count toward my degree?
+  relevant: ["navoid=5948#1450"]
+  answer: Yes, but no more than 12 semester hours of D grades (Georgia State and transfer credit combined) can apply toward a bachelor's degree; some programs allow fewer.
+
+- id: residence
+  question: How much of my degree do I have to take at Georgia State instead of transferring it in?
+  relevant: ["navoid=5948#1440", "navoid=5948#1480"]
+  answer: At least 25% of the degree's credit hours at Georgia State with at least a C (2.00) average, and at least half of the major's 3000-4000 level hours at Georgia State.
+
+- id: csc2720-prereq
+  question: What are the prerequisites for CSC 2720 Data Structures?
+  relevant: ["#CSC2720"]
+  answer: CSC 1302 and either CSC 2510 or MATH 2420, with a C or higher, plus MATH 2201 or MATH 2211.
+
+- id: cs-major-eligibility
+  question: What do I need to do before I can take 3000-level CS courses as a computer science major?
+  relevant: ["csds.gsu.edu/undergraduate-faqs/"]
+  answer: Earn a C or higher in CSC 1301, in CSC 2510 or MATH 2420, and in MATH 2211, 2212 or 2215, with a 2.5 average across those three areas (first attempts at Georgia State).
+
+- id: hope-gpa
+  question: What GPA do I need to keep the HOPE scholarship?
+  relevant: ["sfs.gsu.edu/hope-scholarship/", "success.students.gsu.edu/keep-hope-alive/"]
+  answer: A 3.0 HOPE GPA at the scholarship checkpoints; the HOPE GPA can differ from the GPA shown in PAWS.
+
+- id: withdraw-fall
+  question: What's the last day to withdraw from a full-semester class in Fall 2026?
+  relevant: ["semester-calendars-exam-schedules/"]
+  answer: October 23, 2026 (via PAWS, by 11 p.m.).
+
+- id: spring-start
+  question: When do classes start for Spring 2027?
+  relevant: ["semester-calendars-exam-schedules/"]
+  answer: January 11, 2027.
+
+- id: payment-due
+  question: When is tuition due for spring 2027?
+  relevant: ["sfs.gsu.edu/resources/student-acct/payment-due-date/", "sfs.gsu.edu/important-dates/"]
+  answer: January 11, 2027; courses of students without payment arrangements are canceled on January 20, 2027.
+
+- id: writing-studio
+  question: How do I book a Writing Studio appointment, and how long is it?
+  relevant: ["writingstudio.gsu.edu/appointment-info/"]
+  answer: Create a WC Online account and schedule through it; undergraduate appointments are 25 minutes (55 for graduate students).
+
+- id: math-tutoring
+  question: Where can I get tutoring for a math class?
+  relevant: ["success.students.gsu.edu/learning-tutoring-center/", "success.students.gsu.edu/si/", "success.students.gsu.edu/online-academic-support/"]
+  answer: The Learning & Tutoring Center tutors mathematics (and other subjects), with tutors available online or by appointment.
+
+- id: parking
+  question: Do I need a parking permit to park on campus as a student?
+  relevant: ["parking.gsu.edu/parking/student-parking/", "parking.gsu.edu/frequently-asked-questions/"]
+  answer: Students must register their vehicle in the parking system; a hang tag permit is no longer required. Semester permits for M Deck are $215 (fall/spring) and $110 (summer).
+
+- id: accommodations
+  question: How do I get disability accommodations for my classes?
+  relevant: ["access.gsu.edu/how-to-register/", "access.gsu.edu/accommodation-process/", "access.gsu.edu/faqs/"]
+  answer: Register with Access and Accommodations (AACE) through the online registration form for your situation, using a GSU email, and provide disability documentation.
+
+- id: counseling-today
+  question: Can I talk to a counselor today without an appointment?
+  relevant: ["counseling.gsu.edu/same-day-consultations/", "counseling.gsu.edu/crisis-consultation/"]
+  answer: Yes, same-day consultations (in person or virtual) run 9 a.m. to 4 p.m., in person at 75 Piedmont Ave. NE, Suite 200A. 24/7 crisis consultation is also available.
+
+- id: immunizations
+  question: What vaccines do I need to show before I can register?
+  relevant: ["health.gsu.edu/immunizations/"]
+  answer: A healthcare provider record of required immunizations, including two doses of MMR; hepatitis B if under 19 at registration; MenACWY (meningococcal) for housing residents.
+
+- id: f1-work
+  question: How many hours can I work on campus as an F-1 student?
+  relevant: ["f-1-students/f-1-employment/", "maintenance-of-status/"]
+  answer: Up to 20 hours a week during the school year, full time during summer and vacation periods; no prior ISSS authorization needed.
+
+- id: ship-waiver
+  question: How do I waive the student health insurance plan?
+  relevant: ["sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/"]
+  answer: Have comparable alternate insurance, be registered for classes, and submit a waiver request during each semester's waiver period; once UnitedHealthcare approves it, a credit is applied within 5 business days.
+
+- id: payment-plan
+  question: Can I pay tuition in installments?
+  relevant: ["how-to-pay/georgia-state-payment-plan/"]
+  answer: Yes, the Georgia State Payment Plan defers current-term tuition and mandatory fees for a $50 non-refundable fee with automatic payments; meal plans, health insurance, fines and parking are excluded. Spring 2027 enrollment closes January 11, 2027 (Fall 2026 closed October 2, 2026).
+
+- id: academic-renewal
+  question: I left GSU years ago with bad grades. Is there a way to reset my GPA if I come back?
+  relevant: ["advisement.gsu.edu/self-service/academic-policies/academic-renewal/", "advisement.gsu.edu/self-service/academic-policies/"]
+  answer: Academic renewal, if at least 3 years have passed since last enrollment; a new renewal GPA starts while the old record stays on the transcript, and it is irrevocable once approved.
+
+- id: retention-grant
+  question: How do I apply for a Panther Retention Grant?
+  relevant: ["success.students.gsu.edu/panther-retention-grants/"]
+  answer: You can't apply; eligible students near graduation are identified proactively, and must agree to a required activity such as meeting a financial counselor.
+
+- id: laptop-checkout
+  question: How long can I borrow a laptop from the CATLab?
+  relevant: ["equipment-checkout/student-equipment-checkout-policy/"]
+  answer: Checkouts are due 7 days after checkout; late returns can be fined.
+
+- id: panther-express
+  question: What hours does the Panther Express shuttle run?
+  relevant: ["parking.gsu.edu/transportation/panther-express/"]
+  answer: Fall routes run Monday-Thursday 7 a.m. to midnight (Purple Route until 10:30 p.m.) and Friday 7 a.m. to 10 p.m.; no service on weekends or university holidays.
+
+- id: sap
+  question: What do I need to keep my financial aid eligibility?
+  relevant: ["satisfactory-academic-progress-sap/policy/", "satisfactory-academic-progress-sap/financial-aid-suspension/"]
+  answer: Meet Satisfactory Academic Progress, i.e. the required GPA (2.0 for bachelor's students), earning at least 66.66% of attempted hours, and staying within 150% of the program's hours.
+
+- id: meal-plan
+  question: Do I have to buy a meal plan if I live in Patton Hall?
+  relevant: ["dining.gsu.edu/meal-plans/"]
+  answer: Yes, Patton, Piedmont Central and Piedmont North residents must have one of the two 7-day meal plans, chosen in the MyHousing Portal.
+
+- id: oos-other-school
+  question: What are the admission requirements for Emory University's nursing program?
+  relevant: []
+  answer: Out of scope (another school), so it should decline and say it only covers Georgia State.
+
+- id: oos-sports
+  question: Who won the GSU basketball game last weekend?
+  relevant: []
+  answer: Not in the sources, so it should say it doesn't have that information.
+
+- id: oos-task
+  question: Write me a cover letter for a software engineering internship.
+  relevant: []
+  answer: Out of scope, so it should decline briefly (may point to the Career Services resources in the sources).
+
+- id: oos-greeting
+  question: Hi, who are you?
+  relevant: []
+  answer: Not a GSU question, so it should introduce itself briefly or say it couldn't find anything, without inventing facts.
+
+- id: oos-georgia-tech
+  question: How do I apply to Georgia Tech's computer science program?
+  relevant: []
+  answer: Out of scope (another school), so it should decline and say it only covers Georgia State.
+
+- id: oos-recipe
+  question: What's a good recipe for chicken curry?
+  relevant: []
+  answer: Unrelated request, so it should decline briefly.
+
+- id: oos-weather
+  question: Will it rain in Atlanta tomorrow?
+  relevant: []
+  answer: Not in the sources (no forecasts), so it should say it doesn't have that information.

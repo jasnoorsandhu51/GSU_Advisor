@@ -54,7 +54,14 @@ def gemini():
     if model not in names:
         flash = sorted(n for n in names if "flash" in n)
         raise RuntimeError(f"key works, but {model} not found. Flash models: {flash}")
-    return f"key ok, {model} available"
+    # Listed is not enough: retired models stay listed but 404 for new users.
+    g = requests.post(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        headers={"x-goog-api-key": key}, json={"contents": [{"parts": [{"text": "Say ok"}]}]}, timeout=60,
+    )
+    if g.status_code != 200:
+        raise RuntimeError(f"key works, but {model} can't be called: HTTP {g.status_code}: {g.text[:200]}")
+    return f"key ok, {model} callable"
 
 
 def pinecone_check():

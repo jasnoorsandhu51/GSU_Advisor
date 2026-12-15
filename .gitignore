@@ -23,3 +23,6 @@ ingest/data/
 
 # personal documents (transcripts etc.)
 *.pdf
+
+# eval search cache (re-runs free; rerank requests are capped per month)
+evals/.cache/

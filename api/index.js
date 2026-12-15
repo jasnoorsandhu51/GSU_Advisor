@@ -4,7 +4,7 @@ import express from 'express';
 import OpenAI from 'openai';
 
 import { requireUser } from './_lib/auth.js';
-import { MIN_SCORE, buildMessages, citationFixer, publicSource, retrievalQuery, retrieve } from './_lib/rag.js';
+import { buildMessages, citationFixer, publicSource, retrievalQuery, retrieve } from './_lib/rag.js';
 
 const app = express();
 app.use(cors({ origin: (process.env.CORS_ORIGINS || 'http://localhost:5173').split(',') }));
@@ -43,8 +43,8 @@ app.post('/api/chat', requireUser, async (req, res) => {
   res.on('close', () => abort.abort()); // client went away: stop paying for tokens
 
   try {
-    const sources = await retrieve(retrievalQuery(messages));
-    if (!sources.length || sources[0].score < MIN_SCORE) {
+    const { sources, minScore } = await retrieve(retrievalQuery(messages));
+    if (!sources.length || sources[0].score < minScore) {
       send('sources', []);
       send('delta', { text: NO_ANSWER });
       send('done', { answered: false });

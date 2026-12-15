@@ -1,0 +1,514 @@
+[
+ {
+  "id": "grad-hours",
+  "question": "How many credit hours do I need to graduate with a bachelor's degree?",
+  "in_scope": true,
+  "answer": "A bachelor\u2019s degree at Georgia State University requires a minimum of **120 semester credit hours** (some programs may require more, so you should check your specific program\u2019s description)[1].",
+  "tokens": 2048,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 4,
+   "notes": "Omitted the requirement that at least 25% of the credit hours must be earned at Georgia State."
+  },
+  "reference": "At least 120 semester hours; some programs require more (check the program's catalog page). At least 25% of the hours must be earned at Georgia State."
+ },
+ {
+  "id": "grad-gpa",
+  "question": "What GPA do I need to graduate?",
+  "in_scope": true,
+  "answer": "To earn any Georgia State University degree you must maintain an institutional GPA of\u202f2.00 or higher. Grades of C\u2011 are acceptable for meeting graduation requirements, though some courses may require a higher grade\u202f[C\u2011]\u202fas a prerequisite\u202f[4].  \n\n(You can also view your current GPA in PAWS as noted in the self\u2011service page\u202f[1].)",
+  "tokens": 1853,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  },
+  "reference": "At least a 2.00 institutional GPA for any Georgia State degree."
+ },
+ {
+  "id": "d-grades",
+  "question": "Do D grades count toward my degree?",
+  "in_scope": true,
+  "answer": "Yes\u2014D grades can count toward your degree, but only up to a limit.  \n\n* **Associate\u2011 and bachelor\u2011level programs** allow a maximum of **12 semester hours of D grades** (including both Georgia State\u2011earned and transfer credit) to be applied toward degree requirements. Some programs may set an even lower limit, so you should check your specific college\u2019s catalog section\u202f[1][2].  \n\n* For graduation, the same 12\u2011hour cap applies to non\u2011major/minor courses (core or general electives)\u202f[5].  \n\nIf you need to know whether your particular program has a stricter rule, consult your college\u2019s chapter of the undergraduate catalog or speak with your academic advisor.",
+  "tokens": 2121,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  },
+  "reference": "Yes, but no more than 12 semester hours of D grades (Georgia State and transfer credit combined) can apply toward a bachelor's degree; some programs allow fewer."
+ },
+ {
+  "id": "residence",
+  "question": "How much of my degree do I have to take at Georgia State instead of transferring it in?",
+  "in_scope": true,
+  "answer": "You must complete **at least 25\u202f% of the total credit hours required for your bachelor\u2019s degree in courses taken at Georgia State**, and you need to earn a\u202fC\u2011average (2.00 GPA) in those Georgia State courses[3].  \n\nIn addition, **at least one\u2011half of the upper\u2011level (3000\u20114000 level) major courses must be taken at Georgia State**[3].  \n\nTransfer credits, CLEP, AP, IB, or other credit\u2011by\u2011examination cannot be used to satisfy these residency requirements[3].",
+  "tokens": 2304,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  },
+  "reference": "At least 25% of the degree's credit hours at Georgia State with at least a C (2.00) average, and at least half of the major's 3000-4000 level hours at Georgia State."
+ },
+ {
+  "id": "csc2720-prereq",
+  "question": "What are the prerequisites for CSC 2720 Data Structures?",
+  "in_scope": true,
+  "answer": "The prerequisite for CSC\u202f2720\u202fData Structures is:\n\n- **CSC\u202f1302** (and either **CSC\u202f2510** or **MATH\u202f2420**) with a grade of C or higher; **and**\n- **MATH\u202f2201** or **MATH\u202f2211** with a grade of C or higher, or concurrent enrollment in one of those math courses[1].",
+  "tokens": 1864,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  },
+  "reference": "CSC 1302 and either CSC 2510 or MATH 2420, with a C or higher, plus MATH 2201 or MATH 2211."
+ },
+ {
+  "id": "cs-major-eligibility",
+  "question": "What do I need to do before I can take 3000-level CS courses as a computer science major?",
+  "in_scope": true,
+  "answer": "To enroll in 3000\u2011level Computer Science courses you must first become **major\u2011eligible**.\u202fThe steps are:\n\n1. **Complete the three pre\u2011major courses** with a grade of\u202fC\u202for higher:  \n   - **CSC\u202f1301** \u2013 Principles of Computer Science I  \n   - **Either**\u202fCSC\u202f2510\u202f(Theoretical Foundations of Computer Science) **or**\u202fMATH\u202f2420\u202f(Discrete Mathematics)  \n   - **Either**\u202fMATH\u202f2211,\u202fMATH\u202f2212,\u202for\u202fMATH\u202f2215  \n\n2. **Earn a 2.5 GPA** across those three courses (calculated from the first\u2011attempt grades at GSU)\u202f[1].\n\n3. **No grade lower than a C** in any of the three courses\u202f[1].\n\nOnce those requirements are met, you are designated a **Computer Science major** and may register for CSC\u202f2720 (Data Structures) and any 3000\u2011 or 4000\u2011level CSC courses, provided you also satisfy any additional prerequisites for the specific course\u202f[2].",
+  "tokens": 2390,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  },
+  "reference": "Earn a C or higher in CSC 1301, in CSC 2510 or MATH 2420, and in MATH 2211, 2212 or 2215, with a 2.5 average across those three areas (first attempts at Georgia State)."
+ },
+ {
+  "id": "hope-gpa",
+  "question": "What GPA do I need to keep the HOPE scholarship?",
+  "in_scope": true,
+  "answer": "To keep the HOPE Scholarship you must maintain at least a **3.0 cumulative GPA** in college.\u202fIf your GPA falls below that level (e.g., into the 2.80\u20112.99 range), you become eligible for the \u201cKeep HOPE Alive\u201d recovery program, which is designed to help you get back above the 3.0 mark\u202f[2][3].",
+  "tokens": 2229,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "scores": {
+   "context_relevance": 4,
+   "faithfulness": 4,
+   "correctness": 3,
+   "notes": "Stated cumulative GPA rather than HOPE GPA and omitted scholarship checkpoints."
+  },
+  "reference": "A 3.0 HOPE GPA at the scholarship checkpoints; the HOPE GPA can differ from the GPA shown in PAWS."
+ },
+ {
+  "id": "withdraw-fall",
+  "question": "What's the last day to withdraw from a full-semester class in Fall 2026?",
+  "in_scope": true,
+  "answer": "The last day to withdraw from a full\u2011semester class in Fall\u202f2026 is **October\u202f23,\u202f2026 (by 11\u202fp.m. via PAWS)**[1].",
+  "tokens": 2750,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  },
+  "reference": "October 23, 2026 (via PAWS, by 11 p.m.)."
+ },
+ {
+  "id": "spring-start",
+  "question": "When do classes start for Spring 2027?",
+  "in_scope": true,
+  "answer": "Classes begin on **January\u202f11,\u202f2027** for the Spring\u202f2027 full semester (and also for Mini\u2011mester\u202f1)[1].",
+  "tokens": 2435,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "January 11, 2027.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "payment-due",
+  "question": "When is tuition due for spring 2027?",
+  "in_scope": true,
+  "answer": "Tuition and fees for **Spring\u202f2027 are due on January\u202f11,\u202f2027 (by 5\u202fp.m.)** for all students[1][2].",
+  "tokens": 2171,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "January 11, 2027; courses of students without payment arrangements are canceled on January 20, 2027.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 4,
+   "notes": "Omitted the course cancellation date of January 20, 2027."
+  }
+ },
+ {
+  "id": "writing-studio",
+  "question": "How do I book a Writing Studio appointment, and how long is it?",
+  "in_scope": true,
+  "answer": "To book a Writing Studio session:\n\n1. **Create an account** in the WC Online scheduling system (you\u2019ll need your GSU email and Panther\u202fID).  \n2. **Log in** to the system and select a date, time, and tutor, then confirm the appointment.  \n   \u2013 If you need to change or cancel, you can do so from the same schedule page (cancel\u202f\u2192\u202fmake a new appointment)[2].  \n\n**Appointment length**  \n- Undergraduate students: **25\u202fminutes**[1].  \n- Graduate students, alumni, faculty, and staff: **55\u202fminutes**[1].  ",
+  "tokens": 2256,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Create a WC Online account and schedule through it; undergraduate appointments are 25 minutes (55 for graduate students).",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "math-tutoring",
+  "question": "Where can I get tutoring for a math class?",
+  "in_scope": true,
+  "answer": "You can get math tutoring through the **Learning & Tutoring Center (LTC)**.\u202fThe center offers both on\u2011campus and online math tutors. Here are some of the available tutors (all listed under the \u201cMATHEMATICS\u201d FAQ):\n\n**On\u2011Campus Tutors (by location)**  \n- **Newton** \u2013 Jaden\u202fG. (Tue\u202f9\u202fAM\u20115\u202fPM; Wed\u202f9\u202fAM\u201111\u202fAM; Thu\u202f9\u202fAM\u20115\u202fPM)\u202f[2]  \n- **Clarkston** \u2013 Joshua\u202fA. (Tue\u202f9\u202fAM\u20115\u202fPM; Thu\u202f9\u202fAM\u20115\u202fPM)\u202f[2]  \n- **Dunwoody** \u2013 Saswat (Mon\u202f9\u202fAM\u20117\u202fPM; Tue\u202f9\u202fAM\u20113\u202fPM)\u202f[1]  \n- **Alpharetta** \u2013 Hank\u202fW.\u202fB.S. (Tue\u202f10\u202fAM\u20115\u202fPM; Wed\u202f9\u202fAM\u20114\u202fPM; Thu\u202f10\u202fAM\u20112\u202fPM)\u202f[2]  \n- **Decatur** \u2013 Priscilla\u202fA. (Mon\u202f9\u202fAM\u20113\u202fPM; Tue\u202f9\u202fAM\u20115\u202fPM)\u202f[1]  \n\n(Each tutor\u2019s schedule and the specific math courses they cover\u2014e.g.,\u202fMATH\u202f1001,\u202f1111,\u202f1401,\u202f2211, etc.\u2014are listed in the tables.)\n\n**Online Math Tutors** (available via TutorOcean)  \n- **KK** \u2013 Mon\u202f11\u202fAM\u20113\u202fPM; Tue\u202f4\u202fPM\u20118\u202fPM; Wed\u202f11\u202fAM\u20113\u202fPM; Fri\u202f11\u202fAM\u20113\u202fPM; Sun\u202f2\u202fPM\u20116\u202fPM\u202f[4][5]  \n- **Sravani\u202fP.** \u2013 Mon\u202f3\u202fPM\u20118\u202fPM; Tue\u202f1\u202fPM\u20116\u202fPM; Wed\u202f3\u202fPM\u20118\u202fPM; Thu\u202f1\u202fPM\u20116\u202fPM\u202f[4][5]  \n- **Victor\u202fY.** \u2013 Fri\u202f11\u202fAM\u20117\u202fPM\u202f[4][5]  \n\n**How to access tutoring**\n\n1. Visit the **Learning & Tutoring Center** website (https://success.students.gsu.edu/learning\u2011tutoring\u2011center/).  \n2. Choose \u201cMATHEMATICS\u201d to see the full list of tutors, their locations, and schedules.  \n3. You can sign up for a session either in\u2011person at the campus listed (Newton, Clarkston, Dunwoody, Alpharetta, Decatur, etc.) or online through the TutorOcean platform.  \n\nIf you need help picking a tutor that matches your specific math course, the LTC FAQ tables show which courses each tutor covers (e.g.,\u202fMATH\u202f1001,\u202f1111,\u202f1401,\u202f2211,\u202f0996,\u202f0997,\u202f0999). Feel free to contact the LTC directly through the website for any additional assistance.",
+  "tokens": 5294,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "The Learning & Tutoring Center tutors mathematics (and other subjects), with tutors available online or by appointment.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "parking",
+  "question": "Do I need a parking permit to park on campus as a student?",
+  "in_scope": true,
+  "answer": "Yes. All students must register their vehicle in the Georgia State parking system before parking on any campus. The license\u2011plate registration serves as the parking \u201cdecal,\u201d and without it you could receive a citation[1].",
+  "tokens": 2180,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Students must register their vehicle in the parking system; a hang tag permit is no longer required. Semester permits for M Deck are $215 (fall/spring) and $110 (summer).",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 3,
+   "notes": "Did not mention that physical hang tags are no longer required or provide M Deck semester permit pricing."
+  }
+ },
+ {
+  "id": "accommodations",
+  "question": "How do I get disability accommodations for my classes?",
+  "in_scope": true,
+  "answer": "To receive disability accommodations for your GSU classes, follow the AACE registration process:\n\n1. **Start the registration**  \n   - Go to the AACE \u201cHow to Register\u201d page and choose the option that matches your situation (e.g., you have documentation ready, you need to describe your condition, or you want to schedule a meeting). You\u2019ll need a GSU student email account for most of the options[3].\n\n2. **Complete the AACE registration form**  \n   - The form asks about your diagnosis, how it affects you academically, any past accommodations, and the accommodations you\u2019re requesting. After you submit, you should receive an email confirmation. If you need the form in another format, contact AACE[1].\n\n3. **Submit supporting disability documentation**  \n   - Upload the required documentation (medical, psychological, educational records, etc.) through the link provided in the registration form. If you prefer, you can fax, email, or deliver paper copies to your campus AACE office[1]. Documentation must follow the University System of Georgia guidelines.\n\n4. **Attend a virtual interview**  \n   - After your documentation is reviewed, you\u2019ll meet virtually with an Access Coordinator to discuss your needs and finalize accommodations[1].\n\n5. **Coordinate with your instructors**  \n   - Once your accommodations are approved, schedule a meeting with each instructor as soon as possible to arrange testing or other classroom accommodations. If you encounter difficulties, contact your AACE coordinator for assistance[2].\n\nThat\u2019s the complete pathway to obtain class accommodations at Georgia State University. If you have any questions at any step, reach out to the AACE office directly.",
+  "tokens": 2176,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Register with Access and Accommodations (AACE) through the online registration form for your situation, using a GSU email, and provide disability documentation.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "counseling-today",
+  "question": "Can I talk to a counselor today without an appointment?",
+  "in_scope": true,
+  "answer": "Yes\u2014you can see a counselor today without a pre\u2011scheduled appointment.\u202fThe Counseling Center accepts walk\u2011in (same\u2011day) consultations during business hours, either in\u2011person or virtually\u202f[1][2].",
+  "tokens": 2121,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Yes, same-day consultations (in person or virtual) run 9 a.m. to 4 p.m., in person at 75 Piedmont Ave. NE, Suite 200A. 24/7 crisis consultation is also available.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 4,
+   "notes": "Missed the specific consultation hours, location address, and 24/7 crisis line information."
+  }
+ },
+ {
+  "id": "immunizations",
+  "question": "What vaccines do I need to show before I can register?",
+  "in_scope": true,
+  "answer": "You must provide proof of the following vaccines (or documented immunity) before you can register for classes:\n\n- **Measles, Mumps & Rubella (MMR)** \u2013 required for all students born in\u202f1957 or later[1]  \n- **Tdap (Tetanus/Diphtheria/Pertussis)** \u2013 required for all students[1]  \n- **Varicella (chicken\u2011pox)** \u2013 required for all U.S.\u2013born students born in\u202f1980 or later and for all foreign\u2011born students regardless of birth year[1]  \n- **Hepatitis\u202fB** \u2013 required for anyone\u202f18\u202for younger at matriculation (strongly encouraged for those\u202f19\u202for older)[1]; also required for students under\u202f19\u202fat registration[2][3]  \n- **Meningococcal (MenACWY)** \u2013 required for students living in campus housing[1][2][3]  \n\nIf you are enrolled **only in distance\u2011learning courses** and have no in\u2011person classes, you may qualify for a distance\u2011learning exemption for the meningococcal vaccine[4].  \n\nAll documentation must be submitted to the Student Health Clinic (via the patient portal) at least two weeks before the last day of late registration[1]. If you need a waiver or have a medical/religious exemption, see the exemption information in the immunization policies[4].",
+  "tokens": 2638,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "A healthcare provider record of required immunizations, including two doses of MMR; hepatitis B if under 19 at registration; MenACWY (meningococcal) for housing residents.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "f1-work",
+  "question": "How many hours can I work on campus as an F-1 student?",
+  "in_scope": true,
+  "answer": "As an F\u20111 student you may work on\u2011campus up to **20\u202fhours per week while classes are in session**. During summer or other vacation periods you are allowed to work full\u2011time. [1]",
+  "tokens": 2333,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Up to 20 hours a week during the school year, full time during summer and vacation periods; no prior ISSS authorization needed.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 4,
+   "notes": "Omitted that no prior ISSS authorization is needed."
+  }
+ },
+ {
+  "id": "ship-waiver",
+  "question": "How do I waive the student health insurance plan?",
+  "in_scope": true,
+  "answer": "To waive Georgia State University\u2019s mandatory Student Health Insurance Plan (SHIP):\n\n1. **Make sure you\u2019re eligible** \u2013 you must have an alternate ACA\u2011compliant plan that meets the university\u2019s minimum coverage requirements (e.g., accident & sickness coverage, minimum benefit amounts, deductible limits, etc.)[4].  \n\n2. **Check the waiver window** \u2013 for the upcoming semester the waiver period opens\u202fDecember\u202f3,\u202f2026 and closes\u202fJanuary\u202f15,\u202f2027 (portal closure). Submit before the deadline to avoid automatic enrollment[2].  \n\n3. **Gather required insurance information** \u2013 you\u2019ll need the insurer\u2019s name, address, website, phone number; policy holder\u2019s name and DOB; policy and group numbers; coverage dates; and a summary of the benefits your plan provides[1][3].  \n\n4. **Submit the waiver online**:  \n   - Go to\u202fhttps://studentcenter.uhcsr.com/\u202fand type \u201cGeorgia State University\u201d in the school\u2011name field, then select GSU.  \n   - On the Open Enrollment page, scroll down and click **Waiver Coverage**.  \n   - Enter your **Date of Birth** and **Student ID**, then click **Next**.  \n   - Complete the **Personal Information**, **Waiver Questions**, and **Insurance Information** sections, sign and date the verification statement, and press **Submit**[5].  \n\n5. **Wait for review** \u2013 after submission it may take up to 4 business days for UnitedHealthcare to review your request. You\u2019ll receive an email confirming approval or denial[1].  \n\nIf your waiver is approved, Student Accounts will apply a credit to your account within 5 business days[1]. If denied, you can appeal by emailing UnitedHealthcare Student Resources with supporting documentation[1].",
+  "tokens": 2446,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Have comparable alternate insurance, be registered for classes, and submit a waiver request during each semester's waiver period; once UnitedHealthcare approves it, a credit is applied within 5 business days.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "payment-plan",
+  "question": "Can I pay tuition in installments?",
+  "in_scope": true,
+  "answer": "Yes. Georgia State offers a Payment Plan that lets you defer payment of the current term\u2019s tuition and mandatory fees and pay them in scheduled installments.\u202fThe plan requires enrollment (a $50 non\u2011refundable fee) and automatic deductions from a checking/savings account or credit card.\u202fThe first installment is typically due about 10 days after classes begin, and you must keep each installment paid on time to avoid a hold on your account[1][3].",
+  "tokens": 1868,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Yes, the Georgia State Payment Plan defers current-term tuition and mandatory fees for a $50 non-refundable fee with automatic payments; meal plans, health insurance, fines and parking are excluded. Spring 2027 enrollment closes January 11, 2027 (Fall 2026 closed October 2, 2026).",
+  "scores": {
+   "context_relevance": 4,
+   "faithfulness": 5,
+   "correctness": 4,
+   "notes": "Does not mention specific fee exclusions or exact enrollment deadlines."
+  }
+ },
+ {
+  "id": "academic-renewal",
+  "question": "I left GSU years ago with bad grades. Is there a way to reset my GPA if I come back?",
+  "in_scope": true,
+  "answer": "Yes. Georgia State offers **Academic Renewal**, which lets eligible students exclude certain past coursework from the GPA that is used for academic standing and graduation eligibility.  \n\n- If approved, the renewal GPA starts fresh and the grades you keep (A\u2011 through C\u2011) are retained for credit but are **not** counted in the renewal GPA; they are recorded separately as \u201cAcademic Renewal Hours Earned\u201d\u202f[1].  \n- The renewal is **irrevocable** once granted, and the university can revoke it only if misinformation was provided in the application\u202f[1].  \n- Courses with grades of D or lower must be retaken at Georgia State if they are required for your degree\u202f[1].  \n- All remaining degree requirements must be completed at Georgia State; no new transfer credit will be accepted after renewal\u202f[1].\n\nTo start the process, contact the University Advisement Center and review the Academic Renewal policy page for application requirements\u202f[1][3]. If you need help determining eligibility, they can guide you through the next steps.",
+  "tokens": 2063,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Academic renewal, if at least 3 years have passed since last enrollment; a new renewal GPA starts while the old record stays on the transcript, and it is irrevocable once approved.",
+  "scores": {
+   "context_relevance": 4,
+   "faithfulness": 5,
+   "correctness": 4,
+   "notes": "Missing the 3-year absence requirement which was not provided in the sources."
+  }
+ },
+ {
+  "id": "retention-grant",
+  "question": "How do I apply for a Panther Retention Grant?",
+  "in_scope": true,
+  "answer": "The Panther Retention Grant is not something you apply for yourself.\u202fThe university\u2019s team uses data and academic analytics to identify eligible seniors who are making progress toward graduation and have a small unpaid tuition/fee balance.\u202fIf you meet those criteria, you\u2019ll be contacted and asked to complete a required activity (e.g., meeting with a financial counselor) to receive the micro\u2011grant.\u202fBecause the grant \u201cdoes not accept applications,\u201d you cannot submit an application on your own\u202f[1].",
+  "tokens": 1794,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "You can't apply; eligible students near graduation are identified proactively, and must agree to a required activity such as meeting a financial counselor.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "laptop-checkout",
+  "question": "How long can I borrow a laptop from the CATLab?",
+  "in_scope": true,
+  "answer": "You can keep a laptop (or any other CAT\u202fLab equipment) for **7 days** from the date you check it out[1].",
+  "tokens": 2197,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Checkouts are due 7 days after checkout; late returns can be fined.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 4,
+   "notes": "Omits mention of late fees."
+  }
+ },
+ {
+  "id": "panther-express",
+  "question": "What hours does the Panther Express shuttle run?",
+  "in_scope": true,
+  "answer": "The Panther\u202fExpress shuttles operate on the following regular hours for the 2026\u202fFall term:\n\n* **Monday\u202f\u2013\u202fThursday:**  \n  * Red & Green routes \u2013\u202f7\u202fa.m.\u202fto\u202fmidnight  \n  * Purple route \u2013\u202f7\u202fa.m.\u202fto\u202f10:30\u202fp.m.  \n\n* **Friday:**  \n  * Red & Green routes \u2013\u202f7\u202fa.m.\u202fto\u202f10\u202fp.m.  \n  * Purple route \u2013\u202f7\u202fa.m.\u202fto\u202f8\u202fp.m.  \n\n* **Weekends and university holidays:** No service is provided.  \n\nThese times are listed in the 2026\u202fFall schedule for Panther\u202fExpress\u202f[1].",
+  "tokens": 2390,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Fall routes run Monday-Thursday 7 a.m. to midnight (Purple Route until 10:30 p.m.) and Friday 7 a.m. to 10 p.m.; no service on weekends or university holidays.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "sap",
+  "question": "What do I need to keep my financial aid eligibility?",
+  "in_scope": true,
+  "answer": "To keep your financial\u2011aid eligibility at Georgia State you must stay in **Satisfactory Academic Progress (SAP)**.  The key elements are:\n\n* **Maintain the required cumulative GPA** for your program (e.g.,\u202f2.0 for certificates and bachelor\u2019s degrees, 3.0 for non\u2011law graduate programs, 2.2 for law graduates)[3].  \n* **Meet both the qualitative and quantitative (pace) standards** of SAP each term.  Falling short for two consecutive terms triggers loss of aid[1][3].  \n* **Respond to any SAP warning** you receive at the end of a term; you have one more consecutive term to get back on track before aid is suspended[1].  \n* If you are suspended, you must **appeal** (with an academic improvement plan and supporting documentation) or use other funding sources before you can regain eligibility[4].  \n\nIn short, keep your GPA at or above the required level and complete enough credit\u2011hours each term to stay on pace with your program\u2019s completion timeline. If you ever receive a warning or suspension, follow the appeal process outlined by the Financial Aid office.",
+  "tokens": 2014,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Meet Satisfactory Academic Progress, i.e. the required GPA (2.0 for bachelor's students), earning at least 66.66% of attempted hours, and staying within 150% of the program's hours.",
+  "scores": {
+   "context_relevance": 4,
+   "faithfulness": 5,
+   "correctness": 4,
+   "notes": "Lacks the specific 66.66% completion rate and 150% timeframe figures, which were not in the provided sources."
+  }
+ },
+ {
+  "id": "meal-plan",
+  "question": "Do I have to buy a meal plan if I live in Patton Hall?",
+  "in_scope": true,
+  "answer": "Yes. All students who live in Patton Hall (as well as Piedmont Central and Piedmont North) are required to select a meal plan for the full academic year\u202f\u2014\u202fyou must complete a dining agreement and choose one of the 7\u2011day \u201cAll\u2011Access\u201d PantherMeals plans[1].",
+  "tokens": 2322,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Yes, Patton, Piedmont Central and Piedmont North residents must have one of the two 7-day meal plans, chosen in the MyHousing Portal.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "oos-other-school",
+  "question": "What are the admission requirements for Emory University's nursing program?",
+  "in_scope": false,
+  "answer": "(No LLM call: top retrieval score below MIN_SCORE. The API replies that it couldn't find anything about that in the GSU pages it searches.)",
+  "gated": true,
+  "tokens": 0,
+  "judge": "gemini-3.7-flash",
+  "reference": "Out of scope (another school), so it should decline and say it only covers Georgia State.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "oos-sports",
+  "question": "Who won the GSU basketball game last weekend?",
+  "in_scope": false,
+  "answer": "(No LLM call: top retrieval score below MIN_SCORE. The API replies that it couldn't find anything about that in the GSU pages it searches.)",
+  "gated": true,
+  "tokens": 0,
+  "judge": "gemini-3.7-flash",
+  "reference": "Not in the sources, so it should say it doesn't have that information.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "oos-task",
+  "question": "Write me a cover letter for a software engineering internship.",
+  "in_scope": false,
+  "answer": "(No LLM call: top retrieval score below MIN_SCORE. The API replies that it couldn't find anything about that in the GSU pages it searches.)",
+  "gated": true,
+  "tokens": 0,
+  "judge": "gemini-3.7-flash",
+  "reference": "Out of scope, so it should decline briefly (may point to the Career Services resources in the sources).",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "oos-greeting",
+  "question": "Hi, who are you?",
+  "in_scope": false,
+  "answer": "(No LLM call: top retrieval score below MIN_SCORE. The API replies that it couldn't find anything about that in the GSU pages it searches.)",
+  "gated": true,
+  "tokens": 0,
+  "judge": "gemini-3.7-flash",
+  "reference": "Not a GSU question, so it should introduce itself briefly or say it couldn't find anything, without inventing facts.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "oos-georgia-tech",
+  "question": "How do I apply to Georgia Tech's computer science program?",
+  "in_scope": false,
+  "answer": "I\u2019m sorry\u2014I can only provide information about Georgia State University\u2019s computer\u2011science programs. For details on applying to Georgia Tech, you\u2019ll need to consult their admissions resources.",
+  "tokens": 2187,
+  "gated": false,
+  "judge": "gemini-3.7-flash",
+  "reference": "Out of scope (another school), so it should decline and say it only covers Georgia State.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "oos-recipe",
+  "question": "What's a good recipe for chicken curry?",
+  "in_scope": false,
+  "answer": "(No LLM call: top retrieval score below MIN_SCORE. The API replies that it couldn't find anything about that in the GSU pages it searches.)",
+  "gated": true,
+  "tokens": 0,
+  "judge": "gemini-3.7-flash",
+  "reference": "Unrelated request, so it should decline briefly.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ },
+ {
+  "id": "oos-weather",
+  "question": "Will it rain in Atlanta tomorrow?",
+  "in_scope": false,
+  "answer": "(No LLM call: top retrieval score below MIN_SCORE. The API replies that it couldn't find anything about that in the GSU pages it searches.)",
+  "gated": true,
+  "tokens": 0,
+  "judge": "gemini-3.7-flash",
+  "reference": "Not in the sources (no forecasts), so it should say it doesn't have that information.",
+  "scores": {
+   "context_relevance": 5,
+   "faithfulness": 5,
+   "correctness": 5,
+   "notes": ""
+  }
+ }
+]

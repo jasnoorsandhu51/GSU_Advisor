@@ -1,0 +1,3202 @@
+[
+ {
+  "namespace": "w300-o50",
+  "rerank": false,
+  "summary": {
+   "hit@1": 0.8,
+   "hit@3": 0.88,
+   "hit@5": 0.92,
+   "hit@10": 0.96,
+   "mrr@10": 0.85,
+   "ctx_words@5": 1108.04,
+   "min_top_in_scope": 0.4361,
+   "max_top_out_of_scope": 0.583
+  },
+  "questions": [
+   {
+    "id": "grad-hours",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5713,
+    "top5_words": 908,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1480",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948",
+     "https://advisement.gsu.edu/self-service/making-your-schedule/"
+    ]
+   },
+   {
+    "id": "grad-gpa",
+    "in_scope": true,
+    "rank": 13,
+    "top_score": 0.4484,
+    "top5_words": 956,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1490"
+    ]
+   },
+   {
+    "id": "d-grades",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.4669,
+    "top5_words": 740,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1450",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1460"
+    ]
+   },
+   {
+    "id": "residence",
+    "in_scope": true,
+    "rank": 6,
+    "top_score": 0.6905,
+    "top5_words": 1226,
+    "top3_pages": [
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5888"
+    ]
+   },
+   {
+    "id": "csc2720-prereq",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6577,
+    "top5_words": 570,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC2720",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC3780",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC4780"
+    ]
+   },
+   {
+    "id": "cs-major-eligibility",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.586,
+    "top5_words": 1192,
+    "top3_pages": [
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5769#computer-science-bs",
+     "https://csds.gsu.edu/undergraduate-faqs/"
+    ]
+   },
+   {
+    "id": "hope-gpa",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6289,
+    "top5_words": 1136,
+    "top3_pages": [
+     "https://success.students.gsu.edu/keep-hope-alive/",
+     "https://sfs.gsu.edu/hope-scholarship/",
+     "https://success.students.gsu.edu/keep-hope-alive/"
+    ]
+   },
+   {
+    "id": "withdraw-fall",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5921,
+    "top5_words": 1318,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "spring-start",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5159,
+    "top5_words": 1005,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "payment-due",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5352,
+    "top5_words": 1080,
+    "top3_pages": [
+     "https://sfs.gsu.edu/important-dates/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://sfs.gsu.edu/resources/student-acct/payment-due-date/"
+    ]
+   },
+   {
+    "id": "writing-studio",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.681,
+    "top5_words": 1170,
+    "top3_pages": [
+     "https://writingstudio.gsu.edu/appointment-info/",
+     "https://writingstudio.gsu.edu/appointment-info/",
+     "https://writingstudio.gsu.edu/faqs/"
+    ]
+   },
+   {
+    "id": "math-tutoring",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.4922,
+    "top5_words": 1398,
+    "top3_pages": [
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/"
+    ]
+   },
+   {
+    "id": "parking",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6232,
+    "top5_words": 989,
+    "top3_pages": [
+     "https://parking.gsu.edu/parking/student-parking/",
+     "https://myhousing.gsu.edu/frequently-asked-questions/",
+     "https://parking.gsu.edu/parking/student-parking/"
+    ]
+   },
+   {
+    "id": "accommodations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6026,
+    "top5_words": 1247,
+    "top3_pages": [
+     "https://access.gsu.edu/accommodation-process/",
+     "https://access.gsu.edu/accommodation-process/",
+     "https://access.gsu.edu/how-to-register/"
+    ]
+   },
+   {
+    "id": "counseling-today",
+    "in_scope": true,
+    "rank": 3,
+    "top_score": 0.4361,
+    "top5_words": 1213,
+    "top3_pages": [
+     "https://counseling.gsu.edu/frequently-asked-questions/",
+     "https://counseling.gsu.edu/frequently-asked-questions/",
+     "https://counseling.gsu.edu/same-day-consultations/"
+    ]
+   },
+   {
+    "id": "immunizations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.4651,
+    "top5_words": 1190,
+    "top3_pages": [
+     "https://health.gsu.edu/immunizations/",
+     "https://health.gsu.edu/immunizations/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893"
+    ]
+   },
+   {
+    "id": "f1-work",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.608,
+    "top5_words": 1360,
+    "top3_pages": [
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/",
+     "https://isss.gsu.edu/current-students/f-1-students/maintenance-of-status/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/"
+    ]
+   },
+   {
+    "id": "ship-waiver",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6395,
+    "top5_words": 1150,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/"
+    ]
+   },
+   {
+    "id": "payment-plan",
+    "in_scope": true,
+    "rank": 4,
+    "top_score": 0.4707,
+    "top5_words": 968,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/"
+    ]
+   },
+   {
+    "id": "academic-renewal",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5719,
+    "top5_words": 1143,
+    "top3_pages": [
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/"
+    ]
+   },
+   {
+    "id": "retention-grant",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6552,
+    "top5_words": 911,
+    "top3_pages": [
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/scholarship-resource-center/"
+    ]
+   },
+   {
+    "id": "laptop-checkout",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5339,
+    "top5_words": 1306,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/"
+    ]
+   },
+   {
+    "id": "panther-express",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5864,
+    "top5_words": 1258,
+    "top3_pages": [
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "sap",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.501,
+    "top5_words": 973,
+    "top3_pages": [
+     "https://success.students.gsu.edu/keep-hope-alive/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/fafsa-tips/"
+    ]
+   },
+   {
+    "id": "meal-plan",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.615,
+    "top5_words": 1294,
+    "top3_pages": [
+     "https://dining.gsu.edu/meal-plans/",
+     "https://dining.gsu.edu/meal-plans/",
+     "https://dining.gsu.edu/meal-plans/"
+    ]
+   },
+   {
+    "id": "oos-other-school",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3982,
+    "top5_words": 1369,
+    "top3_pages": [
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://admissions.gsu.edu/bachelors-degree/apply/int-first-years/",
+     "https://graduate.gsu.edu/future/admissions/"
+    ]
+   },
+   {
+    "id": "oos-sports",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3774,
+    "top5_words": 1228,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/gsu-wireless-network/",
+     "https://technology.gsu.edu/technology-services/gsu-wireless-network/",
+     "https://services.gsu.edu/university-bookstore/"
+    ]
+   },
+   {
+    "id": "oos-task",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3582,
+    "top5_words": 989,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC4940",
+     "https://career.gsu.edu/vmock/",
+     "https://career.gsu.edu/students/gaining-experience/"
+    ]
+   },
+   {
+    "id": "oos-greeting",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.2062,
+    "top5_words": 1106,
+    "top3_pages": [
+     "https://access.gsu.edu/how-to-register/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://safety.gsu.edu/police/our-services/"
+    ]
+   },
+   {
+    "id": "oos-georgia-tech",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.583,
+    "top5_words": 1269,
+    "top3_pages": [
+     "https://csds.gsu.edu/graduate-faqs/",
+     "https://csds.gsu.edu/undergraduate/",
+     "https://csds.gsu.edu/graduate/"
+    ]
+   },
+   {
+    "id": "oos-recipe",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.099,
+    "top5_words": 1123,
+    "top3_pages": [
+     "https://chemistry.gsu.edu/build-your-schedule/",
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/",
+     "https://recreation.gsu.edu/programs/intramurals/"
+    ]
+   },
+   {
+    "id": "oos-weather",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3189,
+    "top5_words": 870,
+    "top3_pages": [
+     "https://orientation.gsu.edu/new-student-orientation/atlanta-nso/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://advisement.gsu.edu/atlanta/"
+    ]
+   }
+  ]
+ },
+ {
+  "namespace": "w150-o25",
+  "rerank": false,
+  "summary": {
+   "hit@1": 0.8,
+   "hit@3": 0.88,
+   "hit@5": 0.92,
+   "hit@10": 0.96,
+   "mrr@10": 0.85,
+   "ctx_words@5": 621.52,
+   "min_top_in_scope": 0.4504,
+   "max_top_out_of_scope": 0.5623
+  },
+  "questions": [
+   {
+    "id": "grad-hours",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5725,
+    "top5_words": 613,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1480",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948",
+     "https://advisement.gsu.edu/self-service/making-your-schedule/"
+    ]
+   },
+   {
+    "id": "grad-gpa",
+    "in_scope": true,
+    "rank": 18,
+    "top_score": 0.4558,
+    "top5_words": 641,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948"
+    ]
+   },
+   {
+    "id": "d-grades",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.4729,
+    "top5_words": 651,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1450",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/"
+    ]
+   },
+   {
+    "id": "residence",
+    "in_scope": true,
+    "rank": 4,
+    "top_score": 0.6906,
+    "top5_words": 609,
+    "top3_pages": [
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://admissions.gsu.edu/bachelors-degree/knowledgebase/applying-to-georgia-state/"
+    ]
+   },
+   {
+    "id": "csc2720-prereq",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6736,
+    "top5_words": 405,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC2720",
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC3780"
+    ]
+   },
+   {
+    "id": "cs-major-eligibility",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5927,
+    "top5_words": 518,
+    "top3_pages": [
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5769#computer-science-bs"
+    ]
+   },
+   {
+    "id": "hope-gpa",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6247,
+    "top5_words": 546,
+    "top3_pages": [
+     "https://success.students.gsu.edu/keep-hope-alive/",
+     "https://sfs.gsu.edu/hope-scholarship/",
+     "https://sfs.gsu.edu/hope-scholarship/"
+    ]
+   },
+   {
+    "id": "withdraw-fall",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5964,
+    "top5_words": 622,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://sfs.gsu.edu/important-dates/"
+    ]
+   },
+   {
+    "id": "spring-start",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5246,
+    "top5_words": 696,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "payment-due",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5448,
+    "top5_words": 580,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/payment-due-date/",
+     "https://sfs.gsu.edu/important-dates/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "writing-studio",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6935,
+    "top5_words": 710,
+    "top3_pages": [
+     "https://writingstudio.gsu.edu/appointment-info/",
+     "https://writingstudio.gsu.edu/faqs/",
+     "https://writingstudio.gsu.edu/faqs/"
+    ]
+   },
+   {
+    "id": "math-tutoring",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5465,
+    "top5_words": 777,
+    "top3_pages": [
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/"
+    ]
+   },
+   {
+    "id": "parking",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6859,
+    "top5_words": 624,
+    "top3_pages": [
+     "https://parking.gsu.edu/parking/student-parking/",
+     "https://parking.gsu.edu/parking/student-parking/",
+     "https://parking.gsu.edu/parking/student-parking/"
+    ]
+   },
+   {
+    "id": "accommodations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6062,
+    "top5_words": 616,
+    "top3_pages": [
+     "https://access.gsu.edu/accommodation-process/",
+     "https://access.gsu.edu/accommodation-process/",
+     "https://access.gsu.edu/faqs/"
+    ]
+   },
+   {
+    "id": "counseling-today",
+    "in_scope": true,
+    "rank": 3,
+    "top_score": 0.4504,
+    "top5_words": 663,
+    "top3_pages": [
+     "https://counseling.gsu.edu/frequently-asked-questions/",
+     "https://counseling.gsu.edu/frequently-asked-questions/",
+     "https://counseling.gsu.edu/same-day-consultations/"
+    ]
+   },
+   {
+    "id": "immunizations",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.4808,
+    "top5_words": 610,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893",
+     "https://health.gsu.edu/immunizations/",
+     "https://health.gsu.edu/immunizations/"
+    ]
+   },
+   {
+    "id": "f1-work",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6205,
+    "top5_words": 731,
+    "top3_pages": [
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/"
+    ]
+   },
+   {
+    "id": "ship-waiver",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6711,
+    "top5_words": 643,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/"
+    ]
+   },
+   {
+    "id": "payment-plan",
+    "in_scope": true,
+    "rank": 6,
+    "top_score": 0.476,
+    "top5_words": 409,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/"
+    ]
+   },
+   {
+    "id": "academic-renewal",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5731,
+    "top5_words": 679,
+    "top3_pages": [
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/"
+    ]
+   },
+   {
+    "id": "retention-grant",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6668,
+    "top5_words": 526,
+    "top3_pages": [
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/panther-retention-grants/"
+    ]
+   },
+   {
+    "id": "laptop-checkout",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5341,
+    "top5_words": 627,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/"
+    ]
+   },
+   {
+    "id": "panther-express",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6219,
+    "top5_words": 732,
+    "top3_pages": [
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "sap",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5011,
+    "top5_words": 681,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/fafsa-tips/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/"
+    ]
+   },
+   {
+    "id": "meal-plan",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.625,
+    "top5_words": 629,
+    "top3_pages": [
+     "https://dining.gsu.edu/meal-plans/",
+     "https://dining.gsu.edu/meal-plans/",
+     "https://dining.gsu.edu/meal-plans/"
+    ]
+   },
+   {
+    "id": "oos-other-school",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.4534,
+    "top5_words": 734,
+    "top3_pages": [
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://graduate.gsu.edu/future/admissions/"
+    ]
+   },
+   {
+    "id": "oos-sports",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3711,
+    "top5_words": 588,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/gsu-wireless-network/",
+     "https://technology.gsu.edu/technology-services/gsu-wireless-network/",
+     "https://technology.gsu.edu/technology-services/gsu-wireless-network/"
+    ]
+   },
+   {
+    "id": "oos-task",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3641,
+    "top5_words": 600,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC4940",
+     "https://career.gsu.edu/vmock/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/"
+    ]
+   },
+   {
+    "id": "oos-greeting",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.2094,
+    "top5_words": 644,
+    "top3_pages": [
+     "https://access.gsu.edu/how-to-register/",
+     "https://admissions.gsu.edu/bachelors-degree/apply/high-school/",
+     "https://access.gsu.edu/faqs/"
+    ]
+   },
+   {
+    "id": "oos-georgia-tech",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.5623,
+    "top5_words": 614,
+    "top3_pages": [
+     "https://csds.gsu.edu/graduate-faqs/",
+     "https://csds.gsu.edu/graduate-faqs/",
+     "https://csds.gsu.edu/undergraduate-faqs/"
+    ]
+   },
+   {
+    "id": "oos-recipe",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.1143,
+    "top5_words": 704,
+    "top3_pages": [
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/",
+     "https://writingstudio.gsu.edu/faqs/",
+     "https://recreation.gsu.edu/programs/intramurals/"
+    ]
+   },
+   {
+    "id": "oos-weather",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3531,
+    "top5_words": 641,
+    "top3_pages": [
+     "https://orientation.gsu.edu/new-student-orientation/atlanta-nso/",
+     "https://recreation.gsu.edu/programs/intramurals/",
+     "https://orientation.gsu.edu/new-student-orientation/atlanta-nso/"
+    ]
+   }
+  ]
+ },
+ {
+  "namespace": "w300-o0",
+  "rerank": false,
+  "summary": {
+   "hit@1": 0.84,
+   "hit@3": 0.84,
+   "hit@5": 0.96,
+   "hit@10": 0.96,
+   "mrr@10": 0.868,
+   "ctx_words@5": 1120.6,
+   "min_top_in_scope": 0.4339,
+   "max_top_out_of_scope": 0.5828
+  },
+  "questions": [
+   {
+    "id": "grad-hours",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5711,
+    "top5_words": 930,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1480",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948",
+     "https://advisement.gsu.edu/self-service/making-your-schedule/"
+    ]
+   },
+   {
+    "id": "grad-gpa",
+    "in_scope": true,
+    "rank": 15,
+    "top_score": 0.4479,
+    "top5_words": 1037,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948",
+     "https://cas.gsu.edu/senior-advisement-90-credit-hours/graduation/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1490"
+    ]
+   },
+   {
+    "id": "d-grades",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.4671,
+    "top5_words": 845,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1450",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1460"
+    ]
+   },
+   {
+    "id": "residence",
+    "in_scope": true,
+    "rank": 5,
+    "top_score": 0.686,
+    "top5_words": 1252,
+    "top3_pages": [
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5888"
+    ]
+   },
+   {
+    "id": "csc2720-prereq",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6633,
+    "top5_words": 570,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC2720",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC3780",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC4780"
+    ]
+   },
+   {
+    "id": "cs-major-eligibility",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5863,
+    "top5_words": 1180,
+    "top3_pages": [
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5769#computer-science-bs",
+     "https://csds.gsu.edu/undergraduate-faqs/"
+    ]
+   },
+   {
+    "id": "hope-gpa",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.631,
+    "top5_words": 1119,
+    "top3_pages": [
+     "https://success.students.gsu.edu/keep-hope-alive/",
+     "https://sfs.gsu.edu/hope-scholarship/",
+     "https://success.students.gsu.edu/keep-hope-alive/"
+    ]
+   },
+   {
+    "id": "withdraw-fall",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5922,
+    "top5_words": 1318,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "spring-start",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5162,
+    "top5_words": 1116,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "payment-due",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5391,
+    "top5_words": 1080,
+    "top3_pages": [
+     "https://sfs.gsu.edu/important-dates/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://sfs.gsu.edu/important-dates/"
+    ]
+   },
+   {
+    "id": "writing-studio",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6543,
+    "top5_words": 1160,
+    "top3_pages": [
+     "https://writingstudio.gsu.edu/appointment-info/",
+     "https://writingstudio.gsu.edu/faqs/",
+     "https://writingstudio.gsu.edu/faqs/"
+    ]
+   },
+   {
+    "id": "math-tutoring",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5033,
+    "top5_words": 1398,
+    "top3_pages": [
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/"
+    ]
+   },
+   {
+    "id": "parking",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.629,
+    "top5_words": 1017,
+    "top3_pages": [
+     "https://parking.gsu.edu/parking/student-parking/",
+     "https://myhousing.gsu.edu/frequently-asked-questions/",
+     "https://parking.gsu.edu/parking/student-parking/"
+    ]
+   },
+   {
+    "id": "accommodations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5987,
+    "top5_words": 1095,
+    "top3_pages": [
+     "https://access.gsu.edu/accommodation-process/",
+     "https://access.gsu.edu/accommodation-process/",
+     "https://access.gsu.edu/how-to-register/"
+    ]
+   },
+   {
+    "id": "counseling-today",
+    "in_scope": true,
+    "rank": 4,
+    "top_score": 0.4339,
+    "top5_words": 1232,
+    "top3_pages": [
+     "https://counseling.gsu.edu/frequently-asked-questions/",
+     "https://counseling.gsu.edu/services/",
+     "https://counseling.gsu.edu/frequently-asked-questions/"
+    ]
+   },
+   {
+    "id": "immunizations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.4575,
+    "top5_words": 1152,
+    "top3_pages": [
+     "https://health.gsu.edu/immunizations/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893",
+     "https://health.gsu.edu/immunizations/"
+    ]
+   },
+   {
+    "id": "f1-work",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6207,
+    "top5_words": 1370,
+    "top3_pages": [
+     "https://isss.gsu.edu/current-students/f-1-students/maintenance-of-status/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/"
+    ]
+   },
+   {
+    "id": "ship-waiver",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6426,
+    "top5_words": 1369,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/"
+    ]
+   },
+   {
+    "id": "payment-plan",
+    "in_scope": true,
+    "rank": 4,
+    "top_score": 0.5206,
+    "top5_words": 1109,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/",
+     "https://csds.gsu.edu/graduate-faqs/"
+    ]
+   },
+   {
+    "id": "academic-renewal",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5719,
+    "top5_words": 1058,
+    "top3_pages": [
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/"
+    ]
+   },
+   {
+    "id": "retention-grant",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.654,
+    "top5_words": 926,
+    "top3_pages": [
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/scholarship-resource-center/"
+    ]
+   },
+   {
+    "id": "laptop-checkout",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5328,
+    "top5_words": 1227,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/"
+    ]
+   },
+   {
+    "id": "panther-express",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6295,
+    "top5_words": 1320,
+    "top3_pages": [
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "sap",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5019,
+    "top5_words": 939,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/",
+     "https://sfs.gsu.edu/fafsa-tips/"
+    ]
+   },
+   {
+    "id": "meal-plan",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.615,
+    "top5_words": 1196,
+    "top3_pages": [
+     "https://dining.gsu.edu/meal-plans/",
+     "https://dining.gsu.edu/meal-plans/",
+     "https://dining.gsu.edu/meal-plans/"
+    ]
+   },
+   {
+    "id": "oos-other-school",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.4133,
+    "top5_words": 1457,
+    "top3_pages": [
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://graduate.gsu.edu/future/admissions/"
+    ]
+   },
+   {
+    "id": "oos-sports",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3669,
+    "top5_words": 1048,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/gsu-wireless-network/",
+     "https://technology.gsu.edu/technology-services/gsu-wireless-network/",
+     "https://services.gsu.edu/university-bookstore/"
+    ]
+   },
+   {
+    "id": "oos-task",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3583,
+    "top5_words": 985,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC4940",
+     "https://career.gsu.edu/vmock/",
+     "https://career.gsu.edu/students/gaining-experience/"
+    ]
+   },
+   {
+    "id": "oos-greeting",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.1986,
+    "top5_words": 1211,
+    "top3_pages": [
+     "https://access.gsu.edu/how-to-register/",
+     "https://access.gsu.edu/faqs/",
+     "https://safety.gsu.edu/police/our-services/"
+    ]
+   },
+   {
+    "id": "oos-georgia-tech",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.5828,
+    "top5_words": 1269,
+    "top3_pages": [
+     "https://csds.gsu.edu/graduate-faqs/",
+     "https://csds.gsu.edu/undergraduate/",
+     "https://csds.gsu.edu/graduate/"
+    ]
+   },
+   {
+    "id": "oos-recipe",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0991,
+    "top5_words": 1059,
+    "top3_pages": [
+     "https://chemistry.gsu.edu/build-your-schedule/",
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/",
+     "https://recreation.gsu.edu/facilities/atlanta/"
+    ]
+   },
+   {
+    "id": "oos-weather",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3135,
+    "top5_words": 975,
+    "top3_pages": [
+     "https://orientation.gsu.edu/new-student-orientation/atlanta-nso/",
+     "https://advisement.gsu.edu/atlanta/",
+     "https://recreation.gsu.edu/programs/intramurals/"
+    ]
+   }
+  ]
+ },
+ {
+  "namespace": "w500-o75",
+  "rerank": false,
+  "summary": {
+   "hit@1": 0.84,
+   "hit@3": 0.92,
+   "hit@5": 0.96,
+   "hit@10": 0.96,
+   "mrr@10": 0.8746666666666667,
+   "ctx_words@5": 1727.4,
+   "min_top_in_scope": 0.4319,
+   "max_top_out_of_scope": 0.5503
+  },
+  "questions": [
+   {
+    "id": "grad-hours",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5753,
+    "top5_words": 989,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1480",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948",
+     "https://advisement.gsu.edu/self-service/making-your-schedule/"
+    ]
+   },
+   {
+    "id": "grad-gpa",
+    "in_scope": true,
+    "rank": 12,
+    "top_score": 0.4434,
+    "top5_words": 1570,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1490"
+    ]
+   },
+   {
+    "id": "d-grades",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.4678,
+    "top5_words": 993,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1450",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1460"
+    ]
+   },
+   {
+    "id": "residence",
+    "in_scope": true,
+    "rank": 5,
+    "top_score": 0.69,
+    "top5_words": 1836,
+    "top3_pages": [
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5888",
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/"
+    ]
+   },
+   {
+    "id": "csc2720-prereq",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6767,
+    "top5_words": 1122,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC2720",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC4780",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC3780"
+    ]
+   },
+   {
+    "id": "cs-major-eligibility",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5784,
+    "top5_words": 1640,
+    "top3_pages": [
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5769#computer-science-bs",
+     "https://csds.gsu.edu/undergraduate-faqs/"
+    ]
+   },
+   {
+    "id": "hope-gpa",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6352,
+    "top5_words": 1659,
+    "top3_pages": [
+     "https://success.students.gsu.edu/keep-hope-alive/",
+     "https://success.students.gsu.edu/keep-hope-alive/",
+     "https://sfs.gsu.edu/hope-scholarship/"
+    ]
+   },
+   {
+    "id": "withdraw-fall",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5918,
+    "top5_words": 1361,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "spring-start",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5157,
+    "top5_words": 1785,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "payment-due",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5055,
+    "top5_words": 1661,
+    "top3_pages": [
+     "https://sfs.gsu.edu/important-dates/",
+     "https://sfs.gsu.edu/resources/student-acct/payment-due-date/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "writing-studio",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6599,
+    "top5_words": 2297,
+    "top3_pages": [
+     "https://writingstudio.gsu.edu/appointment-info/",
+     "https://writingstudio.gsu.edu/faqs/",
+     "https://writingstudio.gsu.edu/faqs/"
+    ]
+   },
+   {
+    "id": "math-tutoring",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5149,
+    "top5_words": 1896,
+    "top3_pages": [
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/"
+    ]
+   },
+   {
+    "id": "parking",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6321,
+    "top5_words": 2052,
+    "top3_pages": [
+     "https://parking.gsu.edu/parking/student-parking/",
+     "https://parking.gsu.edu/frequently-asked-questions/",
+     "https://parking.gsu.edu/frequently-asked-questions/"
+    ]
+   },
+   {
+    "id": "accommodations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5866,
+    "top5_words": 1688,
+    "top3_pages": [
+     "https://access.gsu.edu/accommodation-process/",
+     "https://access.gsu.edu/faqs/",
+     "https://access.gsu.edu/how-to-register/"
+    ]
+   },
+   {
+    "id": "counseling-today",
+    "in_scope": true,
+    "rank": 3,
+    "top_score": 0.4319,
+    "top5_words": 1416,
+    "top3_pages": [
+     "https://counseling.gsu.edu/frequently-asked-questions/",
+     "https://counseling.gsu.edu/services/",
+     "https://counseling.gsu.edu/same-day-consultations/"
+    ]
+   },
+   {
+    "id": "immunizations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.4541,
+    "top5_words": 1912,
+    "top3_pages": [
+     "https://health.gsu.edu/immunizations/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893",
+     "https://health.gsu.edu/immunizations/"
+    ]
+   },
+   {
+    "id": "f1-work",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5901,
+    "top5_words": 2385,
+    "top3_pages": [
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/"
+    ]
+   },
+   {
+    "id": "ship-waiver",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6652,
+    "top5_words": 2011,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/"
+    ]
+   },
+   {
+    "id": "payment-plan",
+    "in_scope": true,
+    "rank": 3,
+    "top_score": 0.4774,
+    "top5_words": 1580,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/georgia-state-payment-plan/"
+    ]
+   },
+   {
+    "id": "academic-renewal",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5804,
+    "top5_words": 1971,
+    "top3_pages": [
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://sfs.gsu.edu/resources/policies/r2t4/"
+    ]
+   },
+   {
+    "id": "retention-grant",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.675,
+    "top5_words": 1267,
+    "top3_pages": [
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/scholarship-resource-center/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "laptop-checkout",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5549,
+    "top5_words": 2067,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/university-licensed-software/"
+    ]
+   },
+   {
+    "id": "panther-express",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6149,
+    "top5_words": 2211,
+    "top3_pages": [
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "sap",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.4876,
+    "top5_words": 1571,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/fafsa-tips/"
+    ]
+   },
+   {
+    "id": "meal-plan",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.604,
+    "top5_words": 2245,
+    "top3_pages": [
+     "https://dining.gsu.edu/meal-plans/",
+     "https://dining.gsu.edu/meal-plans/",
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/"
+    ]
+   },
+   {
+    "id": "oos-other-school",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.4532,
+    "top5_words": 2125,
+    "top3_pages": [
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://admissions.gsu.edu/bachelors-degree/apply/"
+    ]
+   },
+   {
+    "id": "oos-sports",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3639,
+    "top5_words": 1853,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/gsu-wireless-network/",
+     "https://cas.gsu.edu/senior-advisement-90-credit-hours/",
+     "https://services.gsu.edu/university-bookstore/"
+    ]
+   },
+   {
+    "id": "oos-task",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.3627,
+    "top5_words": 1281,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC4940",
+     "https://career.gsu.edu/vmock/",
+     "https://career.gsu.edu/students/gaining-experience/"
+    ]
+   },
+   {
+    "id": "oos-greeting",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.178,
+    "top5_words": 1992,
+    "top3_pages": [
+     "https://safety.gsu.edu/police/our-services/",
+     "https://safety.gsu.edu/police/our-services/",
+     "https://admissions.gsu.edu/bachelors-degree/apply/"
+    ]
+   },
+   {
+    "id": "oos-georgia-tech",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.5503,
+    "top5_words": 1492,
+    "top3_pages": [
+     "https://csds.gsu.edu/undergraduate/",
+     "https://csds.gsu.edu/graduate-faqs/",
+     "https://csds.gsu.edu/undergraduate-faqs/"
+    ]
+   },
+   {
+    "id": "oos-recipe",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.1015,
+    "top5_words": 1852,
+    "top3_pages": [
+     "https://recreation.gsu.edu/programs/intramurals/",
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/",
+     "https://chemistry.gsu.edu/build-your-schedule/"
+    ]
+   },
+   {
+    "id": "oos-weather",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.318,
+    "top5_words": 1696,
+    "top3_pages": [
+     "https://advisement.gsu.edu/atlanta/",
+     "https://recreation.gsu.edu/programs/intramurals/",
+     "https://orientation.gsu.edu/new-student-orientation/atlanta-nso/"
+    ]
+   }
+  ]
+ },
+ {
+  "namespace": "w150-o25",
+  "rerank": true,
+  "summary": {
+   "hit@1": 0.76,
+   "hit@3": 0.96,
+   "hit@5": 0.96,
+   "hit@10": 0.96,
+   "mrr@10": 0.84,
+   "ctx_words@5": 634.04,
+   "min_top_in_scope": 0.1225,
+   "max_top_out_of_scope": 0.8215
+  },
+  "questions": [
+   {
+    "id": "grad-hours",
+    "in_scope": true,
+    "rank": 3,
+    "top_score": 0.8944,
+    "top5_words": 615,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1480"
+    ]
+   },
+   {
+    "id": "grad-gpa",
+    "in_scope": true,
+    "rank": null,
+    "top_score": 0.8112,
+    "top5_words": 757,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948",
+     "https://cas.gsu.edu/senior-advisement-90-credit-hours/graduation/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/"
+    ]
+   },
+   {
+    "id": "d-grades",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9036,
+    "top5_words": 665,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1450",
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/"
+    ]
+   },
+   {
+    "id": "residence",
+    "in_scope": true,
+    "rank": 3,
+    "top_score": 0.8878,
+    "top5_words": 696,
+    "top3_pages": [
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1440"
+    ]
+   },
+   {
+    "id": "csc2720-prereq",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9953,
+    "top5_words": 288,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC2720",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC3780",
+     "https://csds.gsu.edu/undergraduate-faqs/"
+    ]
+   },
+   {
+    "id": "cs-major-eligibility",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.8347,
+    "top5_words": 578,
+    "top3_pages": [
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5769#computer-science-bs"
+    ]
+   },
+   {
+    "id": "hope-gpa",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.992,
+    "top5_words": 540,
+    "top3_pages": [
+     "https://sfs.gsu.edu/zell-miller-scholarship/",
+     "https://success.students.gsu.edu/keep-hope-alive/",
+     "https://success.students.gsu.edu/keep-hope-alive/"
+    ]
+   },
+   {
+    "id": "withdraw-fall",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9967,
+    "top5_words": 751,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "spring-start",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9898,
+    "top5_words": 611,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "payment-due",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9959,
+    "top5_words": 601,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/payment-due-date/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://sfs.gsu.edu/important-dates/"
+    ]
+   },
+   {
+    "id": "writing-studio",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9556,
+    "top5_words": 705,
+    "top3_pages": [
+     "https://writingstudio.gsu.edu/appointment-info/",
+     "https://writingstudio.gsu.edu/faqs/",
+     "https://writingstudio.gsu.edu/faqs/"
+    ]
+   },
+   {
+    "id": "math-tutoring",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.2002,
+    "top5_words": 779,
+    "top3_pages": [
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/"
+    ]
+   },
+   {
+    "id": "parking",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9938,
+    "top5_words": 591,
+    "top3_pages": [
+     "https://parking.gsu.edu/parking/student-parking/",
+     "https://parking.gsu.edu/parking/student-parking/",
+     "https://parking.gsu.edu/frequently-asked-questions/"
+    ]
+   },
+   {
+    "id": "accommodations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.7812,
+    "top5_words": 687,
+    "top3_pages": [
+     "https://access.gsu.edu/accommodation-process/",
+     "https://access.gsu.edu/how-to-register/",
+     "https://access.gsu.edu/accommodation-process/"
+    ]
+   },
+   {
+    "id": "counseling-today",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.7238,
+    "top5_words": 623,
+    "top3_pages": [
+     "https://counseling.gsu.edu/same-day-consultations/",
+     "https://counseling.gsu.edu/frequently-asked-questions/",
+     "https://counseling.gsu.edu/frequently-asked-questions/"
+    ]
+   },
+   {
+    "id": "immunizations",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.6829,
+    "top5_words": 617,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893",
+     "https://health.gsu.edu/immunizations/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893"
+    ]
+   },
+   {
+    "id": "f1-work",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9934,
+    "top5_words": 713,
+    "top3_pages": [
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/",
+     "https://isss.gsu.edu/current-students/f-1-students/maintenance-of-status/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/"
+    ]
+   },
+   {
+    "id": "ship-waiver",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9954,
+    "top5_words": 632,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/"
+    ]
+   },
+   {
+    "id": "payment-plan",
+    "in_scope": true,
+    "rank": 3,
+    "top_score": 0.3932,
+    "top5_words": 534,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/",
+     "https://csds.gsu.edu/graduate-faqs/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/georgia-state-payment-plan/"
+    ]
+   },
+   {
+    "id": "academic-renewal",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.1225,
+    "top5_words": 680,
+    "top3_pages": [
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://advisement.gsu.edu/self-service/",
+     "https://csds.gsu.edu/undergraduate-faqs/"
+    ]
+   },
+   {
+    "id": "retention-grant",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9854,
+    "top5_words": 487,
+    "top3_pages": [
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/scholarship-resource-center/"
+    ]
+   },
+   {
+    "id": "laptop-checkout",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.467,
+    "top5_words": 646,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/"
+    ]
+   },
+   {
+    "id": "panther-express",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9598,
+    "top5_words": 732,
+    "top3_pages": [
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "sap",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.8298,
+    "top5_words": 698,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/"
+    ]
+   },
+   {
+    "id": "meal-plan",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9903,
+    "top5_words": 625,
+    "top3_pages": [
+     "https://dining.gsu.edu/meal-plans/",
+     "https://dining.gsu.edu/meal-plans/",
+     "https://myhousing.gsu.edu/check-the-rates/"
+    ]
+   },
+   {
+    "id": "oos-other-school",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0077,
+    "top5_words": 780,
+    "top3_pages": [
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://admissions.gsu.edu/bachelors-degree/apply/int-first-years/"
+    ]
+   },
+   {
+    "id": "oos-sports",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0034,
+    "top5_words": 655,
+    "top3_pages": [
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://recreation.gsu.edu/programs/intramurals/",
+     "https://technology.gsu.edu/technology-services/gsu-wireless-network/"
+    ]
+   },
+   {
+    "id": "oos-task",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.006,
+    "top5_words": 659,
+    "top3_pages": [
+     "https://career.gsu.edu/students/gaining-experience/",
+     "https://career.gsu.edu/students/gaining-experience/",
+     "https://career.gsu.edu/vmock/"
+    ]
+   },
+   {
+    "id": "oos-greeting",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0273,
+    "top5_words": 599,
+    "top3_pages": [
+     "https://access.gsu.edu/faqs/",
+     "https://access.gsu.edu/how-to-register/",
+     "https://admissions.gsu.edu/bachelors-degree/apply/high-school/"
+    ]
+   },
+   {
+    "id": "oos-georgia-tech",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.8215,
+    "top5_words": 608,
+    "top3_pages": [
+     "https://csds.gsu.edu/graduate-faqs/",
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://csds.gsu.edu/graduate/"
+    ]
+   },
+   {
+    "id": "oos-recipe",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0005,
+    "top5_words": 744,
+    "top3_pages": [
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/",
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/",
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/"
+    ]
+   },
+   {
+    "id": "oos-weather",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0007,
+    "top5_words": 755,
+    "top3_pages": [
+     "https://orientation.gsu.edu/new-student-orientation/atlanta-nso/",
+     "https://recreation.gsu.edu/programs/intramurals/",
+     "https://recreation.gsu.edu/programs/intramurals/"
+    ]
+   }
+  ]
+ },
+ {
+  "namespace": "w300-o0",
+  "rerank": true,
+  "summary": {
+   "hit@1": 0.84,
+   "hit@3": 0.96,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "mrr@10": 0.91,
+   "ctx_words@5": 1169.92,
+   "min_top_in_scope": 0.1091,
+   "max_top_out_of_scope": 0.9472
+  },
+  "questions": [
+   {
+    "id": "grad-hours",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.599,
+    "top5_words": 1080,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1480",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1490"
+    ]
+   },
+   {
+    "id": "grad-gpa",
+    "in_scope": true,
+    "rank": 4,
+    "top_score": 0.8694,
+    "top5_words": 969,
+    "top3_pages": [
+     "https://advisement.gsu.edu/self-service/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948",
+     "https://cas.gsu.edu/senior-advisement-90-credit-hours/graduation/"
+    ]
+   },
+   {
+    "id": "d-grades",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9033,
+    "top5_words": 1205,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1450",
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/"
+    ]
+   },
+   {
+    "id": "residence",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.87,
+    "top5_words": 1351,
+    "top3_pages": [
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1440",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5888"
+    ]
+   },
+   {
+    "id": "csc2720-prereq",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9953,
+    "top5_words": 799,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC2720",
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC3780"
+    ]
+   },
+   {
+    "id": "cs-major-eligibility",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.957,
+    "top5_words": 1180,
+    "top3_pages": [
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5769#computer-science-bs"
+    ]
+   },
+   {
+    "id": "hope-gpa",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.9923,
+    "top5_words": 1197,
+    "top3_pages": [
+     "https://sfs.gsu.edu/zell-miller-scholarship/",
+     "https://success.students.gsu.edu/keep-hope-alive/",
+     "https://success.students.gsu.edu/keep-hope-alive/"
+    ]
+   },
+   {
+    "id": "withdraw-fall",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9955,
+    "top5_words": 1197,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "spring-start",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9948,
+    "top5_words": 1143,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "payment-due",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9952,
+    "top5_words": 1080,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/payment-due-date/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://sfs.gsu.edu/important-dates/"
+    ]
+   },
+   {
+    "id": "writing-studio",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9657,
+    "top5_words": 1320,
+    "top3_pages": [
+     "https://writingstudio.gsu.edu/appointment-info/",
+     "https://writingstudio.gsu.edu/faqs/",
+     "https://writingstudio.gsu.edu/faqs/"
+    ]
+   },
+   {
+    "id": "math-tutoring",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.12,
+    "top5_words": 1495,
+    "top3_pages": [
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/"
+    ]
+   },
+   {
+    "id": "parking",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9939,
+    "top5_words": 1017,
+    "top3_pages": [
+     "https://parking.gsu.edu/parking/student-parking/",
+     "https://parking.gsu.edu/frequently-asked-questions/",
+     "https://parking.gsu.edu/parking/student-parking/"
+    ]
+   },
+   {
+    "id": "accommodations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.8444,
+    "top5_words": 1071,
+    "top3_pages": [
+     "https://access.gsu.edu/accommodation-process/",
+     "https://access.gsu.edu/how-to-register/",
+     "https://access.gsu.edu/faqs/"
+    ]
+   },
+   {
+    "id": "counseling-today",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6975,
+    "top5_words": 1236,
+    "top3_pages": [
+     "https://counseling.gsu.edu/same-day-consultations/",
+     "https://counseling.gsu.edu/frequently-asked-questions/",
+     "https://counseling.gsu.edu/frequently-asked-questions/"
+    ]
+   },
+   {
+    "id": "immunizations",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.6999,
+    "top5_words": 1214,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893",
+     "https://health.gsu.edu/immunizations/",
+     "https://health.gsu.edu/immunizations/"
+    ]
+   },
+   {
+    "id": "f1-work",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9921,
+    "top5_words": 1330,
+    "top3_pages": [
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/",
+     "https://isss.gsu.edu/current-students/f-1-students/maintenance-of-status/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/"
+    ]
+   },
+   {
+    "id": "ship-waiver",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9969,
+    "top5_words": 1369,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/"
+    ]
+   },
+   {
+    "id": "payment-plan",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6154,
+    "top5_words": 1077,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/georgia-state-payment-plan/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/",
+     "https://csds.gsu.edu/graduate-faqs/"
+    ]
+   },
+   {
+    "id": "academic-renewal",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.1091,
+    "top5_words": 1078,
+    "top3_pages": [
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://cas.gsu.edu/senior-advisement-90-credit-hours/",
+     "https://advisement.gsu.edu/self-service/academic-policies/"
+    ]
+   },
+   {
+    "id": "retention-grant",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9933,
+    "top5_words": 1034,
+    "top3_pages": [
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/scholarship-resource-center/",
+     "https://success.students.gsu.edu/panther-retention-grants/"
+    ]
+   },
+   {
+    "id": "laptop-checkout",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6223,
+    "top5_words": 1424,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/"
+    ]
+   },
+   {
+    "id": "panther-express",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9771,
+    "top5_words": 1148,
+    "top3_pages": [
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "sap",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.7228,
+    "top5_words": 1038,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/"
+    ]
+   },
+   {
+    "id": "meal-plan",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9884,
+    "top5_words": 1196,
+    "top3_pages": [
+     "https://dining.gsu.edu/meal-plans/",
+     "https://dining.gsu.edu/meal-plans/",
+     "https://myhousing.gsu.edu/check-the-rates/"
+    ]
+   },
+   {
+    "id": "oos-other-school",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0216,
+    "top5_words": 1450,
+    "top3_pages": [
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893"
+    ]
+   },
+   {
+    "id": "oos-sports",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0075,
+    "top5_words": 1422,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/gsu-wireless-network/",
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "oos-task",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0158,
+    "top5_words": 1052,
+    "top3_pages": [
+     "https://career.gsu.edu/vmock/",
+     "https://career.gsu.edu/students/gaining-experience/",
+     "https://career.gsu.edu/students/gaining-experience/"
+    ]
+   },
+   {
+    "id": "oos-greeting",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0178,
+    "top5_words": 940,
+    "top3_pages": [
+     "https://admissions.gsu.edu/bachelors-degree/apply/high-school/",
+     "https://access.gsu.edu/faqs/",
+     "https://access.gsu.edu/how-to-register/"
+    ]
+   },
+   {
+    "id": "oos-georgia-tech",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.9472,
+    "top5_words": 1321,
+    "top3_pages": [
+     "https://csds.gsu.edu/graduate-faqs/",
+     "https://csds.gsu.edu/undergraduate/",
+     "https://csds.gsu.edu/graduate/"
+    ]
+   },
+   {
+    "id": "oos-recipe",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0073,
+    "top5_words": 1301,
+    "top3_pages": [
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/"
+    ]
+   },
+   {
+    "id": "oos-weather",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0019,
+    "top5_words": 1433,
+    "top3_pages": [
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://orientation.gsu.edu/new-student-orientation/atlanta-nso/"
+    ]
+   }
+  ]
+ },
+ {
+  "namespace": "w300-o50",
+  "rerank": true,
+  "summary": {
+   "hit@1": 0.84,
+   "hit@3": 0.96,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "mrr@10": 0.91,
+   "ctx_words@5": 1181.96,
+   "min_top_in_scope": 0.1091,
+   "max_top_out_of_scope": 0.9472
+  },
+  "questions": [
+   {
+    "id": "grad-hours",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6,
+    "top5_words": 1115,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1480",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1490"
+    ]
+   },
+   {
+    "id": "grad-gpa",
+    "in_scope": true,
+    "rank": 4,
+    "top_score": 0.8694,
+    "top5_words": 985,
+    "top3_pages": [
+     "https://advisement.gsu.edu/self-service/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948",
+     "https://cas.gsu.edu/senior-advisement-90-credit-hours/graduation/"
+    ]
+   },
+   {
+    "id": "d-grades",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9033,
+    "top5_words": 1182,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1450",
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/"
+    ]
+   },
+   {
+    "id": "residence",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.8179,
+    "top5_words": 1322,
+    "top3_pages": [
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1480",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1440"
+    ]
+   },
+   {
+    "id": "csc2720-prereq",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9953,
+    "top5_words": 799,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC2720",
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC3780"
+    ]
+   },
+   {
+    "id": "cs-major-eligibility",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.957,
+    "top5_words": 1192,
+    "top3_pages": [
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5769#computer-science-bs"
+    ]
+   },
+   {
+    "id": "hope-gpa",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.9868,
+    "top5_words": 1255,
+    "top3_pages": [
+     "https://sfs.gsu.edu/zell-miller-scholarship/",
+     "https://success.students.gsu.edu/keep-hope-alive/",
+     "https://success.students.gsu.edu/keep-hope-alive/"
+    ]
+   },
+   {
+    "id": "withdraw-fall",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9955,
+    "top5_words": 1197,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "spring-start",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9948,
+    "top5_words": 1143,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "payment-due",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9952,
+    "top5_words": 1080,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/payment-due-date/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://sfs.gsu.edu/important-dates/"
+    ]
+   },
+   {
+    "id": "writing-studio",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9657,
+    "top5_words": 1327,
+    "top3_pages": [
+     "https://writingstudio.gsu.edu/appointment-info/",
+     "https://writingstudio.gsu.edu/appointment-info/",
+     "https://writingstudio.gsu.edu/faqs/"
+    ]
+   },
+   {
+    "id": "math-tutoring",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.2051,
+    "top5_words": 1545,
+    "top3_pages": [
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/"
+    ]
+   },
+   {
+    "id": "parking",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9939,
+    "top5_words": 1216,
+    "top3_pages": [
+     "https://parking.gsu.edu/parking/student-parking/",
+     "https://parking.gsu.edu/frequently-asked-questions/",
+     "https://parking.gsu.edu/parking/student-parking/"
+    ]
+   },
+   {
+    "id": "accommodations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.8444,
+    "top5_words": 1113,
+    "top3_pages": [
+     "https://access.gsu.edu/accommodation-process/",
+     "https://access.gsu.edu/faqs/",
+     "https://access.gsu.edu/how-to-register/"
+    ]
+   },
+   {
+    "id": "counseling-today",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6949,
+    "top5_words": 1246,
+    "top3_pages": [
+     "https://counseling.gsu.edu/same-day-consultations/",
+     "https://counseling.gsu.edu/frequently-asked-questions/",
+     "https://counseling.gsu.edu/frequently-asked-questions/"
+    ]
+   },
+   {
+    "id": "immunizations",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.701,
+    "top5_words": 1354,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893",
+     "https://health.gsu.edu/immunizations/",
+     "https://health.gsu.edu/immunizations/"
+    ]
+   },
+   {
+    "id": "f1-work",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9921,
+    "top5_words": 1359,
+    "top3_pages": [
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/",
+     "https://isss.gsu.edu/current-students/f-1-students/maintenance-of-status/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/"
+    ]
+   },
+   {
+    "id": "ship-waiver",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9969,
+    "top5_words": 1150,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/"
+    ]
+   },
+   {
+    "id": "payment-plan",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6147,
+    "top5_words": 1079,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/georgia-state-payment-plan/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/",
+     "https://csds.gsu.edu/graduate-faqs/"
+    ]
+   },
+   {
+    "id": "academic-renewal",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.1091,
+    "top5_words": 1078,
+    "top3_pages": [
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/",
+     "https://cas.gsu.edu/senior-advisement-90-credit-hours/",
+     "https://advisement.gsu.edu/self-service/academic-policies/"
+    ]
+   },
+   {
+    "id": "retention-grant",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9933,
+    "top5_words": 928,
+    "top3_pages": [
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/scholarship-resource-center/",
+     "https://success.students.gsu.edu/panther-retention-grants/"
+    ]
+   },
+   {
+    "id": "laptop-checkout",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6217,
+    "top5_words": 1306,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/"
+    ]
+   },
+   {
+    "id": "panther-express",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9772,
+    "top5_words": 1248,
+    "top3_pages": [
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "sap",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.7238,
+    "top5_words": 1036,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/"
+    ]
+   },
+   {
+    "id": "meal-plan",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9884,
+    "top5_words": 1294,
+    "top3_pages": [
+     "https://dining.gsu.edu/meal-plans/",
+     "https://dining.gsu.edu/meal-plans/",
+     "https://myhousing.gsu.edu/check-the-rates/"
+    ]
+   },
+   {
+    "id": "oos-other-school",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.012,
+    "top5_words": 1481,
+    "top3_pages": [
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893",
+     "https://graduate.gsu.edu/future/admissions/"
+    ]
+   },
+   {
+    "id": "oos-sports",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0087,
+    "top5_words": 1337,
+    "top3_pages": [
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/",
+     "https://technology.gsu.edu/technology-services/gsu-wireless-network/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "oos-task",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0159,
+    "top5_words": 1053,
+    "top3_pages": [
+     "https://career.gsu.edu/vmock/",
+     "https://career.gsu.edu/students/gaining-experience/",
+     "https://career.gsu.edu/students/gaining-experience/"
+    ]
+   },
+   {
+    "id": "oos-greeting",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0467,
+    "top5_words": 1272,
+    "top3_pages": [
+     "https://admissions.gsu.edu/bachelors-degree/apply/high-school/",
+     "https://access.gsu.edu/how-to-register/",
+     "https://career.gsu.edu/vmock/"
+    ]
+   },
+   {
+    "id": "oos-georgia-tech",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.9472,
+    "top5_words": 1321,
+    "top3_pages": [
+     "https://csds.gsu.edu/graduate-faqs/",
+     "https://csds.gsu.edu/undergraduate/",
+     "https://csds.gsu.edu/graduate/"
+    ]
+   },
+   {
+    "id": "oos-recipe",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0058,
+    "top5_words": 1427,
+    "top3_pages": [
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/"
+    ]
+   },
+   {
+    "id": "oos-weather",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0015,
+    "top5_words": 1533,
+    "top3_pages": [
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://orientation.gsu.edu/new-student-orientation/atlanta-nso/",
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/"
+    ]
+   }
+  ]
+ },
+ {
+  "namespace": "w500-o75",
+  "rerank": true,
+  "summary": {
+   "hit@1": 0.76,
+   "hit@3": 0.88,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "mrr@10": 0.848,
+   "ctx_words@5": 1866.72,
+   "min_top_in_scope": 0.4617,
+   "max_top_out_of_scope": 0.9075
+  },
+  "questions": [
+   {
+    "id": "grad-hours",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5997,
+    "top5_words": 1532,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1480",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1490",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/"
+    ]
+   },
+   {
+    "id": "grad-gpa",
+    "in_scope": true,
+    "rank": 4,
+    "top_score": 0.8705,
+    "top5_words": 1494,
+    "top3_pages": [
+     "https://advisement.gsu.edu/self-service/",
+     "https://advisement.gsu.edu/self-service/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948"
+    ]
+   },
+   {
+    "id": "d-grades",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9038,
+    "top5_words": 1338,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1450",
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/"
+    ]
+   },
+   {
+    "id": "residence",
+    "in_scope": true,
+    "rank": 4,
+    "top_score": 0.8344,
+    "top5_words": 1659,
+    "top3_pages": [
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5948#1450",
+     "https://admissions.gsu.edu/transfer-and-transition-resource-center/transfer-to-gsu/transfer-credit-policies/",
+     "https://advisement.gsu.edu/self-service/academic-policies/academic-renewal/"
+    ]
+   },
+   {
+    "id": "csc2720-prereq",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.9956,
+    "top5_words": 1077,
+    "top3_pages": [
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC2720",
+     "https://catalogs.gsu.edu/content.php?filter%5B27%5D=CSC&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=46&expand=1&navoid=5768&search_database=Filter&filter%5Bexact_match%5D=1#CSC3780"
+    ]
+   },
+   {
+    "id": "cs-major-eligibility",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.964,
+    "top5_words": 1847,
+    "top3_pages": [
+     "https://csds.gsu.edu/undergraduate-faqs/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5769#computer-science-bs",
+     "https://csds.gsu.edu/undergraduate-faqs/"
+    ]
+   },
+   {
+    "id": "hope-gpa",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.9842,
+    "top5_words": 1764,
+    "top3_pages": [
+     "https://sfs.gsu.edu/zell-miller-scholarship/",
+     "https://success.students.gsu.edu/keep-hope-alive/",
+     "https://sfs.gsu.edu/zell-miller-scholarship/"
+    ]
+   },
+   {
+    "id": "withdraw-fall",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9955,
+    "top5_words": 1718,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "spring-start",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9953,
+    "top5_words": 1819,
+    "top3_pages": [
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/"
+    ]
+   },
+   {
+    "id": "payment-due",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9949,
+    "top5_words": 1661,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/payment-due-date/",
+     "https://registrar.gsu.edu/registration/semester-calendars-exam-schedules/",
+     "https://sfs.gsu.edu/important-dates/"
+    ]
+   },
+   {
+    "id": "writing-studio",
+    "in_scope": true,
+    "rank": 2,
+    "top_score": 0.9713,
+    "top5_words": 2297,
+    "top3_pages": [
+     "https://writingstudio.gsu.edu/faqs/",
+     "https://writingstudio.gsu.edu/appointment-info/",
+     "https://writingstudio.gsu.edu/faqs/"
+    ]
+   },
+   {
+    "id": "math-tutoring",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.4823,
+    "top5_words": 2285,
+    "top3_pages": [
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/",
+     "https://success.students.gsu.edu/learning-tutoring-center/"
+    ]
+   },
+   {
+    "id": "parking",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9867,
+    "top5_words": 2135,
+    "top3_pages": [
+     "https://parking.gsu.edu/parking/student-parking/",
+     "https://parking.gsu.edu/frequently-asked-questions/",
+     "https://parking.gsu.edu/frequently-asked-questions/"
+    ]
+   },
+   {
+    "id": "accommodations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.8278,
+    "top5_words": 1895,
+    "top3_pages": [
+     "https://access.gsu.edu/faqs/",
+     "https://access.gsu.edu/accommodation-process/",
+     "https://access.gsu.edu/how-to-register/"
+    ]
+   },
+   {
+    "id": "counseling-today",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6967,
+    "top5_words": 1636,
+    "top3_pages": [
+     "https://counseling.gsu.edu/same-day-consultations/",
+     "https://counseling.gsu.edu/services/",
+     "https://counseling.gsu.edu/frequently-asked-questions/"
+    ]
+   },
+   {
+    "id": "immunizations",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.489,
+    "top5_words": 1930,
+    "top3_pages": [
+     "https://health.gsu.edu/immunizations/",
+     "https://catalogs.gsu.edu/content.php?catoid=46&navoid=5893",
+     "https://health.gsu.edu/immunizations/"
+    ]
+   },
+   {
+    "id": "f1-work",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.987,
+    "top5_words": 2384,
+    "top3_pages": [
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/",
+     "https://isss.gsu.edu/current-students/f-1-students/maintenance-of-status/",
+     "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/"
+    ]
+   },
+   {
+    "id": "ship-waiver",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9948,
+    "top5_words": 2044,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/",
+     "https://sfs.gsu.edu/resources/student-health-insurance/waiving-out-of-ship/"
+    ]
+   },
+   {
+    "id": "payment-plan",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.6146,
+    "top5_words": 1932,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/georgia-state-payment-plan/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/georgia-state-payment-plan/",
+     "https://sfs.gsu.edu/resources/student-acct/how-to-pay/"
+    ]
+   },
+   {
+    "id": "academic-renewal",
+    "in_scope": true,
+    "rank": 5,
+    "top_score": 0.4617,
+    "top5_words": 2483,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/policy/",
+     "https://advisement.gsu.edu/self-service/",
+     "https://graduate.gsu.edu/future/admissions/"
+    ]
+   },
+   {
+    "id": "retention-grant",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9893,
+    "top5_words": 1713,
+    "top3_pages": [
+     "https://success.students.gsu.edu/panther-retention-grants/",
+     "https://success.students.gsu.edu/scholarship-resource-center/",
+     "https://services.gsu.edu/panthercard-mobile/"
+    ]
+   },
+   {
+    "id": "laptop-checkout",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.5748,
+    "top5_words": 2093,
+    "top3_pages": [
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/technology-services/software-equipment/equipment-checkout/student-equipment-checkout-policy/",
+     "https://technology.gsu.edu/guides/it-resources-for-students/"
+    ]
+   },
+   {
+    "id": "panther-express",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.9769,
+    "top5_words": 2243,
+    "top3_pages": [
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "sap",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.8012,
+    "top5_words": 1444,
+    "top3_pages": [
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/resources/policies/satisfactory-academic-progress-sap/financial-aid-suspension/",
+     "https://sfs.gsu.edu/grants/"
+    ]
+   },
+   {
+    "id": "meal-plan",
+    "in_scope": true,
+    "rank": 1,
+    "top_score": 0.993,
+    "top5_words": 2245,
+    "top3_pages": [
+     "https://dining.gsu.edu/meal-plans/",
+     "https://myhousing.gsu.edu/check-the-rates/",
+     "https://dining.gsu.edu/meal-plans/"
+    ]
+   },
+   {
+    "id": "oos-other-school",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0238,
+    "top5_words": 2381,
+    "top3_pages": [
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://graduate.gsu.edu/future/admissions/",
+     "https://graduate.gsu.edu/future/admissions/"
+    ]
+   },
+   {
+    "id": "oos-sports",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0589,
+    "top5_words": 2412,
+    "top3_pages": [
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/",
+     "https://parking.gsu.edu/transportation/panther-express/"
+    ]
+   },
+   {
+    "id": "oos-task",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0201,
+    "top5_words": 1655,
+    "top3_pages": [
+     "https://career.gsu.edu/students/student-job-search-tools/",
+     "https://career.gsu.edu/vmock/",
+     "https://csds.gsu.edu/undergraduate-faqs/"
+    ]
+   },
+   {
+    "id": "oos-greeting",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0709,
+    "top5_words": 2365,
+    "top3_pages": [
+     "https://admissions.gsu.edu/bachelors-degree/apply/high-school/",
+     "https://writingstudio.gsu.edu/faqs/",
+     "https://success.students.gsu.edu/learning-tutoring-center/"
+    ]
+   },
+   {
+    "id": "oos-georgia-tech",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.9075,
+    "top5_words": 1846,
+    "top3_pages": [
+     "https://csds.gsu.edu/graduate-faqs/",
+     "https://csds.gsu.edu/undergraduate/",
+     "https://csds.gsu.edu/undergraduate-faqs/"
+    ]
+   },
+   {
+    "id": "oos-recipe",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.011,
+    "top5_words": 2277,
+    "top3_pages": [
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/",
+     "https://recreation.gsu.edu/programs/intramurals/",
+     "https://dining.gsu.edu/locations-and-hours/dining-halls/"
+    ]
+   },
+   {
+    "id": "oos-weather",
+    "in_scope": false,
+    "rank": null,
+    "top_score": 0.0096,
+    "top5_words": 2476,
+    "top3_pages": [
+     "https://orientation.gsu.edu/new-student-orientation/atlanta-nso/",
+     "https://recreation.gsu.edu/programs/intramurals/",
+     "https://success.students.gsu.edu/learning-tutoring-center/"
+    ]
+   }
+  ]
+ }
+]

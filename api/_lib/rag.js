@@ -5,9 +5,12 @@ import { Pinecone } from '@pinecone-database/pinecone';
 const env = process.env;
 export const TOP_K = Number(env.TOP_K || 5);
 // Top-hit score below this = nothing relevant in the corpus: answer "don't know" without calling the LLM.
-// Calibrated on vector scores (off-topic <= ~0.19, real GSU questions >= ~0.26). Recalibrate if RERANK is on.
+// Vector and rerank scores live on different scales, so each has its own cutoff (evals/RESULTS.md).
 export const MIN_SCORE = Number(env.MIN_SCORE || 0.22);
-const RERANK = env.RERANK === '1';
+export const RERANK_MIN_SCORE = Number(env.RERANK_MIN_SCORE || 0.08);
+// Rerank is on by default (best in evals) but capped at 500 requests/month on Pinecone Starter:
+// when it fails (quota, outage) retrieval falls back to plain vector search.
+const RERANK = env.RERANK !== '0';
 const RERANK_MODEL = 'bge-reranker-v2-m3';
 
 const SYSTEM = readFileSync(new URL('../prompts/system.md', import.meta.url), 'utf8');
@@ -27,11 +30,12 @@ export function retrievalQuery(messages) {
   return users.length > 1 && last.split(/\s+/).length < 8 ? `${users.at(-2)}\n${last}` : last;
 }
 
-export async function retrieve(query) {
+async function search(query, rerank) {
   const res = await pinecone().searchRecords({
-    query: { topK: RERANK ? TOP_K * 3 : TOP_K, inputs: { text: query } },
+    query: { topK: rerank ? TOP_K * 3 : TOP_K, inputs: { text: query } },
     fields: ['chunk_text', 'title', 'url', 'section'],
-    ...(RERANK && { rerank: { model: RERANK_MODEL, rankFields: ['chunk_text'], topN: TOP_K } }),
+    // bge-reranker caps query+chunk at 1024 tokens; long table chunks exceed it without truncation.
+    ...(rerank && { rerank: { model: RERANK_MODEL, rankFields: ['chunk_text'], topN: TOP_K, parameters: { truncate: 'END' } } }),
   });
   return res.result.hits.map((h, i) => ({
     n: i + 1,
@@ -42,6 +46,18 @@ export async function retrieve(query) {
     section: h.fields.section || '',
     text: h.fields.chunk_text,
   }));
+}
+
+// -> {sources, minScore}: the cutoff that matches how the sources were scored.
+export async function retrieve(query) {
+  if (RERANK) {
+    try {
+      return { sources: await search(query, true), minScore: RERANK_MIN_SCORE };
+    } catch (err) {
+      console.warn('rerank failed, using vector search:', err?.message);
+    }
+  }
+  return { sources: await search(query, false), minScore: MIN_SCORE };
 }
 
 export function buildMessages(messages, sources, today = new Date()) {
