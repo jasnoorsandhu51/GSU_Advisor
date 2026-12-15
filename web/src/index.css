@@ -90,11 +90,36 @@
 .rise {
   animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+.drop {
+  animation: drop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-8px); }
+}
 @keyframes rise {
   from { opacity: 0; transform: translateY(6px); }
 }
 
+/* Dialogs: a quick scale-in over a blurred backdrop. */
+.pop[open] {
+  animation: pop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.pop::backdrop {
+  background: rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(3px);
+}
+.pop[open]::backdrop {
+  animation: fade 0.2s ease-out;
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.94); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .shimmer, .rise { animation: none; }
+  .pop[open], .pop[open]::backdrop { animation: none; }
+  .shimmer, .rise, .drop { animation: none; }
   .shimmer { color: var(--ink-2); }
 }

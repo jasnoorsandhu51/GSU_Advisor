@@ -28,6 +28,7 @@ export default function Composer({ busy, onSend, onStop, usage }) {
       >
         <textarea
           ref={ref}
+          id="composer"
           rows={1}
           value={text}
           maxLength={4000}
@@ -46,7 +47,7 @@ export default function Composer({ busy, onSend, onStop, usage }) {
             type="button"
             onClick={onStop}
             aria-label="Stop"
-            title="Stop"
+            title="Stop (Esc)"
             className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-bg transition hover:opacity-85"
           >
             <IconStop />

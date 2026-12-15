@@ -4,8 +4,8 @@ export const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.m
 
 const google = { provider: 'google', options: { redirectTo: window.location.origin } };
 
-export async function continueAsGuest() {
-  const { error } = await supabase.auth.signInAnonymously();
+export async function continueAsGuest(captchaToken) {
+  const { error } = await supabase.auth.signInAnonymously({ options: { captchaToken } });
   if (error) throw error;
 }
 

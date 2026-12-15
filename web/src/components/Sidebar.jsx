@@ -1,16 +1,19 @@
 import { useState } from 'react';
 
 import { continueWithGoogle, supabase } from '../lib/supabase.js';
+import { MOD } from '../lib/keys.js';
 import { getTheme, setTheme } from '../lib/theme.js';
 import { Panther } from './art.jsx';
-import { IconAuto, IconCompose, IconMoon, IconSignOut, IconSun, IconTrash } from './icons.jsx';
+import { useConfirm } from './Confirm.jsx';
+import { IconAuto, IconCompose, IconMoon, IconSearch, IconSignOut, IconSun, IconTrash } from './icons.jsx';
+import { useToast } from './Toast.jsx';
 
-export function IconButton({ label, onClick, children, className = '' }) {
+export function IconButton({ label, title, onClick, children, className = '' }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      title={label}
+      title={title ?? label}
       aria-label={label}
       className={`grid size-8 shrink-0 place-items-center rounded-lg text-ink-2 transition hover:bg-fill-hover hover:text-ink ${className}`}
     >
@@ -39,27 +42,34 @@ const THEMES = {
 
 function Account({ user }) {
   const [theme, setThemeState] = useState(getTheme);
-  const [linkError, setLinkError] = useState(null);
+  const confirm = useConfirm();
+  const toast = useToast();
   const guest = user.is_anonymous;
   const meta = user.user_metadata ?? {};
   const name = guest ? 'Guest' : meta.full_name || meta.name || user.email;
   const { Icon, label, next } = THEMES[theme];
 
-  const signOut = () => {
-    if (guest && !window.confirm("Signing out of a guest session can't be undone: its chats won't be reachable again.")) return;
-    supabase.auth.signOut();
+  const signOut = async () => {
+    const ok =
+      !guest ||
+      (await confirm({
+        title: 'Sign out of this guest session?',
+        message: "Guest chats can't be recovered after signing out. Continue with Google first to keep them.",
+        confirmLabel: 'Sign out',
+        destructive: true,
+      }));
+    if (ok) supabase.auth.signOut();
   };
 
   return (
     <div className="space-y-2 border-t border-line p-3">
       {guest && (
         <button
-          onClick={() => continueWithGoogle().catch((e) => setLinkError(e.message))}
+          onClick={() => continueWithGoogle().catch((e) => toast(e.message))}
           className="w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-left transition hover:bg-fill"
         >
           <span className="block text-[13px] font-medium">Keep your chats</span>
           <span className="block text-[12px] text-ink-3">Continue with Google to save them and get more questions a day.</span>
-          {linkError && <span className="mt-1 block text-[12px] text-danger">{linkError}</span>}
         </button>
       )}
       <div className="flex items-center gap-2.5 pl-1">
@@ -89,6 +99,20 @@ function Account({ user }) {
 }
 
 export default function Sidebar({ sessions, activeId, onSelect, onNew, onDelete, user, open, onClose }) {
+  const confirm = useConfirm();
+  const [query, setQuery] = useState('');
+  const q = query.trim().toLowerCase();
+  const groups = q ? [['Results', sessions.filter((s) => s.title.toLowerCase().includes(q))]] : groupByDay(sessions);
+  const askDelete = async (s) => {
+    const ok = await confirm({
+      title: 'Delete this chat?',
+      message: `"${s.title}" will be permanently deleted.`,
+      confirmLabel: 'Delete',
+      destructive: true,
+    });
+    if (ok) onDelete(s.id);
+  };
+
   return (
     <>
       {open && <div className="fixed inset-0 z-30 bg-black/25 md:hidden" onClick={onClose} aria-hidden="true" />}
@@ -102,13 +126,30 @@ export default function Sidebar({ sessions, activeId, onSelect, onNew, onDelete,
             <Panther className="size-[22px] text-accent" strokeWidth={1.8} />
             <span className="text-[15px] font-semibold tracking-[-0.01em]">GSU Advisor</span>
           </div>
-          <IconButton label="New chat" onClick={onNew}>
+          <IconButton label="New chat" title={`New chat (${MOD}K)`} onClick={onNew}>
             <IconCompose />
           </IconButton>
         </header>
 
+        {sessions.length > 0 && (
+          <div className="px-3 pb-2">
+            <label className="flex h-8 items-center gap-2 rounded-lg bg-fill px-2.5 text-ink-3 transition focus-within:ring-2 focus-within:ring-accent/35 dark:bg-fill-hover/60">
+              <IconSearch className="size-[15px] shrink-0" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
+                placeholder="Search"
+                aria-label="Search chats"
+                className="w-full bg-transparent text-[13.5px] text-ink outline-none placeholder:text-ink-3 focus-visible:outline-none"
+              />
+            </label>
+          </div>
+        )}
+
         <nav className="flex-1 overflow-y-auto px-2 pb-4" aria-label="Chats">
-          {groupByDay(sessions).map(([label, items]) => (
+          {groups.map(([label, items]) => (
             <section key={label} className="mt-4 first:mt-1">
               <h2 className="px-2.5 pb-1 text-[11px] font-medium text-ink-3">{label}</h2>
               <ul>
@@ -124,7 +165,7 @@ export default function Sidebar({ sessions, activeId, onSelect, onNew, onDelete,
                       {s.title}
                     </button>
                     <button
-                      onClick={() => window.confirm('Delete this chat?') && onDelete(s.id)}
+                      onClick={() => askDelete(s)}
                       aria-label={`Delete "${s.title}"`}
                       title="Delete"
                       className="absolute right-1 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-md text-ink-3 opacity-0 transition hover:text-danger focus:opacity-100 group-hover:opacity-100"
@@ -137,6 +178,7 @@ export default function Sidebar({ sessions, activeId, onSelect, onNew, onDelete,
             </section>
           ))}
           {!sessions.length && <p className="px-2.5 pt-2 text-[13px] text-ink-3">Your chats will show up here.</p>}
+          {q && !groups[0][1].length && <p className="px-2.5 pt-1 text-[13px] text-ink-3">No chats match "{query.trim()}".</p>}
         </nav>
 
         <Account user={user} />

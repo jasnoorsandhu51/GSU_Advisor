@@ -2,7 +2,8 @@ import { useState } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
-import { IconCheck, IconCopy, IconRetry } from './icons.jsx';
+import { Panther } from './art.jsx';
+import { IconCheck, IconCopy, IconRetry, IconThumbDown, IconThumbUp } from './icons.jsx';
 
 const host = (url) => {
   try {
@@ -65,23 +66,26 @@ function Sources({ sources, content }) {
   const list = shown.length ? shown : sources;
   if (!list.length) return null;
   return (
-    <div className="mt-4 flex flex-wrap gap-1.5">
-      {list.map((s) => (
-        <a
-          key={s.n}
-          href={s.url}
-          target="_blank"
-          rel="noreferrer"
-          title={s.section ? `${s.title} · ${s.section}` : s.title}
-          className="flex max-w-full items-center gap-1.5 rounded-full border border-line py-1 pl-1.5 pr-3 text-[12.5px] text-ink-2 transition hover:border-transparent hover:bg-fill hover:text-ink"
-        >
-          <span className="grid size-[18px] shrink-0 place-items-center rounded-full bg-fill text-[11px] font-medium leading-none tabular-nums">
-            {s.n}
-          </span>
-          <span className="truncate">{s.title}</span>
-          <span className="hidden shrink-0 text-ink-3 sm:inline">{host(s.url)}</span>
-        </a>
-      ))}
+    <div className="mt-5">
+      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3">Sources</p>
+      <div className="flex flex-wrap gap-1.5">
+        {list.map((s) => (
+          <a
+            key={s.n}
+            href={s.url}
+            target="_blank"
+            rel="noreferrer"
+            title={s.section ? `${s.title} · ${s.section}` : s.title}
+            className="flex max-w-full items-center gap-1.5 rounded-full border border-line py-1 pl-1.5 pr-3 text-[12.5px] text-ink-2 transition hover:border-transparent hover:bg-fill hover:text-ink"
+          >
+            <span className="grid size-[18px] shrink-0 place-items-center rounded-full bg-fill text-[11px] font-medium leading-none tabular-nums">
+              {s.n}
+            </span>
+            <span className="truncate">{s.title}</span>
+            <span className="hidden shrink-0 text-ink-3 sm:inline">{host(s.url)}</span>
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
@@ -104,11 +108,33 @@ function CopyButton({ text }) {
   );
 }
 
-export default function Message({ message: m, onRetry }) {
+function Feedback({ rating, onRate }) {
+  const thumb = (value, label, Icon) => (
+    <button
+      onClick={() => onRate(value)}
+      aria-label={label}
+      aria-pressed={rating === value}
+      title={label}
+      className={`grid size-7 place-items-center rounded-md transition hover:bg-fill ${
+        rating === value ? 'text-accent' : 'text-ink-3 hover:text-ink'
+      }`}
+    >
+      <Icon className="size-[15px]" />
+    </button>
+  );
+  return (
+    <>
+      {thumb(1, 'Helpful', IconThumbUp)}
+      {thumb(-1, 'Not helpful', IconThumbDown)}
+    </>
+  );
+}
+
+export default function Message({ message: m, onRetry, onRate }) {
   if (m.role === 'user') {
     return (
       <div className="rise flex justify-end">
-        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-[20px] bg-fill px-4 py-2.5 leading-relaxed">
+        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-[22px] rounded-br-md bg-fill px-4 py-2.5 leading-relaxed">
           {m.content}
         </div>
       </div>
@@ -119,6 +145,12 @@ export default function Message({ message: m, onRetry }) {
   const waiting = !m.content && (m.status === 'searching' || m.status === 'writing');
   return (
     <div className="rise leading-7">
+      <div className="mb-2 flex items-center gap-2">
+        <span className="grid size-6 place-items-center rounded-full bg-accent-soft text-accent">
+          <Panther className="size-[15px]" strokeWidth={2} />
+        </span>
+        <span className="text-[13px] font-semibold">Martin</span>
+      </div>
       {waiting && (
         <p className="shimmer text-[14px] font-medium">
           {m.status === 'searching' ? 'Searching GSU pages' : `Reading ${sources.length} source${sources.length === 1 ? '' : 's'}`}
@@ -152,8 +184,9 @@ export default function Message({ message: m, onRetry }) {
       {m.status === 'done' && m.content && (
         <>
           <Sources sources={sources} content={m.content} />
-          <div className="mt-2 -ml-1.5">
+          <div className="-ml-1.5 mt-2 flex items-center gap-0.5">
             <CopyButton text={m.content} />
+            {onRate && sources.length > 0 && <Feedback rating={m.rating} onRate={onRate} />}
           </div>
         </>
       )}

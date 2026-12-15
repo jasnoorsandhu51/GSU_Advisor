@@ -21,6 +21,63 @@ export const IconCompose = (p) => (
   </Icon>
 );
 
+export const IconCalendar = (p) => (
+  <Icon {...p}>
+    <rect x="3" y="4.5" width="14" height="12.5" rx="2.5" />
+    <path d="M3 8.5h14M7 2.75v3.5M13 2.75v3.5" />
+  </Icon>
+);
+
+export const IconBook = (p) => (
+  <Icon {...p}>
+    <path d="M10 5.5C8.5 4.3 6.4 3.75 3.5 3.75v11.5c2.9 0 5 .55 6.5 1.75 1.5-1.2 3.6-1.75 6.5-1.75V3.75c-2.9 0-5 .55-6.5 1.75Zm0 0v11.5" />
+  </Icon>
+);
+
+export const IconCap = (p) => (
+  <Icon {...p}>
+    <path d="M10 4 2.5 7.75 10 11.5l7.5-3.75L10 4Z" />
+    <path d="M5.5 9.3V13c0 1.1 2 2.5 4.5 2.5s4.5-1.4 4.5-2.5V9.3M17.5 7.75v4.5" />
+  </Icon>
+);
+
+export const IconAid = (p) => (
+  <Icon {...p}>
+    <circle cx="10" cy="10" r="7" />
+    <path d="M12.2 7.6c-.4-.8-1.2-1.2-2.2-1.2-1.3 0-2.2.7-2.2 1.7 0 2.3 4.6 1.2 4.6 3.6 0 1-1 1.8-2.4 1.8-1.1 0-2-.5-2.4-1.3M10 5.2v1.2m0 7.2v1.2" />
+  </Icon>
+);
+
+export const IconLink = (p) => (
+  <Icon {...p}>
+    <path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-.9.9M11.5 8.5a3 3 0 0 0-4.2 0l-2.6 2.6a3 3 0 0 0 4.2 4.2l.9-.9" />
+  </Icon>
+);
+
+export const IconUser = (p) => (
+  <Icon {...p}>
+    <circle cx="10" cy="7" r="3" />
+    <path d="M4 16.5c.8-2.6 3.2-4 6-4s5.2 1.4 6 4" />
+  </Icon>
+);
+
+export const IconSearch = (p) => (
+  <Icon {...p}>
+    <circle cx="8.75" cy="8.75" r="5.25" />
+    <path d="m12.6 12.6 4 4" />
+  </Icon>
+);
+
+export const IconThumbUp = (p) => (
+  <Icon {...p}>
+    <path d="M6.5 9.25v7.25H4.25a1 1 0 0 1-1-1v-5.25a1 1 0 0 1 1-1H6.5Zm0 0 2.9-5.4a1.55 1.55 0 0 1 2.9.95L11.75 8h3.7a1.6 1.6 0 0 1 1.57 1.9l-1.05 5.3a1.6 1.6 0 0 1-1.57 1.3H6.5" />
+  </Icon>
+);
+
+export const IconThumbDown = ({ className = 'size-[18px]' }) => (
+  <IconThumbUp className={`${className} rotate-180`} />
+);
+
 export const IconArrowUp = (p) => (
   <Icon {...p}>
     <path d="M10 16V4M5 9l5-5 5 5" />
