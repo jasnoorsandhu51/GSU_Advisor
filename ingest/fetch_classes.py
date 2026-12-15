@@ -7,7 +7,8 @@ Usage (from repo root):
 
 Writes
   api/data/sections-<term>.json  every section of the term: CRN, campus, mode, seats, meetings, instructors
-  api/data/courses.json          per course: title, hours, description, terms seen, and prerequisites as
+  api/data/courses.json          per course: title, hours, description, terms seen, offered[term] (section
+                                 counts, campuses, online; associate-only Perimeter sections apart), and prerequisites as
                                  prereqs (Banner's enforced rule as an all_of/one_of tree, or null),
                                  prereqs_text (that rule in words) and prereqs_catalog (the catalog
                                  sentence from the description; often the only source)
@@ -352,6 +353,31 @@ def catalog_prereqs(description, known_subjects):
             "coreqs_catalog_courses": codes(co)}
 
 
+ASSOCIATE_CAMPUS = re.compile(r"associates", re.I)  # Perimeter sections limited to associate-degree students
+
+
+def offering(secs):
+    """What the API plans with: the full sections file is only needed to build schedules."""
+    bachelor = [s for s in secs if not ASSOCIATE_CAMPUS.search(s["campus"] or "")]
+    return {
+        "sections": len(bachelor),
+        "open": sum(1 for s in bachelor if (s["seats"] or 0) > 0),
+        "campuses": sorted({s["campus"] for s in bachelor if s["campus"]}),
+        "online": any((s["campus"] or "").startswith("Online") or "distance" in (s["mode"] or "").lower() for s in bachelor),
+        "associate_sections": len(secs) - len(bachelor),
+    }
+
+
+def apply_sections(courses, by_course, tcode):
+    """Title, hours, terms and this term's offering for every course seen (cheap: from the sections)."""
+    for c, secs in by_course.items():
+        entry = courses.setdefault(c, {})
+        entry["title"] = Counter(s["title"] for s in secs).most_common(1)[0][0]
+        entry["hours"] = representative(secs)["hours"]
+        entry["terms"] = sorted(set(entry.get("terms", [])) | {tcode})
+        entry["offered"] = {**entry.get("offered", {}), tcode: offering(secs)}
+
+
 def representative(sections):
     """Prefer an Atlanta lecture: Perimeter (associate) sections can carry different rules."""
     def rank(s):
@@ -450,19 +476,15 @@ def main():
         if i % 50 == 0 or i == len(todo):
             print(f"  {i}/{len(todo)}")
 
-    # title/hours/terms for every course seen this term (cheap: from the sections)
-    for c, secs in by_course.items():
-        entry = courses.setdefault(c, {})
-        titles = Counter(s["title"] for s in secs)
-        entry["title"] = titles.most_common(1)[0][0]
-        entry["hours"] = representative(secs)["hours"]
-        entry["terms"] = sorted(set(entry.get("terms", [])) | {tcode})
+    apply_sections(courses, by_course, tcode)
     for entry in courses.values():
         if "description" in entry:
             entry.update(catalog_prereqs(entry["description"], set(subjects)))
 
+    terms = {**store.get("terms", {}), tcode: {"desc": term["description"], "fetched_at": fetched}}
     course_path.write_text(json.dumps({
         "updated_at": fetched, "source": f"{BASE}/classSearch/classSearch",
+        "terms": dict(sorted(terms.items())),
         "courses": dict(sorted(courses.items())),
     }, indent=0, separators=(",", ":")))
     print(f"wrote {course_path.relative_to(ROOT)}: {len(courses)} courses, "

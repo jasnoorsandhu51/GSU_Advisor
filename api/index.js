@@ -8,6 +8,7 @@ import OpenAI, { toFile } from 'openai';
 
 import { audit, auditFacts } from './_lib/audit.js';
 import { requireUser } from './_lib/auth.js';
+import { makePlan, PLAN_ASK, PLAN_SOURCES, planFacts, planningTurn, TERM_NAME } from './_lib/plan.js';
 import { buildMessages, citationFixer, publicSource, retrievalQuery, retrieve } from './_lib/rag.js';
 import { smallTalk } from './_lib/smalltalk.js';
 import { isComputerScience, looksLikeTranscript, parseTranscript, pdfText } from './_lib/transcript.js';
@@ -20,6 +21,7 @@ app.use(express.json({ limit: '64kb' }));
 const llm = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: process.env.LLM_BASE_URL });
 
 const AUDIT_PROMPT = readFileSync(new URL('./prompts/audit.md', import.meta.url), 'utf8');
+const PLAN_PROMPT = readFileSync(new URL('./prompts/plan.md', import.meta.url), 'utf8');
 const STT_MODEL = process.env.STT_MODEL || 'whisper-large-v3-turbo';
 
 // Uploads stay in memory for the length of the request and are never written anywhere.
@@ -119,12 +121,39 @@ function recordFacts(a) {
   }
 }
 
+const validAudit = (a) => (a && typeof a === 'object' && Array.isArray(a.areas) && Array.isArray(a.checks) && a.hours ? a : null);
+
+// "Help me pick my classes": options worked out in code (_lib/plan.js), one LLM call to explain them.
+// Returns false if the planner fails, so the question goes through normal retrieval instead.
+async function planReply(req, res, turn) {
+  let facts;
+  try {
+    facts = planFacts(makePlan(turn));
+  } catch (err) {
+    console.error('plan failed:', err?.message);
+    return false;
+  }
+  const count = await countQuestion(req, res);
+  if (!count) return true;
+  const send = openStream(res);
+  send('sources', PLAN_SOURCES);
+  const system = PLAN_PROMPT.replace('{{today}}', () => new Date().toISOString().slice(0, 10))
+    .replaceAll('{{term}}', () => TERM_NAME)
+    .replace('{{facts}}', () => facts);
+  const history = req.body.messages.slice(-4).map((m) => ({ role: m.role, content: m.content.slice(0, 1500) }));
+  await streamReply(res, send, [{ role: 'system', content: system }, ...history], count);
+  return true;
+}
+
 // POST /api/chat {messages: [{role, content}], audit?} -> text/event-stream:
 //   event: sources  data: [{n, title, url, section, score}]
 //   event: delta    data: {"text": "..."}             (repeated)
 //   event: done     data: {"answered": bool, "remaining": n, "usage": {...}}
 // 429 JSON {error, remaining: 0} once the user's daily limit is used up.
 // Small talk ("hi", "thanks") gets a canned reply: no retrieval, no LLM, not counted.
+// Course planning skips retrieval (see planReply); without a transcript check or a course list it asks for one
+// (canned, not counted).
+
 //   event: error    data: {"message": "..."}
 app.post('/api/chat', requireUser, async (req, res) => {
   if (!validMessages(req.body)) {
@@ -140,6 +169,16 @@ app.post('/api/chat', requireUser, async (req, res) => {
     send('done', { answered: false });
     return res.end();
   }
+
+  const turn = planningTurn(messages, validAudit(req.body.audit));
+  if (turn?.mode === 'ask') {
+    const send = openStream(res);
+    send('sources', []);
+    send('delta', { text: PLAN_ASK });
+    send('done', { answered: false });
+    return res.end();
+  }
+  if (turn && (await planReply(req, res, turn))) return;
 
   const count = await countQuestion(req, res);
   if (!count) return;

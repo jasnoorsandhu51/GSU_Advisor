@@ -8,6 +8,7 @@ const { rules } = REQ;
 const EARNS = new Set([...rules.grades_that_earn_hours, 'K', 'T']); // K: credit by exam, T: transfer credit
 const letter = (grade) => (grade ?? '').replace(/^T(?=[A-D])/, '').replace(/[+-]$/, '');
 const earns = (grade) => EARNS.has(letter(grade));
+const belowC = (grade) => /^T?(?:C-|D[+-]?)$/.test(grade ?? '');
 const countsToward = (u) =>
   u.number >= rules.hours_excluded.course_number_below && !rules.hours_excluded.courses.includes(u.code);
 const sum = (units, status) => units.filter((u) => !status || u.status === status).reduce((n, u) => n + u.hours, 0);
@@ -242,6 +243,9 @@ export function audit({ courses, gpa = {}, unparsed = 0 }) {
     source: REQ.source,
     hours: { done, inProgress, needed: need, free: sum(free) },
     gpa: { institutional: instGpa, major: majorGpa },
+    // For course planning (prerequisites, "already taken"): codes only. belowC marks a passing grade under C
+    // (C-, D), since most prerequisites need a C; letter grades themselves are never stored.
+    taken: pool.map((u) => ({ code: u.code, status: u.status, hours: u.hours, ...(belowC(u.grade) && { belowC: true }) })),
     areas,
     checks,
     notes: [
