@@ -1,43 +1,22 @@
 // /privacy: the privacy policy. Public (no sign-in), linked from the sign-in screen and Privacy settings,
 // and the URL to give Google's OAuth consent screen. Keep it in step with what the code actually does.
-import { Panther } from './art.jsx';
+import { A, Page, REPO, Section } from './page.jsx';
 
 const UPDATED = 'December 15, 2026';
-const REPO = 'https://github.com/jasnoorsandhu51/GSU_Advisor';
-
-const A = ({ href, children }) => (
-  <a href={href} target="_blank" rel="noreferrer" className="text-accent underline-offset-2 hover:underline">
-    {children}
-  </a>
-);
-
-function Section({ title, children }) {
-  return (
-    <section className="mt-10">
-      <h2 className="text-[19px] font-semibold tracking-[-0.015em]">{title}</h2>
-      <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-ink-2 [&_li]:mt-2 [&_strong]:font-medium [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:marker:text-ink-3">
-        {children}
-      </div>
-    </section>
-  );
-}
 
 export default function PrivacyPolicy() {
   return (
-    <main className="mx-auto max-w-2xl px-6 pb-20 pt-10 sm:pt-14">
-      <a href="/" className="inline-flex items-center gap-2.5">
-        <Panther className="size-7 text-accent" strokeWidth={1.7} />
-        <span className="text-[16px] font-semibold tracking-[-0.01em] text-ink">GSU Advisor</span>
-      </a>
-
-      <h1 className="mt-12 text-[34px] font-semibold leading-tight tracking-[-0.03em]">Privacy</h1>
-      <p className="mt-2 text-[14px] text-ink-3">Last updated {UPDATED}</p>
-      <p className="mt-6 text-[15px] leading-relaxed text-ink-2">
-        GSU Advisor is an unofficial student project. It is not affiliated with or endorsed by Georgia State University. This page
-        says what the app keeps, who else handles it, and how to delete it. There are no ads, analytics or trackers, and your data is
-        never sold.
-      </p>
-
+    <Page
+      title="Privacy"
+      meta={`Last updated ${UPDATED}`}
+      intro={
+        <>
+          GSU Advisor is an unofficial student project. It is not affiliated with or endorsed by Georgia State University. This page
+          says what the app keeps, who else handles it, and how to delete it. There are no ads, analytics or trackers, and your data
+          is never sold.
+        </>
+      }
+    >
       <Section title="What is saved">
         <ul>
           <li>
@@ -129,6 +108,6 @@ export default function PrivacyPolicy() {
           Open an issue on <A href={`${REPO}/issues`}>GitHub</A>. Issues are public, so don't include personal details.
         </p>
       </Section>
-    </main>
+    </Page>
   );
 }

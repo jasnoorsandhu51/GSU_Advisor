@@ -177,6 +177,13 @@ export const IconShield = (p) => (
   </Icon>
 );
 
+export const IconInfo = (p) => (
+  <Icon {...p}>
+    <circle cx="10" cy="10" r="7.25" />
+    <path d="M10 9v4.5M10 6.6v.1" />
+  </Icon>
+);
+
 export const IconDoc = (p) => (
   <Icon {...p}>
     <path d="M11.5 2.75H6a2 2 0 0 0-2 2v10.5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7.25l-4.5-4.5Z" />

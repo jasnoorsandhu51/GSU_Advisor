@@ -5,7 +5,7 @@ import { MOD } from '../lib/keys.js';
 import { getTheme, setTheme } from '../lib/theme.js';
 import { Panther } from './art.jsx';
 import { useConfirm } from './Confirm.jsx';
-import { IconAuto, IconCompose, IconMoon, IconSearch, IconShield, IconSignOut, IconSun, IconTrash } from './icons.jsx';
+import { IconAuto, IconCompose, IconInfo, IconMoon, IconSearch, IconShield, IconSignOut, IconSun, IconTrash } from './icons.jsx';
 import PrivacySettings from './PrivacySettings.jsx';
 import { useToast } from './Toast.jsx';
 
@@ -92,6 +92,16 @@ function Account({ user }) {
         >
           <Icon />
         </IconButton>
+        <a
+          href="/how-it-works"
+          target="_blank"
+          rel="noreferrer"
+          title="How it works"
+          aria-label="How it works"
+          className="grid size-8 shrink-0 place-items-center rounded-lg text-ink-2 transition hover:bg-fill-hover hover:text-ink"
+        >
+          <IconInfo />
+        </a>
         <IconButton label="Privacy" onClick={() => setPrivacy(true)}>
           <IconShield />
         </IconButton>

@@ -13,10 +13,16 @@ const POINTS = [
 
 const DISCLAIMER = 'Unofficial student project. Not affiliated with or endorsed by Georgia State University.';
 
-const PrivacyLink = () => (
-  <a href="/privacy" className="underline underline-offset-2 transition hover:text-ink">
-    Privacy
-  </a>
+const PageLinks = () => (
+  <>
+    <a href="/how-it-works" className="underline underline-offset-2 transition hover:text-ink">
+      How it works
+    </a>{' '}
+    ·{' '}
+    <a href="/privacy" className="underline underline-offset-2 transition hover:text-ink">
+      Privacy
+    </a>
+  </>
 );
 
 function Brand() {
@@ -80,7 +86,7 @@ export default function SignIn({ error: redirectError, prefetch }) {
           </ul>
         </div>
         <p className="relative text-[12px] text-ink-3">
-          {DISCLAIMER} <PrivacyLink />
+          {DISCLAIMER} <PageLinks />
         </p>
         {/* Line art: one oversized panther, barely there, bleeding off the corner. */}
         <Panther
@@ -141,7 +147,7 @@ export default function SignIn({ error: redirectError, prefetch }) {
           </p>
         </div>
         <p className="text-center text-[12px] text-ink-3 lg:hidden">
-          {DISCLAIMER} <PrivacyLink />
+          {DISCLAIMER} <PageLinks />
         </p>
       </section>
     </main>

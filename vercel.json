@@ -6,7 +6,8 @@
   "outputDirectory": "web/dist",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/privacy", "destination": "/index.html" }
+    { "source": "/privacy", "destination": "/index.html" },
+    { "source": "/how-it-works", "destination": "/index.html" }
   ],
   "functions": {
     "api/index.js": { "includeFiles": "api/{prompts,data}/**", "maxDuration": 60 }
