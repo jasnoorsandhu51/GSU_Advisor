@@ -29,12 +29,13 @@ npm test -w api
 `POST /api/chat` takes `{messages: [{role, content}]}` with a Supabase access token (`Authorization: Bearer ...`, guests included) and streams server-sent events: `sources`, `delta` (answer text, citations as `[n]`), then `done` or `error`.
 
 ## Credits
-GSU Advisor started as Software Engineering Team 6's class project at Georgia State
-([original repo](https://github.com/Juiccef/Software-Engineering-Team-6)). Thanks to the original team:
+This is a revival of a class project I worked on with a team: Software Engineering Team 6 at Georgia State
+([original repo](https://github.com/Juiccef/Software-Engineering-Team-6)). I picked it back up on my own and
+rebuilt it: new retrieval pipeline, evals, transcript check, course planning and schedule builder.
+
+Thanks to the original team:
 
 - Ehikioya (EJ) Binitie
 - Eden McKenzie
 - Youssef Garas
 - [Juiccef](https://github.com/Juiccef)
-
-This version is a solo rebuild by Jasnoor Sandhu: new retrieval pipeline, evals, transcript check, course planning and schedule builder.
