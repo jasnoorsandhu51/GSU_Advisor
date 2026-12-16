@@ -8,7 +8,8 @@ import OpenAI, { toFile } from 'openai';
 
 import { audit, auditFacts } from './_lib/audit.js';
 import { requireUser } from './_lib/auth.js';
-import { makePlan, PLAN_ASK, PLAN_SOURCES, planFacts, planningTurn, TERM_NAME } from './_lib/plan.js';
+import { chatStream, OUT_FOR_TODAY, outForToday } from './_lib/llm.js';
+import { courseSources, makePlan, PLAN_ASK, PLAN_SOURCES, planFacts, planningTurn, studentRecord, takenFacts, TERM_NAME } from './_lib/plan.js';
 import { buildMessages, citationFixer, publicSource, retrievalQuery, retrieve } from './_lib/rag.js';
 import { makeSchedule, SCHEDULE_ASK, SCHEDULE_SOURCES, scheduleText, scheduleTurn } from './_lib/schedule.js';
 import { smallTalk } from './_lib/smalltalk.js';
@@ -19,7 +20,7 @@ const app = express();
 app.use(cors({ origin: (process.env.CORS_ORIGINS || 'http://localhost:5173').split(',') }));
 app.use(express.json({ limit: '64kb' }));
 
-const llm = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: process.env.LLM_BASE_URL });
+const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: process.env.LLM_BASE_URL }); // speech to text
 
 const AUDIT_PROMPT = readFileSync(new URL('./prompts/audit.md', import.meta.url), 'utf8');
 const PLAN_PROMPT = readFileSync(new URL('./prompts/plan.md', import.meta.url), 'utf8');
@@ -65,7 +66,13 @@ const openStream = (res) => {
 };
 
 // Counts one question against the user's daily limit; false (after answering 429) once it is used up.
-async function countQuestion(req, res) {
+// An answer that needs the LLM is refused first (503, not counted) while every model is out for the day.
+async function countQuestion(req, res, { llm = true } = {}) {
+  const out = llm ? outForToday() : null;
+  if (out != null) {
+    res.status(503).json({ error: OUT_FOR_TODAY(out) });
+    return false;
+  }
   const limit = dailyLimit(req.user);
   const used = await bumpUsage(req.token);
   if (used > limit) {
@@ -80,11 +87,9 @@ async function countQuestion(req, res) {
 async function streamReply(res, send, messages, { remaining }) {
   if (send.signal.aborted) return res.end();
   try {
-    const stream = await llm.chat.completions.create(
+    const stream = await chatStream(
       {
-        model: process.env.LLM_MODEL,
         messages,
-        stream: true,
         reasoning_effort: 'low',
         include_reasoning: false,
         max_completion_tokens: 1200,
@@ -104,22 +109,30 @@ async function streamReply(res, send, messages, { remaining }) {
     send('done', { answered: true, remaining, usage: usage && { prompt: usage.prompt_tokens, completion: usage.completion_tokens } });
   } catch (err) {
     if (send.signal.aborted) return;
-    const busy = err?.status === 429;
     console.error('llm failed:', err?.status ?? '', err?.message);
-    send('error', { message: busy ? 'The assistant is busy (free-tier rate limit). Try again in a minute.' : 'Something went wrong. Please try again.' });
+    const out = outForToday();
+    send('error', {
+      message: err?.status !== 429 ? 'Something went wrong. Please try again.'
+        : out != null ? OUT_FOR_TODAY(out)
+        : 'Martin is busy right now (free-tier rate limit). Try again in a minute.',
+    });
   }
   res.end();
 }
 
-// The chat's latest transcript check, sent back by the client with follow-up questions -> facts for the prompt.
-// It is the student's own record (requirement status, hours, GPA), so a malformed one is just ignored.
-function recordFacts(a) {
-  if (!a || typeof a !== 'object' || !Array.isArray(a.areas) || !Array.isArray(a.checks)) return null;
+// The chat's latest transcript check (sent back by the client with follow-up questions) and the courses taken
+// (from it, or listed in the chat) -> facts for the prompt: requirement status, hours, GPA and course codes, no
+// grades. It is the student's own record, so a malformed one is just ignored.
+function recordFacts(a, messages) {
+  const parts = [];
   try {
-    return auditFacts(a).slice(0, 4000);
+    if (a && typeof a === 'object' && Array.isArray(a.areas) && Array.isArray(a.checks)) parts.push(auditFacts(a).slice(0, 4000));
+    const rec = studentRecord(messages, validAudit(a));
+    if (rec) parts.push(takenFacts(rec.taken).slice(0, 1500));
   } catch {
-    return null;
+    // a malformed record: answer without it
   }
+  return parts.filter(Boolean).join('\n\n') || null;
 }
 
 const validAudit = (a) => (a && typeof a === 'object' && Array.isArray(a.areas) && Array.isArray(a.checks) && a.hours ? a : null);
@@ -159,7 +172,7 @@ function cannedReply(res, text) {
 // sections only. No LLM call, but it counts as a question (each one queries GSU's class search).
 async function scheduleReply(req, res, turn) {
   if (turn.mode === 'ask') return cannedReply(res, SCHEDULE_ASK);
-  const count = await countQuestion(req, res);
+  const count = await countQuestion(req, res, { llm: false });
   if (!count) return;
   const send = openStream(res);
   send('sources', SCHEDULE_SOURCES);
@@ -203,23 +216,30 @@ app.post('/api/chat', requireUser, async (req, res) => {
   const count = await countQuestion(req, res);
   if (!count) return;
   const send = openStream(res);
-  let found;
+  const query = retrievalQuery(messages);
+  // Courses named in the question: their class search entry joins the sources, and alone is enough to answer.
+  const courses = courseSources(query);
+  let hits = [];
   try {
-    found = await retrieve(retrievalQuery(messages));
+    const { sources: found, minScore } = await retrieve(query);
+    if (found.length && found[0].score >= minScore) hits = found;
   } catch (err) {
     console.error('retrieval failed:', err?.message);
-    send('error', { message: 'Something went wrong. Please try again.' });
-    return res.end();
+    if (!courses.sources.length) {
+      send('error', { message: 'Something went wrong. Please try again.' });
+      return res.end();
+    }
   }
-  const { sources, minScore } = found;
-  if (!sources.length || sources[0].score < minScore) {
+  const sources = [...hits, ...courses.sources].map((s, i) => ({ ...s, n: i + 1 }));
+  if (!sources.length) {
     send('sources', []);
     send('delta', { text: NO_ANSWER });
     send('done', { answered: false, remaining: count.remaining });
     return res.end();
   }
   send('sources', sources.map(publicSource));
-  await streamReply(res, send, buildMessages(messages, sources, new Date(), recordFacts(req.body.audit)), count);
+  const prompt = buildMessages(messages, sources, new Date(), { record: recordFacts(req.body.audit, messages), unknown: courses.unknown });
+  await streamReply(res, send, prompt, count);
 });
 
 const NOT_A_TRANSCRIPT =
@@ -249,11 +269,17 @@ app.post('/api/transcript', requireUser, upload(/^application\/pdf$/, 2 * 1024 *
   text = null;
   if (!parsed.courses.length) return res.status(422).json({ error: NOT_A_TRANSCRIPT });
 
-  const count = await countQuestion(req, res);
+  // The checklist itself needs no LLM: when today's answers are used up it still comes, without the summary.
+  const count = await countQuestion(req, res, { llm: false });
   if (!count) return;
   const result = audit(parsed);
   const send = openStream(res);
   send('audit', result);
+  if (outForToday() != null) {
+    send('delta', { text: "Here's your checklist. The written summary isn't available right now: today's free AI answers are used up." });
+    send('done', { answered: true, remaining: count.remaining });
+    return res.end();
+  }
   const today = new Date().toISOString().slice(0, 10);
   const system = AUDIT_PROMPT.replace('{{today}}', () => today).replace('{{audit}}', () => auditFacts(result));
   await streamReply(res, send, [{ role: 'system', content: system }, { role: 'user', content: 'Summarize my degree audit.' }], count);
@@ -271,7 +297,7 @@ app.post('/api/transcribe', requireUser, upload(/^audio\//, 2 * 1024 * 1024), as
       return res.status(429).json({ error: `That's all ${limit} voice questions for today. You can still type.` });
     }
     const ext = req.file.mimetype.includes('mp4') ? 'mp4' : req.file.mimetype.includes('ogg') ? 'ogg' : 'webm';
-    const result = await llm.audio.transcriptions.create({
+    const result = await groq.audio.transcriptions.create({
       file: await toFile(req.file.buffer, `speech.${ext}`, { type: req.file.mimetype }),
       model: STT_MODEL,
       language: 'en',

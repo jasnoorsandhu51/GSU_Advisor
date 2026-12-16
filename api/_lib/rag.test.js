@@ -33,3 +33,14 @@ test('source text with $ patterns is inserted verbatim', () => {
   assert.match(system.content, /Lab fee \$40, \$& and \$' stay/);
   assert.doesNotMatch(system.content, /\{\{(today|sources)\}\}/);
 });
+
+test('buildMessages: student record and unknown course codes go after the sources', () => {
+  const [system] = buildMessages([{ role: 'user', content: 'CSC 4999?' }], [{ n: 1, url: 'u', text: 't' }], new Date('2027-01-05'), {
+    record: 'Courses this student has already passed: CSC 1301.',
+    unknown: ['CSC 4999'],
+  });
+  assert.match(system.content, /Never suggest a course they have passed or are taking:\nCourses this student has already passed: CSC 1301\./);
+  assert.match(system.content, /Not in GSU's class search data: CSC 4999\./);
+  const [plain] = buildMessages([{ role: 'user', content: 'hi' }], []);
+  assert.doesNotMatch(plain.content, /student's record|class search data/);
+});

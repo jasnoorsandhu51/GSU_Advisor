@@ -1,0 +1,41 @@
+# Daily refresh of the class search data the planner and schedule builder read (ingest/fetch_classes.py):
+# sections, seats and course details for the newest term open for registration. The commit to main makes
+# Vercel redeploy with the new files. fetch_classes.py refuses to write a broken fetch, which fails this run
+# (GitHub emails the repo owner) and keeps the previous data.
+name: Refresh class data
+
+on:
+  schedule:
+    - cron: '17 10 * * *' # daily, 5:17 / 6:17 am in Atlanta
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: refresh-classes
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - run: pip install requests pyyaml
+
+      - run: python ingest/fetch_classes.py
+
+      # Committed as the account that owns the schedule (its GitHub noreply address), so Vercel deploys it.
+      - name: Commit and push
+        run: |
+          git add api/data
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git commit -m "chore: refresh class data"
+          git pull --rebase
+          git push

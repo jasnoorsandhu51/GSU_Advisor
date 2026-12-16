@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 
 import COURSES from '../data/courses.json' with { type: 'json' };
-import { CATALOG, codesIn, contextFor, LOGISTICS, makePlan, prereqCheck, studentRecord, TERM, TERM_NAME, TOOK } from './plan.js';
+import { CATALOG, codesIn, contextFor, LOGISTICS, makePlan, prereqCheck, studentRecord, TERM, TERM_NAME, titleCase, TOOK } from './plan.js';
 
 const BANNER = COURSES.source.replace(/\/classSearch\/classSearch$/, ''); // .../StudentRegistrationSsb/ssb
 const UA = 'gsu-advisor/0.1 (unofficial student project)';
@@ -540,19 +540,6 @@ const ampm = (min) => (min < 720 ? 'am' : 'pm');
 const span = (a, b) => (ampm(a) === ampm(b) ? `${clock(a)}–${clock(b)} ${ampm(b)}` : `${clock(a)} ${ampm(a)}–${clock(b)} ${ampm(b)}`);
 const shortDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const dayList = (days) => [...days].map((d) => DAY_NAMES[d]).join(' ');
-
-const SMALL = new Set(['a', 'an', 'and', 'as', 'at', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
-const KEEP_WORDS = new Set(['CTW', 'AI', 'US', 'UX', 'GIS', 'HCI', 'IOT', 'API']);
-function titleCase(t) {
-  return t
-    .split(/(\s+|-|\/|&|:)/)
-    .map((w, i) => {
-      if (/^(?:I{1,3}|IV|V|VI)$/.test(w) || KEEP_WORDS.has(w)) return w;
-      const lower = w.toLowerCase();
-      return i > 0 && SMALL.has(lower) ? lower : lower.charAt(0).toUpperCase() + lower.slice(1);
-    })
-    .join('');
-}
 
 const when = (s) => {
   if (s.async) return 'Online, no set times';

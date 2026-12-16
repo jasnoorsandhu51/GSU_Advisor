@@ -109,6 +109,62 @@ function CopyButton({ text }) {
   );
 }
 
+// CRNs from the schedule builder's table (api/_lib/schedule.js scheduleText), for PAWS > Enter CRNs.
+function scheduleCrns(text) {
+  const lines = text.split('\n');
+  const head = lines.findIndex((l) => /^\|.*\|\s*CRN\s*\|/.test(l));
+  if (head < 0) return [];
+  const col = lines[head].split('|').map((c) => c.trim()).indexOf('CRN');
+  const crns = [];
+  for (const line of lines.slice(head + 2)) {
+    if (!line.startsWith('|')) break;
+    const crn = line.split('|')[col]?.trim();
+    if (/^\d{5}$/.test(crn) && !crns.includes(crn)) crns.push(crn);
+  }
+  return crns;
+}
+
+// PAWS takes one CRN per box: each chip copies its own, "Copy all" the list.
+function Crns({ crns }) {
+  const [copied, setCopied] = useState(null);
+  const copy = async (value) => {
+    await navigator.clipboard.writeText(value);
+    setCopied(value);
+    setTimeout(() => setCopied((c) => (c === value ? null : c)), 1500);
+  };
+  const all = crns.join(', ');
+  return (
+    <div className="mt-5">
+      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3">CRNs for PAWS</p>
+      <div className="flex flex-wrap items-center gap-1.5">
+        {crns.map((crn) => (
+          <button
+            key={crn}
+            onClick={() => copy(crn)}
+            aria-label={`Copy CRN ${crn}`}
+            className="flex items-center gap-1.5 rounded-full border border-line py-1 pl-3 pr-2.5 text-[13px] font-medium tabular-nums text-ink-2 transition hover:border-transparent hover:bg-fill hover:text-ink"
+          >
+            {crn}
+            {copied === crn ? <IconCheck className="size-[13px] text-accent" /> : <IconCopy className="size-[13px] text-ink-3" />}
+          </button>
+        ))}
+        {crns.length > 1 && (
+          <button
+            onClick={() => copy(all)}
+            className="flex items-center gap-1 rounded-md px-1.5 py-1 text-[12.5px] text-accent transition hover:bg-accent-soft"
+          >
+            {copied === all ? <IconCheck className="size-[13px]" /> : null}
+            {copied === all ? 'Copied' : 'Copy all'}
+          </button>
+        )}
+      </div>
+      <span className="sr-only" aria-live="polite">
+        {copied ? `Copied ${copied}` : ''}
+      </span>
+    </div>
+  );
+}
+
 function Feedback({ rating, onRate }) {
   const thumb = (value, label, Icon) => (
     <button
@@ -150,6 +206,7 @@ export default function Message({ message: m, onRetry, onRate }) {
 
   const sources = m.sources ?? [];
   const waiting = !m.content && m.status in WAITING;
+  const crns = m.status === 'done' && m.content ? scheduleCrns(m.content) : [];
   return (
     <div className="rise leading-7">
       <div className="mb-2 flex items-center gap-2">
@@ -191,6 +248,7 @@ export default function Message({ message: m, onRetry, onRate }) {
 
       {m.status === 'done' && m.content && (
         <>
+          {crns.length > 0 && <Crns crns={crns} />}
           <Sources sources={sources} content={m.content} />
           <div className="-ml-1.5 mt-2 flex items-center gap-0.5">
             <CopyButton text={m.content} />

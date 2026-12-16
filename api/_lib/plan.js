@@ -458,3 +458,56 @@ export function planFacts(p) {
   if (p.additionalHoursLeft) lines.push(`Additional Courses Area: ${p.additionalHoursLeft} more hours (any 2000-4999 level courses).`);
   return lines.filter(Boolean).join('\n');
 }
+
+// ---------- course facts for ordinary answers ----------
+
+const MAX_COURSES = 3;
+
+function courseText(code, e) {
+  const o = e.offered?.[TERM];
+  return [
+    `${code} ${titleCase(e.title ?? '')} (${e.hours ?? '?'} credit hours).`,
+    e.description && `Catalog description: ${e.description.slice(0, 700)}`,
+    e.prereqs_text && `Prerequisites enforced at registration: ${e.prereqs_text}.`,
+    o?.sections
+      ? `${TERM_NAME}: ${o.sections} section${o.sections === 1 ? '' : 's'}, ${o.open} with open seats as of ${TERM_INFO.fetched_at.slice(0, 10)}${o.online ? ', online option' : ''}.`
+      : `Not offered in ${TERM_NAME}.`,
+  ].filter(Boolean).join('\n');
+}
+
+// Courses named in the question -> sources holding the class search's own entry (exact title, hours,
+// prerequisites, this term's sections), so answers never invent a title. Codes the data doesn't have come back
+// in `unknown`: courses not offered recently, or not real.
+export function courseSources(text) {
+  const sources = [];
+  const unknown = [];
+  for (const code of codesIn(text).slice(0, MAX_COURSES)) {
+    const e = CATALOG[code];
+    if (!e) unknown.push(code);
+    else sources.push({ title: `${code} ${titleCase(e.title ?? '')}`.trim(), url: COURSES.source, section: `GSU class search, ${TERM_NAME}`, score: 1, text: courseText(code, e) });
+  }
+  return { sources, unknown };
+}
+
+// The student's courses as codes only (no grades), so answers never suggest one they have passed or are taking.
+export function takenFacts(taken) {
+  const done = taken.filter((t) => t.status === 'done').map((t) => t.code);
+  const current = taken.filter((t) => t.status !== 'done').map((t) => t.code);
+  return [
+    done.length && `Courses this student has already passed: ${done.join(', ')}.`,
+    current.length && `Courses this student is taking now: ${current.join(', ')}.`,
+  ].filter(Boolean).join('\n');
+}
+
+const SMALL = new Set(['a', 'an', 'and', 'as', 'at', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
+const KEEP_WORDS = new Set(['CTW', 'AI', 'US', 'UX', 'GIS', 'HCI', 'IOT', 'API']);
+export function titleCase(t) {
+  return t
+    .split(/(\s+|-|\/|&|:)/)
+    .map((w, i) => {
+      if (/^(?:I{1,3}|IV|V|VI)$/.test(w) || KEEP_WORDS.has(w)) return w;
+      const lower = w.toLowerCase();
+      return i > 0 && SMALL.has(lower) ? lower : lower.charAt(0).toUpperCase() + lower.slice(1);
+    })
+    .join('');
+}

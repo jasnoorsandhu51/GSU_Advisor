@@ -60,15 +60,20 @@ export async function retrieve(query) {
   return { sources: await search(query, false), minScore: MIN_SCORE };
 }
 
-// `record`: facts from the chat's transcript check (auditFacts), if it has one. Without it here the model
-// follows generic four-year-plan pages over the summary in the history and suggests courses already taken.
-export function buildMessages(messages, sources, today = new Date(), record = null) {
+// `record`: the student's transcript check (auditFacts) and/or the courses they have taken, if the chat has them.
+// Without it here the model follows generic four-year-plan pages over the history and suggests courses already
+// taken. `unknown`: course codes in the question that the class search data doesn't have.
+export function buildMessages(messages, sources, today = new Date(), { record = null, unknown = [] } = {}) {
   const block = sources.map((s) => `[${s.n}] ${s.url}\n${s.text}`).join('\n\n---\n\n');
   const student = record
-    ? `\n\nThis student's transcript check (computed from their own transcript; for what THEY still need it overrides general plans in the sources, and it needs no citation):\n${record}`
+    ? "\n\nThis student's record (from their own transcript or the courses they listed; for what THEY have taken and still need it " +
+      `overrides general plans in the sources, and it needs no citation). Never suggest a course they have passed or are taking:\n${record}`
+    : '';
+  const missing = unknown.length
+    ? `\n\nNot in GSU's class search data: ${unknown.join(', ')}. Describe these only if the sources above do; never guess a title or content.`
     : '';
   // Function replacements: source text contains "$" (fees), which string replacements would interpret.
-  const system = SYSTEM.replace('{{today}}', () => today.toISOString().slice(0, 10)).replace('{{sources}}', () => block) + student;
+  const system = SYSTEM.replace('{{today}}', () => today.toISOString().slice(0, 10)).replace('{{sources}}', () => block) + student + missing;
   const history = messages.slice(-MAX_HISTORY).map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
   return [{ role: 'system', content: system }, ...history];
 }

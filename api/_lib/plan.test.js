@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import COURSES from '../data/courses.json' with { type: 'json' };
-import { codesIn, isPlanningRequest, makePlan, PLAN_ASK, planFacts, planningTurn, prereqCheck, TERM } from './plan.js';
+import { codesIn, courseSources, isPlanningRequest, makePlan, PLAN_ASK, planFacts, planningTurn, prereqCheck, takenFacts, TERM } from './plan.js';
 
 const done = (code, hours) => ({ code, status: 'done', hours });
 const ip = (code, hours) => ({ code, status: 'in_progress', hours });
@@ -123,4 +123,20 @@ test('finished students get no suggestions; older audits without a taken list st
   const turn = planningTurn([user('what should I take next semester?')], old);
   assert.deepEqual(turn.taken.map((t) => t.code).sort(), ['CSC 1302', 'CSC 1302L']);
   assert.doesNotThrow(() => planFacts(makePlan(turn)));
+});
+
+test('courseSources: the class search entry for named courses, unknown codes apart', () => {
+  const { sources, unknown } = courseSources('Is csc4520 hard? And what about CSC 4123 and ENGL 1101?');
+  assert.deepEqual(sources.map((s) => s.title), ['CSC 4520 Design & Analysis: Algorithms', 'ENGL 1101 English Composition I']);
+  assert.deepEqual(unknown, ['CSC 4123']);
+  assert.match(sources[0].text, /4 credit hours/);
+  assert.match(sources[0].text, /Prerequisites enforced at registration: \(CSC 2720 \(C\)/);
+  assert.match(sources[1].text, /sections?, \d+ with open seats/);
+  assert.equal(courseSources('what is the add/drop deadline').sources.length, 0);
+});
+
+test('takenFacts: codes only, passed and current apart', () => {
+  const facts = takenFacts([done('CSC 1301', 3), { code: 'MATH 2211', status: 'done', hours: 4, belowC: true }, ip('CSC 2720', 3)]);
+  assert.equal(facts, 'Courses this student has already passed: CSC 1301, MATH 2211.\nCourses this student is taking now: CSC 2720.');
+  assert.doesNotMatch(facts, /belowC|grade/i);
 });
