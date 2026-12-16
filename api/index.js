@@ -10,9 +10,10 @@ import { audit, auditFacts } from './_lib/audit.js';
 import { requireUser } from './_lib/auth.js';
 import { makePlan, PLAN_ASK, PLAN_SOURCES, planFacts, planningTurn, TERM_NAME } from './_lib/plan.js';
 import { buildMessages, citationFixer, publicSource, retrievalQuery, retrieve } from './_lib/rag.js';
+import { makeSchedule, SCHEDULE_ASK, SCHEDULE_SOURCES, scheduleText, scheduleTurn } from './_lib/schedule.js';
 import { smallTalk } from './_lib/smalltalk.js';
 import { isComputerScience, looksLikeTranscript, parseTranscript, pdfText } from './_lib/transcript.js';
-import { bumpUsage, dailyLimit, usedToday } from './_lib/usage.js';
+import { bumpUsage, bumpVoice, dailyLimit, usedToday, voiceLimit } from './_lib/usage.js';
 
 const app = express();
 app.use(cors({ origin: (process.env.CORS_ORIGINS || 'http://localhost:5173').split(',') }));
@@ -145,6 +146,33 @@ async function planReply(req, res, turn) {
   return true;
 }
 
+// Canned reply streamed as one delta: no LLM, not counted.
+function cannedReply(res, text) {
+  const send = openStream(res);
+  send('sources', []);
+  send('delta', { text });
+  send('done', { answered: false });
+  res.end();
+}
+
+// "Build my schedule": sections with CRNs picked in code (_lib/schedule.js), seats checked live for those
+// sections only. No LLM call, but it counts as a question (each one queries GSU's class search).
+async function scheduleReply(req, res, turn) {
+  if (turn.mode === 'ask') return cannedReply(res, SCHEDULE_ASK);
+  const count = await countQuestion(req, res);
+  if (!count) return;
+  const send = openStream(res);
+  send('sources', SCHEDULE_SOURCES);
+  try {
+    send('delta', { text: scheduleText(await makeSchedule(turn)) });
+    send('done', { answered: true, remaining: count.remaining });
+  } catch (err) {
+    console.error('schedule failed:', err?.message);
+    send('error', { message: 'Something went wrong. Please try again.' });
+  }
+  res.end();
+}
+
 // POST /api/chat {messages: [{role, content}], audit?} -> text/event-stream:
 //   event: sources  data: [{n, title, url, section, score}]
 //   event: delta    data: {"text": "..."}             (repeated)
@@ -152,32 +180,24 @@ async function planReply(req, res, turn) {
 // 429 JSON {error, remaining: 0} once the user's daily limit is used up.
 // Small talk ("hi", "thanks") gets a canned reply: no retrieval, no LLM, not counted.
 // Course planning skips retrieval (see planReply); without a transcript check or a course list it asks for one
-// (canned, not counted).
-
+// (canned, not counted). Schedule requests ("build my schedule", "no Fridays" after one) go to scheduleReply.
 //   event: error    data: {"message": "..."}
 app.post('/api/chat', requireUser, async (req, res) => {
   if (!validMessages(req.body)) {
     return res.status(400).json({ error: 'Expected {messages: [{role, content}]}, ending with a user message (max 20 messages, 4000 chars each).' });
   }
   const { messages } = req.body;
+  const audit = validAudit(req.body.audit);
+
+  // Before small talk: "ok" right after Martin offers a schedule means "build it".
+  const sched = scheduleTurn(messages, audit);
+  if (sched) return scheduleReply(req, res, sched);
 
   const quick = smallTalk(messages.at(-1).content);
-  if (quick) {
-    const send = openStream(res);
-    send('sources', []);
-    send('delta', { text: quick });
-    send('done', { answered: false });
-    return res.end();
-  }
+  if (quick) return cannedReply(res, quick);
 
-  const turn = planningTurn(messages, validAudit(req.body.audit));
-  if (turn?.mode === 'ask') {
-    const send = openStream(res);
-    send('sources', []);
-    send('delta', { text: PLAN_ASK });
-    send('done', { answered: false });
-    return res.end();
-  }
+  const turn = planningTurn(messages, audit);
+  if (turn?.mode === 'ask') return cannedReply(res, PLAN_ASK);
   if (turn && (await planReply(req, res, turn))) return;
 
   const count = await countQuestion(req, res);
@@ -240,10 +260,16 @@ app.post('/api/transcript', requireUser, upload(/^application\/pdf$/, 2 * 1024 *
 });
 
 // POST /api/transcribe multipart {file: audio} -> {text}. Speech to text with Whisper on Groq.
-// Not counted as a question: the text is sent to /api/chat, which counts it. Audio is never stored.
-app.post('/api/transcribe', requireUser, upload(/^audio\//, 4 * 1024 * 1024), async (req, res) => {
+// Not counted as a question (the text is sent to /api/chat, which counts it), but capped per user per day
+// (VOICE_LIMIT_*) so one user can't use up the shared Whisper quota. Audio is never stored.
+// 2 MB is well over a 60-second clip (the composer's cap) in any browser's format.
+app.post('/api/transcribe', requireUser, upload(/^audio\//, 2 * 1024 * 1024), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No recording received.' });
   try {
+    const limit = voiceLimit(req.user);
+    if ((await bumpVoice(req.token)) > limit) {
+      return res.status(429).json({ error: `That's all ${limit} voice questions for today. You can still type.` });
+    }
     const ext = req.file.mimetype.includes('mp4') ? 'mp4' : req.file.mimetype.includes('ogg') ? 'ogg' : 'webm';
     const result = await llm.audio.transcriptions.create({
       file: await toFile(req.file.buffer, `speech.${ext}`, { type: req.file.mimetype }),

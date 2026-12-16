@@ -10,6 +10,14 @@ const LIMITS = {
 
 export const dailyLimit = (user) => (user.anonymous ? LIMITS.guest : LIMITS.user);
 
+// Voice clips (Whisper) per day: not questions, but they share Groq's speech-to-text quota.
+const VOICE_LIMITS = {
+  guest: Number(process.env.VOICE_LIMIT_GUEST || 20),
+  user: Number(process.env.VOICE_LIMIT_USER || 60),
+};
+
+export const voiceLimit = (user) => (user.anonymous ? VOICE_LIMITS.guest : VOICE_LIMITS.user);
+
 const asUser = (token) =>
   createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY, {
     global: { headers: { Authorization: `Bearer ${token}` } },
@@ -28,5 +36,11 @@ export async function usedToday(token) {
 export async function bumpUsage(token) {
   const { data, error } = await asUser(token).rpc('bump_daily_usage');
   if (error) throw new Error(`bump_daily_usage failed (migration 0003 run?): ${error.message}`);
+  return data;
+}
+
+export async function bumpVoice(token) {
+  const { data, error } = await asUser(token).rpc('bump_voice_usage');
+  if (error) throw new Error(`bump_voice_usage failed (migration 0007 run?): ${error.message}`);
   return data;
 }

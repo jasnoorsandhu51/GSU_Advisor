@@ -79,13 +79,11 @@ function useDictation(onText) {
 
 export default function Composer({ busy, onSend, onStop, onUpload, usage }) {
   const [text, setText] = useState('');
-  const voice = useRef(false); // the text came from dictation: the answer is read aloud
   const ref = useRef(null);
   const file = useRef(null);
   const outOfQuestions = usage?.remaining === 0;
   const dictation = useDictation((t) => {
     setText((cur) => (cur.trim() ? `${cur.trimEnd()} ${t}` : t));
-    voice.current = true;
     ref.current?.focus();
   });
   const listening = dictation.state !== 'idle';
@@ -99,8 +97,7 @@ export default function Composer({ busy, onSend, onStop, onUpload, usage }) {
   const submit = (e) => {
     e?.preventDefault();
     if (busy || outOfQuestions || listening || !text.trim()) return;
-    onSend(text, { voice: voice.current });
-    voice.current = false;
+    onSend(text);
     setText('');
   };
 
@@ -150,10 +147,7 @@ export default function Composer({ busy, onSend, onStop, onUpload, usage }) {
           autoFocus
           disabled={outOfQuestions}
           readOnly={listening}
-          onChange={(e) => {
-            setText(e.target.value);
-            if (!e.target.value.trim()) voice.current = false;
-          }}
+          onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) submit(e);
           }}

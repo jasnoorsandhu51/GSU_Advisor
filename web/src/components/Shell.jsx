@@ -14,6 +14,7 @@ import { ToastProvider, useToast } from './Toast.jsx';
 function Workspace({ user }) {
   const [sessions, setSessions] = useState([]);
   const [activeId, setActiveId] = useState(null);
+  const [fresh, setFresh] = useState(0); // bumped by "New chat": also clears a chat that has no session (unsaved)
   const [menuOpen, setMenuOpen] = useState(false);
   const [usage, setUsage] = useState(null);
   const toast = useToast();
@@ -30,6 +31,7 @@ function Workspace({ user }) {
 
   const newChat = () => {
     open(null);
+    setFresh((n) => n + 1);
     focusComposer();
   };
 
@@ -40,6 +42,7 @@ function Workspace({ user }) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setActiveId(null);
+        setFresh((n) => n + 1);
         setMenuOpen(false);
         focusComposer();
       } else if (e.key === '/' && !e.metaKey && !e.ctrlKey && !isTyping(e.target)) {
@@ -91,6 +94,7 @@ function Workspace({ user }) {
         </header>
         <Chat
           sessionId={activeId}
+          resetKey={fresh}
           usage={usage}
           onUsage={(remaining) => setUsage((u) => u && { ...u, remaining })}
           onSessionCreated={(s) => {

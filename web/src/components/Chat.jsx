@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { streamChat, streamTranscript } from '../lib/api.js';
 import { createSession, loadMessages, rateMessage, saveTurn, titleFrom } from '../lib/history.js';
 import { dialogOpen } from '../lib/keys.js';
-import { plain, speak, stopSpeaking } from '../lib/speech.js';
+import { savesTranscripts } from '../lib/prefs.js';
 import { Panther } from './art.jsx';
 import Composer from './Composer.jsx';
 import { IconAid, IconBook, IconCalendar, IconCap } from './icons.jsx';
@@ -16,6 +16,9 @@ const SUGGESTIONS = [
   { label: 'Degree', Icon: IconCap, q: 'How many credit hours does the CS B.S. require?' },
   { label: 'Financial aid', Icon: IconAid, q: 'How do I apply for financial aid?' },
 ];
+
+// Plain text for the screen-reader announcement: no citation markers or markdown symbols.
+const plain = (text) => text.replace(/\[\d+\]/g, '').replace(/[*_#`>|]+/g, '').replace(/\s+/g, ' ').trim();
 
 const HISTORY_SENT = 10; // earlier messages sent with a question (the API takes up to 20)
 const TRANSCRIPT_QUESTION = 'Check my transcript against the Computer Science B.S. requirements.';
@@ -66,12 +69,14 @@ function Empty({ composer, onPick }) {
   );
 }
 
-export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, onUsage }) {
+// `resetKey` changes on "New chat", so an unsaved chat (which has no session id) can be cleared too.
+export default function Chat({ sessionId, resetKey, onSessionCreated, onTurnSaved, usage, onUsage }) {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const run = useRef(null); // the in-flight question; stale runs can't touch the screen
   const ownSession = useRef(null); // created by this view mid-question: don't reload it
+  const unsaved = useRef(false); // an unsaved transcript check happened here: nothing after it is saved either
   const scroller = useRef(null);
   const stick = useRef(true);
   const [announcement, setAnnouncement] = useState('');
@@ -90,7 +95,7 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
     run.current?.abort.abort();
     run.current = null;
     ownSession.current = null;
-    stopSpeaking();
+    unsaved.current = false;
     setBusy(false);
     stick.current = true;
     if (!sessionId) {
@@ -107,22 +112,24 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
     return () => {
       live = false;
     };
-  }, [sessionId]);
+  }, [sessionId, resetKey]);
 
   useEffect(() => {
     const el = scroller.current;
     if (el && stick.current) el.scrollTop = el.scrollHeight;
   }, [messages]);
 
-  function send(raw, { voice = false } = {}) {
+  function send(raw) {
     const text = raw.trim();
     if (!text || busy) return;
     const history = [...conversation(messages), { role: 'user', content: text }].slice(-HISTORY_SENT - 1);
     const audit = messages.findLast((m) => m.audit)?.audit;
-    turn({ text, voice, status: 'searching', announce: 'Searching GSU pages', request: (h) => streamChat(history, { ...h, audit }) });
+    turn({ text, status: 'searching', announce: 'Searching GSU pages', request: (h) => streamChat(history, { ...h, audit }) });
   }
 
-  // The PDF goes to the API and is dropped there; only the audit and the summary are kept in history.
+  // The PDF goes to the API and is dropped there; only the audit and the summary are kept in history,
+  // unless saving transcript checks is turned off (Privacy settings): then the check and the rest of
+  // this chat stay on screen only, since follow-up answers are built from the student's record.
   function checkTranscript(file) {
     if (busy) return;
     if (file.type !== 'application/pdf') return toast('Upload your transcript as a PDF.');
@@ -132,13 +139,15 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
       status: 'reading',
       announce: 'Checking your transcript',
       retryable: false, // the file isn't kept, so there's nothing to resend
+      save: savesTranscripts(),
       request: (h) => streamTranscript(file, h),
     });
   }
 
   // One question and its streamed answer: shows both, saves both to history once the answer is complete.
-  async function turn({ text, voice = false, status, announce, retryable = true, request }) {
-    stopSpeaking();
+  async function turn({ text, status, announce, retryable = true, save = true, request }) {
+    if (!save) unsaved.current = true;
+    const keep = !unsaved.current;
     const me = { abort: new AbortController() };
     run.current = me;
     const patch = (fn) =>
@@ -156,11 +165,11 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
     setMessages((ms) => [
       ...ms,
       { key: keys.question, role: 'user', content: text, status: 'done' },
-      { key: keys.answer, role: 'assistant', content: '', sources: [], status, retryable },
+      { key: keys.answer, role: 'assistant', content: '', sources: [], status, retryable, unsaved: !save },
     ]);
 
     try {
-      if (!sid) {
+      if (!sid && keep) {
         const s = await createSession(titleFrom(text));
         sid = s.id;
         ownSession.current = sid;
@@ -182,10 +191,7 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
         },
         onDone: (d) => {
           patch(() => ({ status: 'done' }));
-          if (run.current === me) {
-            setAnnouncement(`Martin: ${plain(answer)}`);
-            if (voice) speak(keys.answer, answer);
-          }
+          if (run.current === me) setAnnouncement(`Martin: ${plain(answer)}`);
           if (d.remaining != null) onUsage(d.remaining);
         },
       });
@@ -203,7 +209,7 @@ export default function Chat({ sessionId, onSessionCreated, onTurnSaved, usage, 
       }
     }
 
-    if (sid && answer) {
+    if (keep && sid && answer) {
       saveTurn(sid, question, { content: answer, sources, audit, at: new Date().toISOString() })
         .then(({ updatedAt, questionId, answerId }) => {
           onTurnSaved(sid, updatedAt);

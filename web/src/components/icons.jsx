@@ -170,10 +170,10 @@ export const IconMic = (p) => (
   </Icon>
 );
 
-export const IconSpeaker = (p) => (
+export const IconShield = (p) => (
   <Icon {...p}>
-    <path d="M3.5 8v4h2.75L10 15.25V4.75L6.25 8H3.5Z" />
-    <path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.25 5.25a6.75 6.75 0 0 1 0 9.5" />
+    <path d="M10 2.75 4.25 5v4.5c0 3.6 2.4 6.4 5.75 7.75 3.35-1.35 5.75-4.15 5.75-7.75V5L10 2.75Z" />
+    <path d="m7.5 10 1.75 1.75L12.75 8.25" />
   </Icon>
 );
 

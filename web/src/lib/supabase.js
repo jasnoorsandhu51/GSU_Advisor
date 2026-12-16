@@ -35,3 +35,11 @@ export function takeRedirectError() {
   }
   return message?.replace(/\+/g, ' ') || 'Sign-in failed. Please try again.';
 }
+
+// "Delete all my data": removes the auth user (migration 0007), which cascades to every chat,
+// message, transcript check, rating and usage row. The server session is already gone, so sign out locally.
+export async function deleteAccount() {
+  const { error } = await supabase.rpc('delete_my_account');
+  if (error) throw error;
+  await supabase.auth.signOut({ scope: 'local' });
+}

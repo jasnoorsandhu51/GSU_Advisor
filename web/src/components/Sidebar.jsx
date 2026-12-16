@@ -5,7 +5,8 @@ import { MOD } from '../lib/keys.js';
 import { getTheme, setTheme } from '../lib/theme.js';
 import { Panther } from './art.jsx';
 import { useConfirm } from './Confirm.jsx';
-import { IconAuto, IconCompose, IconMoon, IconSearch, IconSignOut, IconSun, IconTrash } from './icons.jsx';
+import { IconAuto, IconCompose, IconMoon, IconSearch, IconShield, IconSignOut, IconSun, IconTrash } from './icons.jsx';
+import PrivacySettings from './PrivacySettings.jsx';
 import { useToast } from './Toast.jsx';
 
 export function IconButton({ label, title, onClick, children, className = '' }) {
@@ -42,6 +43,7 @@ const THEMES = {
 
 function Account({ user }) {
   const [theme, setThemeState] = useState(getTheme);
+  const [privacy, setPrivacy] = useState(false);
   const confirm = useConfirm();
   const toast = useToast();
   const guest = user.is_anonymous;
@@ -90,10 +92,14 @@ function Account({ user }) {
         >
           <Icon />
         </IconButton>
+        <IconButton label="Privacy" onClick={() => setPrivacy(true)}>
+          <IconShield />
+        </IconButton>
         <IconButton label="Sign out" onClick={signOut}>
           <IconSignOut />
         </IconButton>
       </div>
+      {privacy && <PrivacySettings guest={guest} onClose={() => setPrivacy(false)} />}
     </div>
   );
 }

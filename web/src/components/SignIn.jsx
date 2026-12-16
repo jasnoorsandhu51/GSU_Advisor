@@ -13,6 +13,12 @@ const POINTS = [
 
 const DISCLAIMER = 'Unofficial student project. Not affiliated with or endorsed by Georgia State University.';
 
+const PrivacyLink = () => (
+  <a href="/privacy" className="underline underline-offset-2 transition hover:text-ink">
+    Privacy
+  </a>
+);
+
 function Brand() {
   return (
     <div className="flex items-center gap-2.5">
@@ -73,7 +79,9 @@ export default function SignIn({ error: redirectError, prefetch }) {
             ))}
           </ul>
         </div>
-        <p className="relative text-[12px] text-ink-3">{DISCLAIMER}</p>
+        <p className="relative text-[12px] text-ink-3">
+          {DISCLAIMER} <PrivacyLink />
+        </p>
         {/* Line art: one oversized panther, barely there, bleeding off the corner. */}
         <Panther
           className="pointer-events-none absolute -bottom-28 -right-24 size-[440px] text-accent opacity-[0.055] dark:opacity-[0.09]"
@@ -132,7 +140,9 @@ export default function SignIn({ error: redirectError, prefetch }) {
             Guest chats move to your account if you sign in with Google later.
           </p>
         </div>
-        <p className="text-center text-[12px] text-ink-3 lg:hidden">{DISCLAIMER}</p>
+        <p className="text-center text-[12px] text-ink-3 lg:hidden">
+          {DISCLAIMER} <PrivacyLink />
+        </p>
       </section>
     </main>
   );

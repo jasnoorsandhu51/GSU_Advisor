@@ -6,7 +6,7 @@
 import COURSES from '../data/courses.json' with { type: 'json' };
 import REQ from '../data/cs_requirements.json' with { type: 'json' };
 
-const CATALOG = COURSES.courses;
+export const CATALOG = COURSES.courses;
 export const TERM = Object.keys(COURSES.terms).sort().at(-1);
 const TERM_INFO = COURSES.terms[TERM];
 export const TERM_NAME = TERM_INFO.desc.replace(' Semester', ''); // "Spring 2027"
@@ -22,7 +22,7 @@ export const PLAN_SOURCES = [
 // ---------- intent ----------
 
 const COURSE_WORD = String.raw`(?:class(?:es)?|courses?|schedule|electives?)`;
-const LOGISTICS = /^\s*(?:when|where|how\s+(?:do|does|can|much|many|long)|what\s+time|is\s+there|are\s+there)\b/i;
+export const LOGISTICS = /^\s*(?:when|where|how\s+(?:do|does|can|much|many|long)|what\s+time|is\s+there|are\s+there)\b/i;
 const PLAN_RES = [
   // "help me pick my classes", "plan my schedule", "recommend some electives"
   new RegExp(String.raw`\b(?:pick|choose|select|plan|planning|figure\s+out|decide\s+on|build|recommend|suggest)\b[^.?!]{0,40}?\b${COURSE_WORD}\b`, 'i'),
@@ -56,13 +56,24 @@ export function planningTurn(messages, audit) {
     (users.length > 1 && isPlanningRequest(users.at(-2)) && !LOGISTICS.test(last) && REFINE.test(last));
   if (!planning) return null;
 
-  const listed = users.flatMap((u, i) => (answeredAsk && i === users.length - 1) || TOOK.test(u) ? codesIn(u) : []);
-  if (audit?.areas) return { mode: 'audit', taken: takenFromAudit(audit), audit, request: users.slice(-2).join('\n') };
-  if (listed.length) return { mode: 'listed', taken: listed.map((code) => ({ code, status: 'done', listed: true })), request: users.slice(-2).join('\n') };
-  return { mode: 'ask' };
+  const rec = studentRecord(messages, audit);
+  return rec ? { ...rec, request: users.slice(-2).join('\n') } : { mode: 'ask' };
 }
 
-const TOOK = /\b(?:taken|took|passed|completed|finished|done\s+with|already\s+have|i\s+have\s+had)\b/i;
+// What the student has taken: the transcript check when there is one, else the courses they listed
+// ("I've taken ...", or a reply to PLAN_ASK). -> {mode: 'audit' | 'listed', taken, audit} or null.
+export function studentRecord(messages, audit) {
+  if (audit?.areas) return { mode: 'audit', taken: takenFromAudit(audit), audit };
+  const listed = [];
+  messages.forEach((m, i) => {
+    if (m.role !== 'user') return;
+    const answersAsk = messages[i - 1]?.role === 'assistant' && messages[i - 1].content.startsWith(PLAN_ASK.slice(0, 60));
+    if (answersAsk || TOOK.test(m.content)) for (const c of codesIn(m.content)) if (!listed.includes(c)) listed.push(c);
+  });
+  return listed.length ? { mode: 'listed', taken: listed.map((code) => ({ code, status: 'done', listed: true })), audit: null } : null;
+}
+
+export const TOOK = /\b(?:taken|took|passed|completed|finished|done\s+with|already\s+have|i\s+have\s+had)\b/i;
 
 export function codesIn(text) {
   const out = [];
@@ -281,22 +292,29 @@ function interestScore(code, topics) {
   return topics.reduce((n, syn) => n + (syn.some((t) => hit(title, t)) ? 3 : syn.some((t) => hit(desc, t)) ? 1 : 0), 0);
 }
 
+// The last "N credits" wins: "15 credits" then "actually 12 hours" -> 12.
 function targetHours(text) {
-  const m = text.match(/\b(\d{1,2})\s*(?:credits?|credit\s+hours|hours|hrs)\b/i);
+  const m = [...text.matchAll(/\b(\d{1,2})\s*(?:credits?|credit\s+hours|hours|hrs)\b/gi)].at(-1);
   const n = m && Number(m[1]);
   return n >= 3 && n <= 21 ? n : DEFAULT_HOURS;
 }
 
-export function makePlan({ taken, audit = null, request = '' }) {
+// What prereqCheck needs: the record, hours earned (audit only) and whether Area F is complete.
+export function contextFor(taken, audit = null) {
   const has = record(taken);
   const fos = audit?.areas?.find((a) => a.id === 'field_of_study');
   const fosItems = AREA.field_of_study.required.map((i) => reqStatus(i, has).status);
-  const ctx = {
+  return {
     has,
     audit,
     hours: audit ? audit.hours.done + audit.hours.inProgress : null,
     areaF: fos ? fos.status !== 'missing' : fosItems.includes('missing') ? false : null,
   };
+}
+
+export function makePlan({ taken, audit = null, request = '' }) {
+  const ctx = contextFor(taken, audit);
+  const { has } = ctx;
 
   if (audit && (audit.verdict === 'complete' || audit.verdict === 'on_track')) {
     return { term: TERM_NAME, finished: audit.verdict, mode: 'audit', inProgress: taken.filter((t) => t.status === 'in_progress').map((t) => t.code) };

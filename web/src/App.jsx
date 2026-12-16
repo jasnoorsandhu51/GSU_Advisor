@@ -8,8 +8,21 @@ const redirectError = takeRedirectError();
 // The signed-in app is its own chunk; the sign-in screen prefetches it while idle.
 const loadShell = () => import('./components/Shell.jsx');
 const Shell = lazy(loadShell);
+const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy.jsx'));
 
 export default function App() {
+  // The one other page; public, so Google's consent screen can link it.
+  if (window.location.pathname === '/privacy') {
+    return (
+      <Suspense fallback={null}>
+        <PrivacyPolicy />
+      </Suspense>
+    );
+  }
+  return <Main />;
+}
+
+function Main() {
   const [session, setSession] = useState(undefined); // undefined while Supabase restores the session
 
   useEffect(() => {

@@ -2,10 +2,9 @@ import { useState } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
-import { canSpeak, speak, stopSpeaking, useSpeaking } from '../lib/speech.js';
 import { Panther } from './art.jsx';
 import Audit from './Audit.jsx';
-import { IconCheck, IconCopy, IconRetry, IconSpeaker, IconStop, IconThumbDown, IconThumbUp } from './icons.jsx';
+import { IconCheck, IconCopy, IconRetry, IconThumbDown, IconThumbUp } from './icons.jsx';
 
 const host = (url) => {
   try {
@@ -110,22 +109,6 @@ function CopyButton({ text }) {
   );
 }
 
-function SpeakButton({ id, text }) {
-  const speaking = useSpeaking() === id;
-  if (!canSpeak) return null;
-  return (
-    <button
-      onClick={() => (speaking ? stopSpeaking() : speak(id, text))}
-      aria-label={speaking ? 'Stop reading' : 'Read aloud'}
-      aria-pressed={speaking}
-      title={speaking ? 'Stop reading' : 'Read aloud'}
-      className={`grid size-7 place-items-center rounded-md transition hover:bg-fill ${speaking ? 'text-accent' : 'text-ink-3 hover:text-ink'}`}
-    >
-      {speaking ? <IconStop className="size-[15px]" /> : <IconSpeaker className="size-[15px]" />}
-    </button>
-  );
-}
-
 function Feedback({ rating, onRate }) {
   const thumb = (value, label, Icon) => (
     <button
@@ -176,6 +159,9 @@ export default function Message({ message: m, onRetry, onRate }) {
         <span className="text-[13px] font-semibold">Martin</span>
       </div>
       {m.audit && <Audit audit={m.audit} />}
+      {m.unsaved && (
+        <p className="mb-3 text-[12.5px] text-ink-3">Not saved to your history, and neither is the rest of this chat.</p>
+      )}
 
       {waiting && <p className="shimmer text-[14px] font-medium">{WAITING[m.status]({ ...m, sources })}</p>}
 
@@ -208,7 +194,6 @@ export default function Message({ message: m, onRetry, onRate }) {
           <Sources sources={sources} content={m.content} />
           <div className="-ml-1.5 mt-2 flex items-center gap-0.5">
             <CopyButton text={m.content} />
-            <SpeakButton id={m.key ?? m.id} text={m.content} />
             {onRate && sources.length > 0 && <Feedback rating={m.rating} onRate={onRate} />}
           </div>
         </>
