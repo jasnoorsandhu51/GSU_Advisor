@@ -148,7 +148,7 @@ export default function Sidebar({ sessions, activeId, onSelect, onNew, onDelete,
                 onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
                 placeholder="Search"
                 aria-label="Search chats"
-                className="w-full bg-transparent text-[13.5px] text-ink outline-none placeholder:text-ink-3 focus-visible:outline-none"
+                className="w-full bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-3 focus-visible:outline-none pointer-fine:text-[13.5px]"
               />
             </label>
           </div>
@@ -174,7 +174,7 @@ export default function Sidebar({ sessions, activeId, onSelect, onNew, onDelete,
                       onClick={() => askDelete(s)}
                       aria-label={`Delete "${s.title}"`}
                       title="Delete"
-                      className="absolute right-1 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-md text-ink-3 opacity-0 transition hover:text-danger focus:opacity-100 group-hover:opacity-100"
+                      className="absolute right-1 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-md text-ink-3 opacity-0 transition hover:text-danger focus:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
                     >
                       <IconTrash className="size-[15px]" />
                     </button>

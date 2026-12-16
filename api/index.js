@@ -8,13 +8,13 @@ import OpenAI, { toFile } from 'openai';
 
 import { audit, auditFacts } from './_lib/audit.js';
 import { requireUser } from './_lib/auth.js';
-import { chatStream, OUT_FOR_TODAY, outForToday } from './_lib/llm.js';
+import { chatStream, OUT_FOR_TODAY, outForToday, roughly } from './_lib/llm.js';
 import { courseSources, makePlan, PLAN_ASK, PLAN_SOURCES, planFacts, planningTurn, studentRecord, takenFacts, TERM_NAME } from './_lib/plan.js';
 import { buildMessages, citationFixer, publicSource, retrievalQuery, retrieve } from './_lib/rag.js';
 import { makeSchedule, SCHEDULE_ASK, SCHEDULE_SOURCES, scheduleText, scheduleTurn } from './_lib/schedule.js';
 import { smallTalk } from './_lib/smalltalk.js';
 import { isComputerScience, looksLikeTranscript, parseTranscript, pdfText } from './_lib/transcript.js';
-import { bumpUsage, bumpVoice, dailyLimit, usedToday, voiceLimit } from './_lib/usage.js';
+import { bumpUsage, bumpVoice, dailyLimit, resetsAt, usedToday, voiceLimit } from './_lib/usage.js';
 
 const app = express();
 app.use(cors({ origin: (process.env.CORS_ORIGINS || 'http://localhost:5173').split(',') }));
@@ -40,11 +40,11 @@ const NO_ANSWER =
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
-// GET /api/usage -> {used, limit, remaining} for today (Atlanta time).
+// GET /api/usage -> {used, limit, remaining, resetsAt} for today (Atlanta time).
 app.get('/api/usage', requireUser, async (req, res) => {
   const limit = dailyLimit(req.user);
   const used = await usedToday(req.token);
-  res.json({ used, limit, remaining: Math.max(0, limit - used) });
+  res.json({ used, limit, remaining: Math.max(0, limit - used), resetsAt: resetsAt().toISOString() });
 });
 
 function validMessages(body) {
@@ -77,7 +77,12 @@ async function countQuestion(req, res, { llm = true } = {}) {
   const used = await bumpUsage(req.token);
   if (used > limit) {
     const more = req.user.anonymous ? ' Sign in with Google for more.' : '';
-    res.status(429).json({ error: `That's all ${limit} questions for today. The limit resets at midnight.${more}`, remaining: 0 });
+    const reset = resetsAt();
+    res.status(429).json({
+      error: `That's all ${limit} questions for today. More at midnight, in ${roughly(reset - Date.now())}.${more}`,
+      remaining: 0,
+      resetsAt: reset.toISOString(),
+    });
     return false;
   }
   return { remaining: limit - used };

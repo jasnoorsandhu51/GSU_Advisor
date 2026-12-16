@@ -1,4 +1,4 @@
-// Per-user daily question limit: Groq's free tier (1000 requests/day) is shared by everyone.
+// Per-user daily question limit: Groq's free tier (100 requests/day per model) is shared by everyone.
 // Counted in Supabase (migration 0003) with the caller's own token, so RLS and the
 // security-definer function do the bookkeeping and the API needs no secret key.
 import { createClient } from '@supabase/supabase-js';
@@ -26,6 +26,17 @@ const asUser = (token) =>
 
 // Same calendar day as the SQL function: Atlanta time, YYYY-MM-DD.
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+
+// When the count starts over: the next midnight in Atlanta (an hour off on DST change days).
+export function resetsAt(now = new Date()) {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: 'numeric', minute: 'numeric', second: 'numeric' })
+      .formatToParts(now)
+      .map((x) => [x.type, Number(x.value)]),
+  );
+  const elapsed = ((p.hour * 60 + p.minute) * 60 + p.second) * 1000 + now.getMilliseconds();
+  return new Date(now.getTime() + 24 * 3600 * 1000 - elapsed);
+}
 
 export async function usedToday(token) {
   const { data, error } = await asUser(token).from('daily_usage').select('count').eq('day', today()).maybeSingle();

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
+import { scheduleCrns } from '../lib/replies.js';
 import { Panther } from './art.jsx';
 import Audit from './Audit.jsx';
 import { IconCheck, IconCopy, IconRetry, IconThumbDown, IconThumbUp } from './icons.jsx';
@@ -19,7 +20,9 @@ const citedNumbers = (text) => new Set([...text.matchAll(/\[(\d+)\]/g)].map((m) 
 // [n] in the answer -> a markdown link the `a` renderer turns into a citation pill.
 const linkCitations = (text) => text.replace(/\[(\d+)\](?!\()/g, '[$1](#cite-$1)');
 
-function markdownComponents(sources) {
+// `schedule`: the schedule builder's table keeps times, CRNs and seats on one line and scrolls sideways on
+// phones instead of squeezing every column.
+function markdownComponents(sources, schedule = false) {
   return {
     p: (p) => <p className="mb-3 last:mb-0" {...p} />,
     ul: (p) => <ul className="mb-3 list-disc space-y-1 pl-5 last:mb-0 marker:text-ink-3" {...p} />,
@@ -31,11 +34,16 @@ function markdownComponents(sources) {
     code: (p) => <code className="rounded bg-fill px-1 py-0.5 text-[0.9em]" {...p} />,
     table: (p) => (
       <div className="mb-3 overflow-x-auto rounded-xl border border-line">
-        <table className="w-full text-left text-[14px]" {...p} />
+        <table className={`w-full text-left text-[14px] ${schedule ? 'min-w-[640px]' : ''}`} {...p} />
       </div>
     ),
     th: (p) => <th className="border-b border-line bg-fill px-3 py-2 font-medium" {...p} />,
-    td: (p) => <td className="border-b border-line px-3 py-2 align-top [tr:last-child_&]:border-0" {...p} />,
+    td: (p) => (
+      <td
+        className={`border-b border-line px-3 py-2 align-top [tr:last-child_&]:border-0 ${schedule ? 'first:min-w-48 not-first:whitespace-nowrap' : ''}`}
+        {...p}
+      />
+    ),
     a: ({ href = '', children }) => {
       const n = href.startsWith('#cite-') && Number(href.slice(6));
       const source = n && sources.find((s) => s.n === n);
@@ -109,21 +117,6 @@ function CopyButton({ text }) {
   );
 }
 
-// CRNs from the schedule builder's table (api/_lib/schedule.js scheduleText), for PAWS > Enter CRNs.
-function scheduleCrns(text) {
-  const lines = text.split('\n');
-  const head = lines.findIndex((l) => /^\|.*\|\s*CRN\s*\|/.test(l));
-  if (head < 0) return [];
-  const col = lines[head].split('|').map((c) => c.trim()).indexOf('CRN');
-  const crns = [];
-  for (const line of lines.slice(head + 2)) {
-    if (!line.startsWith('|')) break;
-    const crn = line.split('|')[col]?.trim();
-    if (/^\d{5}$/.test(crn) && !crns.includes(crn)) crns.push(crn);
-  }
-  return crns;
-}
-
 // PAWS takes one CRN per box: each chip copies its own, "Copy all" the list.
 function Crns({ crns }) {
   const [copied, setCopied] = useState(null);
@@ -193,7 +186,7 @@ const WAITING = {
   writing: (m) => (m.audit ? 'Writing a summary' : `Reading ${m.sources.length} source${m.sources.length === 1 ? '' : 's'}`),
 };
 
-export default function Message({ message: m, onRetry, onRate }) {
+export default function Message({ message: m, onRetry, onRate, followUps = [], onFollowUp }) {
   if (m.role === 'user') {
     return (
       <div className="rise flex justify-end">
@@ -215,7 +208,7 @@ export default function Message({ message: m, onRetry, onRate }) {
         </span>
         <span className="text-[13px] font-semibold">Martin</span>
       </div>
-      {m.audit && <Audit audit={m.audit} />}
+      {m.audit && <Audit audit={m.audit} animate={m.fresh} />}
       {m.unsaved && (
         <p className="mb-3 text-[12.5px] text-ink-3">Not saved to your history, and neither is the rest of this chat.</p>
       )}
@@ -224,7 +217,7 @@ export default function Message({ message: m, onRetry, onRate }) {
 
       {m.content && (
         <div className="break-words">
-          <Markdown remarkPlugins={[remarkGfm]} components={markdownComponents(sources)}>
+          <Markdown remarkPlugins={[remarkGfm]} components={markdownComponents(sources, crns.length > 0)}>
             {linkCitations(m.content)}
           </Markdown>
         </div>
@@ -254,6 +247,19 @@ export default function Message({ message: m, onRetry, onRate }) {
             <CopyButton text={m.content} />
             {onRate && sources.length > 0 && <Feedback rating={m.rating} onRate={onRate} />}
           </div>
+          {followUps.length > 0 && (
+            <div className="rise mt-3 flex flex-wrap gap-2" aria-label="Suggested follow-ups" role="group">
+              {followUps.map((q) => (
+                <button
+                  key={q}
+                  onClick={() => onFollowUp(q)}
+                  className="rounded-full border border-line px-3.5 py-1.5 text-[13.5px] leading-snug text-ink-2 transition hover:border-transparent hover:bg-fill hover:text-ink"
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+          )}
         </>
       )}
     </div>

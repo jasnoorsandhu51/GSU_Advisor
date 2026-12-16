@@ -4,9 +4,10 @@ import { streamChat, streamTranscript } from '../lib/api.js';
 import { createSession, loadMessages, rateMessage, saveTurn, titleFrom } from '../lib/history.js';
 import { dialogOpen } from '../lib/keys.js';
 import { savesTranscripts } from '../lib/prefs.js';
+import { followUps } from '../lib/replies.js';
 import { Panther } from './art.jsx';
 import Composer from './Composer.jsx';
-import { IconAid, IconBook, IconCalendar, IconCap } from './icons.jsx';
+import { IconAid, IconBook, IconCalendar, IconCap, IconDoc } from './icons.jsx';
 import Message from './Message.jsx';
 import { useToast } from './Toast.jsx';
 
@@ -39,7 +40,7 @@ function conversation(messages) {
 }
 
 // New chat: heading, composer and suggestions sit together in the middle of the screen.
-function Empty({ composer, onPick }) {
+function Empty({ composer, onPick, onAttach }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-10">
       <div className="rise flex flex-col items-center px-2 text-center">
@@ -51,11 +52,12 @@ function Empty({ composer, onPick }) {
       </div>
       <div className="mt-7 w-full">{composer}</div>
       <div className="rise mt-3 grid w-full max-w-3xl gap-2.5 px-4 sm:grid-cols-2 md:px-0">
-        {SUGGESTIONS.map(({ label, Icon, q }) => (
+        {SUGGESTIONS.map(({ label, Icon, q }, i) => (
           <button
             key={q}
             onClick={() => onPick(q)}
-            className="group flex flex-col items-start rounded-2xl border border-line bg-bg p-4 text-left transition hover:border-transparent hover:bg-fill"
+            // Phones show two, so the transcript card stays in view.
+            className={`group ${i >= 2 ? 'hidden sm:flex' : 'flex'} flex-col items-start rounded-2xl border border-line bg-bg p-4 text-left transition hover:border-transparent hover:bg-fill`}
           >
             <span className="flex items-center gap-1.5 text-[12px] font-medium text-ink-3 transition group-hover:text-accent">
               <Icon className="size-[14px]" />
@@ -64,6 +66,20 @@ function Empty({ composer, onPick }) {
             <span className="mt-1.5 block text-[14px] leading-snug text-ink">{q}</span>
           </button>
         ))}
+        <button
+          onClick={onAttach}
+          className="group flex items-center gap-3.5 rounded-2xl border border-line bg-bg p-4 text-left transition hover:border-transparent hover:bg-fill sm:col-span-2"
+        >
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+            <IconDoc className="size-5" />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[14px] font-medium text-ink">Check my transcript</span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-ink-2">
+              See what's left for the CS B.S. Upload or drop your unofficial transcript PDF from PAWS: it's read in memory and never stored.
+            </span>
+          </span>
+        </button>
       </div>
     </div>
   );
@@ -80,7 +96,42 @@ export default function Chat({ sessionId, resetKey, onSessionCreated, onTurnSave
   const scroller = useRef(null);
   const stick = useRef(true);
   const [announcement, setAnnouncement] = useState('');
+  const [dragging, setDragging] = useState(false);
+  const picker = useRef(null);
+  const onFile = useRef(null); // the current checkTranscript, for the window-level drop handler
   const toast = useToast();
+
+  // A file dragged anywhere over the window can be dropped to check it. Without this, dropping a PDF
+  // outside the chat would make the browser open it in place of the app.
+  useEffect(() => {
+    let depth = 0;
+    const files = (e) => e.dataTransfer?.types?.includes('Files');
+    const enter = (e) => {
+      if (!files(e)) return;
+      e.preventDefault();
+      depth += 1;
+      setDragging(true);
+    };
+    const over = (e) => files(e) && e.preventDefault();
+    const leave = (e) => {
+      if (!files(e)) return;
+      depth = Math.max(0, depth - 1);
+      if (!depth) setDragging(false);
+    };
+    const drop = (e) => {
+      if (!files(e)) return;
+      e.preventDefault();
+      depth = 0;
+      setDragging(false);
+      const file = e.dataTransfer.files?.[0];
+      if (file) onFile.current(file);
+    };
+    const events = { dragenter: enter, dragover: over, dragleave: leave, drop };
+    for (const [name, fn] of Object.entries(events)) window.addEventListener(name, fn);
+    return () => {
+      for (const [name, fn] of Object.entries(events)) window.removeEventListener(name, fn);
+    };
+  }, []);
 
   // Esc stops the answer being written (unless a dialog has the keyboard).
   useEffect(() => {
@@ -131,7 +182,8 @@ export default function Chat({ sessionId, resetKey, onSessionCreated, onTurnSave
   // unless saving transcript checks is turned off (Privacy settings): then the check and the rest of
   // this chat stay on screen only, since follow-up answers are built from the student's record.
   function checkTranscript(file) {
-    if (busy) return;
+    if (busy) return toast('Wait for this answer to finish, then drop your transcript again.');
+    if (usage?.remaining === 0) return toast('No questions left today: a transcript check counts as one.');
     if (file.type !== 'application/pdf') return toast('Upload your transcript as a PDF.');
     if (file.size > 2 * 1024 * 1024) return toast('That file is too large for a transcript (max 2 MB).');
     turn({
@@ -143,6 +195,7 @@ export default function Chat({ sessionId, resetKey, onSessionCreated, onTurnSave
       request: (h) => streamTranscript(file, h),
     });
   }
+  onFile.current = checkTranscript;
 
   // One question and its streamed answer: shows both, saves both to history once the answer is complete.
   async function turn({ text, status, announce, retryable = true, save = true, request }) {
@@ -152,6 +205,17 @@ export default function Chat({ sessionId, resetKey, onSessionCreated, onTurnSave
     run.current = me;
     const patch = (fn) =>
       run.current === me && setMessages((ms) => [...ms.slice(0, -1), { ...ms.at(-1), ...fn(ms.at(-1)) }]);
+    // Streamed text is applied once per frame, not once per token: long answers re-render far less.
+    let pending = '';
+    let frame = 0;
+    const flush = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (!pending) return;
+      const t = pending;
+      pending = '';
+      patch((m) => ({ content: m.content + t, status: 'writing' }));
+    };
 
     const question = { content: text, at: new Date().toISOString() };
     let answer = '';
@@ -179,7 +243,7 @@ export default function Chat({ sessionId, resetKey, onSessionCreated, onTurnSave
         signal: me.abort.signal,
         onAudit: (a) => {
           audit = a;
-          patch(() => ({ audit: a, status: 'writing' }));
+          patch(() => ({ audit: a, fresh: true, status: 'writing' }));
         },
         onSources: (s) => {
           sources = s;
@@ -187,15 +251,18 @@ export default function Chat({ sessionId, resetKey, onSessionCreated, onTurnSave
         },
         onDelta: (t) => {
           answer += t;
-          patch((m) => ({ content: m.content + t, status: 'writing' }));
+          pending += t;
+          frame ||= requestAnimationFrame(flush);
         },
         onDone: (d) => {
+          flush();
           patch(() => ({ status: 'done' }));
           if (run.current === me) setAnnouncement(`Martin: ${plain(answer)}`);
           if (d.remaining != null) onUsage(d.remaining);
         },
       });
     } catch (err) {
+      flush();
       if (me.abort.signal.aborted) patch(() => ({ status: 'done', stopped: true }));
       else {
         patch(() => ({ status: 'error', error: err.message }));
@@ -239,13 +306,26 @@ export default function Chat({ sessionId, resetKey, onSessionCreated, onTurnSave
   }
 
   const lastIndex = messages.length - 1;
+  const attach = () => picker.current.click();
+  const chips = !busy && usage?.remaining !== 0 && messages.length ? followUps(messages[lastIndex]) : [];
   const composer = (
-    <Composer busy={busy} onSend={send} onUpload={checkTranscript} onStop={() => run.current?.abort.abort()} usage={usage} />
+    <Composer busy={busy} onSend={send} onAttach={attach} onStop={() => run.current?.abort.abort()} usage={usage} />
   );
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="relative flex min-h-0 flex-1 flex-col">
+      <input
+        ref={picker}
+        type="file"
+        accept="application/pdf"
+        hidden
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          e.target.value = '';
+          if (f) checkTranscript(f);
+        }}
+      />
       {!messages.length && !loading ? (
-        <Empty composer={composer} onPick={send} />
+        <Empty composer={composer} onPick={send} onAttach={attach} />
       ) : (
         <>
           <div
@@ -263,6 +343,8 @@ export default function Chat({ sessionId, resetKey, onSessionCreated, onTurnSave
                   message={m}
                   onRate={m.id ? (value) => rate(m, value) : undefined}
                   onRetry={i === lastIndex && m.status === 'error' && m.retryable !== false && i > 0 && !busy ? retry : undefined}
+                  followUps={i === lastIndex ? chips : []}
+                  onFollowUp={send}
                 />
               ))}
             </div>
@@ -273,6 +355,17 @@ export default function Chat({ sessionId, resetKey, onSessionCreated, onTurnSave
             {composer}
           </div>
         </>
+      )}
+      {dragging && (
+        <div className="pointer-events-none absolute inset-3 z-10 grid animate-[fade_0.15s_ease-out] place-items-center rounded-3xl border-2 border-dashed border-accent/50 bg-bg/85 backdrop-blur-sm">
+          <div className="flex flex-col items-center text-center">
+            <span className="grid size-12 place-items-center rounded-2xl bg-accent-soft text-accent">
+              <IconDoc className="size-6" />
+            </span>
+            <p className="mt-3 text-[16px] font-semibold">Drop your transcript to check it</p>
+            <p className="mt-1 text-[13px] text-ink-2">Unofficial transcript PDF from PAWS · read in memory, never stored</p>
+          </div>
+        </div>
       )}
       <p className="sr-only" aria-live="polite">
         {announcement}
