@@ -1,10 +1,10 @@
 {
-"updated_at":"2026-12-21T19:53:34+00:00",
+"updated_at":"2026-12-22T17:37:53+00:00",
 "source":"https://registration.gosolar.gsu.edu/StudentRegistrationSsb/ssb/classSearch/classSearch",
 "terms":{
 "202701":{
 "desc":"Spring Semester 2027",
-"fetched_at":"2026-12-21T19:53:34+00:00"
+"fetched_at":"2026-12-22T17:37:53+00:00"
 }
 },
 "courses":{
@@ -71,7 +71,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":3,
+"open":2,
 "campuses":[
 "Atlanta"
 ],
@@ -1002,7 +1002,7 @@
 "offered":{
 "202701":{
 "sections":25,
-"open":9,
+"open":10,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -1235,7 +1235,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":0,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -1504,7 +1504,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -2464,7 +2464,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -2554,7 +2554,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -3421,7 +3421,7 @@
 "offered":{
 "202701":{
 "sections":12,
-"open":3,
+"open":4,
 "campuses":[
 "Atlanta",
 "Online",
@@ -3478,7 +3478,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":2,
+"open":1,
 "campuses":[
 "Atlanta",
 "Online",
@@ -11240,7 +11240,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":2,
 "campuses":[
 "Off-Campus with Mand. Fees",
 "Online - Atl GR (Mand. Fees)"
@@ -11401,7 +11401,7 @@
 "offered":{
 "202701":{
 "sections":9,
-"open":5,
+"open":4,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -11431,7 +11431,7 @@
 "offered":{
 "202701":{
 "sections":21,
-"open":8,
+"open":9,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -11489,7 +11489,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -11993,7 +11993,7 @@
 "offered":{
 "202701":{
 "sections":31,
-"open":7,
+"open":5,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -12025,7 +12025,7 @@
 "offered":{
 "202701":{
 "sections":15,
-"open":4,
+"open":2,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -12053,7 +12053,7 @@
 "offered":{
 "202701":{
 "sections":29,
-"open":8,
+"open":6,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -12081,7 +12081,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -12141,7 +12141,7 @@
 "offered":{
 "202701":{
 "sections":27,
-"open":6,
+"open":5,
 "campuses":[
 "Alpharetta",
 "Atlanta"
@@ -12198,7 +12198,7 @@
 "offered":{
 "202701":{
 "sections":22,
-"open":7,
+"open":9,
 "campuses":[
 "Alpharetta",
 "Atlanta"
@@ -12774,7 +12774,7 @@
 "offered":{
 "202701":{
 "sections":5,
-"open":4,
+"open":5,
 "campuses":[
 "Alpharetta"
 ],
@@ -12869,7 +12869,7 @@
 "offered":{
 "202701":{
 "sections":10,
-"open":2,
+"open":1,
 "campuses":[
 "Alpharetta",
 "Online"
@@ -12941,7 +12941,7 @@
 "offered":{
 "202701":{
 "sections":16,
-"open":8,
+"open":9,
 "campuses":[
 "Atlanta"
 ],
@@ -12972,7 +12972,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":3,
+"open":2,
 "campuses":[
 "Alpharetta"
 ],
@@ -13083,7 +13083,7 @@
 "offered":{
 "202701":{
 "sections":18,
-"open":5,
+"open":4,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -13128,7 +13128,7 @@
 "offered":{
 "202701":{
 "sections":17,
-"open":12,
+"open":10,
 "campuses":[
 "Alpharetta",
 "Atlanta"
@@ -13294,7 +13294,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":1,
+"open":2,
 "campuses":[
 "Atlanta"
 ],
@@ -13327,7 +13327,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":4,
+"open":3,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -13603,7 +13603,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":3,
+"open":2,
 "campuses":[
 "Atlanta"
 ],
@@ -13912,7 +13912,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -14079,7 +14079,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":0,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -16222,7 +16222,7 @@
 "offered":{
 "202701":{
 "sections":29,
-"open":8,
+"open":9,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -16632,7 +16632,7 @@
 "offered":{
 "202701":{
 "sections":16,
-"open":9,
+"open":8,
 "campuses":[
 "Alpharetta",
 "Atlanta"
@@ -16662,7 +16662,7 @@
 "offered":{
 "202701":{
 "sections":7,
-"open":3,
+"open":2,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -16689,7 +16689,7 @@
 "offered":{
 "202701":{
 "sections":27,
-"open":3,
+"open":2,
 "campuses":[
 "Alpharetta",
 "Atlanta"
@@ -16775,7 +16775,7 @@
 "offered":{
 "202701":{
 "sections":13,
-"open":5,
+"open":7,
 "campuses":[
 "Atlanta"
 ],
@@ -16804,7 +16804,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":3,
+"open":2,
 "campuses":[
 "Alpharetta",
 "Atlanta"
@@ -16922,7 +16922,7 @@
 "offered":{
 "202701":{
 "sections":9,
-"open":5,
+"open":6,
 "campuses":[
 "Atlanta"
 ],
@@ -17080,7 +17080,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":2,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -18492,7 +18492,7 @@
 "offered":{
 "202701":{
 "sections":43,
-"open":23,
+"open":21,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -18512,7 +18512,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":1,
+"open":2,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -18567,7 +18567,7 @@
 "offered":{
 "202701":{
 "sections":5,
-"open":2,
+"open":4,
 "campuses":[
 "Atlanta"
 ],
@@ -18823,7 +18823,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -19351,7 +19351,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -19423,7 +19423,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -19657,7 +19657,7 @@
 "offered":{
 "202701":{
 "sections":5,
-"open":5,
+"open":4,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -20113,7 +20113,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -20638,7 +20638,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":2,
+"open":1,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -20656,7 +20656,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":2,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -21406,7 +21406,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":3,
+"open":2,
 "campuses":[
 "Atlanta",
 "Online",
@@ -21466,7 +21466,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":4,
+"open":3,
 "campuses":[
 "Atlanta",
 "Online",
@@ -21560,7 +21560,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":0,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -21706,7 +21706,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":0,
+"open":1,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -21760,7 +21760,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":0,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -23028,7 +23028,7 @@
 "offered":{
 "202701":{
 "sections":10,
-"open":7,
+"open":8,
 "campuses":[
 "Atlanta"
 ],
@@ -23547,7 +23547,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -24045,7 +24045,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":0,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -24178,7 +24178,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -24270,7 +24270,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -24734,7 +24734,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -26296,7 +26296,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -26692,7 +26692,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":2,
+"open":1,
 "campuses":[
 "Atlanta",
 "Online"
@@ -28282,7 +28282,7 @@
 "offered":{
 "202701":{
 "sections":20,
-"open":5,
+"open":6,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -28313,7 +28313,7 @@
 "offered":{
 "202701":{
 "sections":26,
-"open":7,
+"open":4,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -28344,7 +28344,7 @@
 "offered":{
 "202701":{
 "sections":24,
-"open":11,
+"open":8,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -28452,7 +28452,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":2,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -30502,7 +30502,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":1,
+"open":2,
 "campuses":[
 "Online"
 ],
@@ -30539,7 +30539,7 @@
 "offered":{
 "202701":{
 "sections":5,
-"open":4,
+"open":5,
 "campuses":[
 "Atlanta",
 "Online"
@@ -30828,7 +30828,7 @@
 "offered":{
 "202701":{
 "sections":12,
-"open":11,
+"open":12,
 "campuses":[
 "Alpharetta",
 "Online"
@@ -30847,7 +30847,7 @@
 "offered":{
 "202701":{
 "sections":94,
-"open":35,
+"open":34,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -30868,7 +30868,7 @@
 "offered":{
 "202701":{
 "sections":229,
-"open":50,
+"open":45,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -30908,7 +30908,7 @@
 "offered":{
 "202701":{
 "sections":8,
-"open":4,
+"open":2,
 "campuses":[
 "Atlanta",
 "Online",
@@ -31167,7 +31167,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -32303,7 +32303,7 @@
 "offered":{
 "202701":{
 "sections":9,
-"open":1,
+"open":2,
 "campuses":[
 "Atlanta",
 "Online"
@@ -32322,7 +32322,7 @@
 "offered":{
 "202701":{
 "sections":8,
-"open":2,
+"open":3,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -32994,7 +32994,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":0,
+"open":1,
 "campuses":[
 "Online - Atl GR (Mand. Fees)"
 ],
@@ -33102,7 +33102,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":3,
+"open":2,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -33138,7 +33138,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":0,
+"open":1,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -33192,7 +33192,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":1,
+"open":2,
 "campuses":[
 "Online - Atl GR (Mand. Fees)"
 ],
@@ -34147,7 +34147,7 @@
 "offered":{
 "202701":{
 "sections":19,
-"open":8,
+"open":9,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -34166,7 +34166,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":3,
+"open":4,
 "campuses":[
 "Atlanta"
 ],
@@ -34620,7 +34620,7 @@
 "offered":{
 "202701":{
 "sections":5,
-"open":3,
+"open":4,
 "campuses":[
 "Atlanta",
 "Online",
@@ -34656,7 +34656,7 @@
 "offered":{
 "202701":{
 "sections":15,
-"open":6,
+"open":4,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -34695,7 +34695,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":0,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -34713,7 +34713,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":0,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -34858,7 +34858,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":0,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -35056,7 +35056,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":1,
+"open":2,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -35129,7 +35129,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":2,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -36220,7 +36220,7 @@
 "offered":{
 "202701":{
 "sections":16,
-"open":2,
+"open":1,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -36258,7 +36258,7 @@
 "offered":{
 "202701":{
 "sections":20,
-"open":11,
+"open":9,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -36735,7 +36735,7 @@
 "offered":{
 "202701":{
 "sections":11,
-"open":9,
+"open":8,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -36763,7 +36763,7 @@
 "offered":{
 "202701":{
 "sections":17,
-"open":10,
+"open":11,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -38277,7 +38277,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":2,
+"open":1,
 "campuses":[
 "Georgia Film Academy"
 ],
@@ -39847,7 +39847,7 @@
 "offered":{
 "202701":{
 "sections":24,
-"open":6,
+"open":5,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -39868,7 +39868,7 @@
 "offered":{
 "202701":{
 "sections":15,
-"open":11,
+"open":10,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -39925,7 +39925,7 @@
 "offered":{
 "202701":{
 "sections":88,
-"open":37,
+"open":41,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -40180,7 +40180,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":0,
+"open":1,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -40955,7 +40955,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":2,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -42844,7 +42844,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -43100,7 +43100,7 @@
 "offered":{
 "202701":{
 "sections":5,
-"open":2,
+"open":3,
 "campuses":[
 "Atlanta",
 "Online",
@@ -48471,7 +48471,7 @@
 "offered":{
 "202701":{
 "sections":58,
-"open":41,
+"open":39,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -48708,7 +48708,7 @@
 "offered":{
 "202701":{
 "sections":46,
-"open":19,
+"open":18,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -48811,7 +48811,7 @@
 "offered":{
 "202701":{
 "sections":23,
-"open":9,
+"open":7,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -48918,7 +48918,7 @@
 "offered":{
 "202701":{
 "sections":52,
-"open":20,
+"open":16,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -49166,7 +49166,7 @@
 "offered":{
 "202701":{
 "sections":27,
-"open":20,
+"open":19,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -49560,7 +49560,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":0,
+"open":1,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -50350,7 +50350,7 @@
 "description":"Mathematical Statistics II. Prerequisite: MATH 2202 or MATH 2212 or equivalent with a grade of B or higher or MATH 2215; or equivalent with a grade of C or higher. This course introduces the fundamental concepts of statistical inference with an emphasis on the rigorous development of estimation and testing methods. Topics include functions of random variables, sampling distributions, principles of statistical decision theory, methods of point estimation, interval estimation, and hypothesis testing for means, variances, and proportions. Applications to real-world data are emphasized throughout.",
 "prereqs_text":null,
 "prereq_courses":[],
-"title":"MATHEMATICAL STATISTICS II",
+"title":"STATISTI",
 "hours":3,
 "terms":[
 "202701"
@@ -51048,7 +51048,7 @@
 "offered":{
 "202701":{
 "sections":17,
-"open":5,
+"open":3,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -51593,7 +51593,7 @@
 "offered":{
 "202701":{
 "sections":14,
-"open":8,
+"open":9,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -51612,7 +51612,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":1,
+"open":2,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -51649,7 +51649,7 @@
 "offered":{
 "202701":{
 "sections":5,
-"open":3,
+"open":4,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -58026,7 +58026,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Online - Atl GR (Mand. Fees)"
 ],
@@ -58869,7 +58869,7 @@
 "offered":{
 "202701":{
 "sections":45,
-"open":8,
+"open":4,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -58897,7 +58897,7 @@
 "offered":{
 "202701":{
 "sections":16,
-"open":5,
+"open":4,
 "campuses":[
 "Atlanta",
 "Online",
@@ -58976,7 +58976,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -59154,7 +59154,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":2,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -59179,7 +59179,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":2,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -59352,7 +59352,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":2,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -60596,7 +60596,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":1,
+"open":2,
 "campuses":[
 "Online - Atl GR (Mand. Fees)"
 ],
@@ -61411,7 +61411,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":3,
+"open":2,
 "campuses":[
 "Atlanta",
 "Online - Atl GR (Mand. Fees)"
@@ -61448,7 +61448,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":2,
+"open":1,
 "campuses":[
 "Atlanta",
 "Online - Atl GR (Mand. Fees)"
@@ -61467,7 +61467,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Online - Atl GR (Mand. Fees)"
 ],
@@ -61521,7 +61521,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":0,
+"open":1,
 "campuses":[
 "Online - Atl GR (Mand. Fees)"
 ],
@@ -62010,7 +62010,7 @@
 "offered":{
 "202701":{
 "sections":8,
-"open":2,
+"open":3,
 "campuses":[
 "Alpharetta",
 "Atlanta"
@@ -62036,7 +62036,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":3,
+"open":2,
 "campuses":[
 "Atlanta"
 ],
@@ -62150,7 +62150,7 @@
 "offered":{
 "202701":{
 "sections":6,
-"open":4,
+"open":5,
 "campuses":[
 "Alpharetta",
 "Atlanta"
@@ -64161,7 +64161,7 @@
 "offered":{
 "202701":{
 "sections":25,
-"open":10,
+"open":8,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -64350,7 +64350,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":2,
+"open":3,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -65277,7 +65277,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta"
 ],
@@ -65295,7 +65295,7 @@
 "offered":{
 "202701":{
 "sections":41,
-"open":9,
+"open":8,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -65316,7 +65316,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":0,
+"open":1,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -65391,7 +65391,7 @@
 "offered":{
 "202701":{
 "sections":16,
-"open":6,
+"open":5,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -65467,7 +65467,7 @@
 "offered":{
 "202701":{
 "sections":5,
-"open":4,
+"open":5,
 "campuses":[
 "Online"
 ],
@@ -65485,7 +65485,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -65504,7 +65504,7 @@
 "offered":{
 "202701":{
 "sections":7,
-"open":2,
+"open":1,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -65560,7 +65560,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":0,
+"open":1,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -65635,7 +65635,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":0,
+"open":1,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -65746,7 +65746,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":0,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -65857,7 +65857,7 @@
 "offered":{
 "202701":{
 "sections":4,
-"open":2,
+"open":1,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -67247,7 +67247,7 @@
 "offered":{
 "202701":{
 "sections":3,
-"open":2,
+"open":3,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -68103,7 +68103,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":0,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
@@ -68706,7 +68706,7 @@
 "offered":{
 "202701":{
 "sections":47,
-"open":16,
+"open":14,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -68734,7 +68734,7 @@
 "offered":{
 "202701":{
 "sections":16,
-"open":5,
+"open":6,
 "campuses":[
 "Atlanta",
 "Online",
@@ -68761,7 +68761,7 @@
 "offered":{
 "202701":{
 "sections":27,
-"open":10,
+"open":8,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -69667,7 +69667,7 @@
 "offered":{
 "202701":{
 "sections":2,
-"open":1,
+"open":2,
 "campuses":[
 "Atlanta",
 "Online - Atl US (Mand. Fees)"
@@ -70264,7 +70264,7 @@
 "offered":{
 "202701":{
 "sections":33,
-"open":7,
+"open":6,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -70285,7 +70285,7 @@
 "offered":{
 "202701":{
 "sections":22,
-"open":7,
+"open":5,
 "campuses":[
 "Alpharetta",
 "Atlanta",
@@ -72395,7 +72395,7 @@
 "offered":{
 "202701":{
 "sections":11,
-"open":6,
+"open":4,
 "campuses":[
 "Atlanta",
 "Online",
@@ -72578,7 +72578,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":1,
+"open":0,
 "campuses":[
 "Online - Atl US (Mand. Fees)"
 ],
@@ -72867,7 +72867,7 @@
 "offered":{
 "202701":{
 "sections":1,
-"open":0,
+"open":1,
 "campuses":[
 "Atlanta"
 ],
